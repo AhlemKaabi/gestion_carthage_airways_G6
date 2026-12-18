@@ -53,3 +53,60 @@ on_COMboutonSecDeconnexion_clicked     (GtkButton       *button,
 void
 on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
                                         gpointer         user_data);
+
+void
+on_AERboutonRecherchePass_clicked      (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_treeview_aeroports_cursor_changed
+                                        (GtkTreeView     *treeview,
+                                        gpointer         user_data);
+
+void
+on_SB_button_ajouter_clicked           (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_modifier_clicked          (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_supprimer_clicked         (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_afficher_clicked          (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_affecter_clicked          (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_statistiques_clicked      (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_rechercher_clicked        (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_confirmer_affectation_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_annuler_affectation_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_calculer_statistiques_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_SB_button_fermer_statistiques_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data);

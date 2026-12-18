@@ -9,23 +9,25 @@ int verifier_login(char *fichier, char *login, char *mdp, char *role)
 
     f = fopen(fichier, "r");
     if (f == NULL)
-        return -1;   
+        return -1;    /* fichier introuvable */
 
-    
-    while (fscanf(f, "%19s %19s %19s", l, m, r) == 3) 
+    /* une ligne du fichier = login mot_de_passe role */
+    while (fscanf(f, "%19s %19s %19s", l, m, r) == 3) // read entred data!
     {
-        if (strcmp(l, login) == 0 && strcmp(m, mdp) == 0)
+        if (strcmp(l, login) == 0 && strcmp(m, mdp) == 0) // compare entred data with what we have in the utilisateurs.txt file
         {
-            strcpy(role, r);
+            strcpy(role, r); // usning pointers i will store the role of the user logged in
             fclose(f);
-            return 1;                  
+            return 1;                   /* trouve */
         }
     }
     fclose(f);
-    return 0;                           
+    return 0;                           /* login ou mot de passe faux */
 }
 
-
+/* ---------- Utilisateur connecte ----------
+   static : ces 2 variables ne sont visibles que dans auth.c ;
+   les autres fichiers passent par les fonctions ci-dessous. */
 static char login_actuel[20] = "";
 static char role_actuel[20]  = "";
 

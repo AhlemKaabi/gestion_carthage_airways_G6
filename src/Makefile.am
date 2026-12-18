@@ -1,3 +1,4 @@
+## Process this file with automake to produce Makefile.in
 
 INCLUDES = \
 	-DPACKAGE_DATA_DIR=\""$(datadir)"\" \

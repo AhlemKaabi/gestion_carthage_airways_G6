@@ -1,0 +1,2 @@
+TUN|Tunis Carthage|Tunis|Tunisie|2|Ouvert|150
+MIR|Monastir Habib Bourguiba|Monastir|Tunisie|1|Ouvert|80

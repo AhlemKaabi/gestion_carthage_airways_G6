@@ -1,3 +1,5 @@
+#include "aeroport_vol_ui.h"
+#include "aeroport_ui.h"
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
@@ -166,6 +168,7 @@ on_COMboutonAdminAeroports_clicked     (GtkButton       *button,
                                         gpointer         user_data)
 {
   changer_page (GTK_WIDGET (button), PAGE_GESTION_AEROPORTS);
+  sb_afficher (GTK_WIDGET (button));
 }
 
 
@@ -201,3 +204,112 @@ on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
    fichier. Ecrivez le code de votre module dans VOS fichiers .c/.h
    et appelez-le depuis ces callbacks.
    =================================================================== */
+
+void
+on_AERboutonRecherchePass_clicked      (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_rechercher_pass (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_treeview_aeroports_cursor_changed
+                                        (GtkTreeView     *treeview,
+                                        gpointer         user_data)
+{
+  sb_selection (GTK_WIDGET (treeview));
+}
+
+
+void
+on_SB_button_ajouter_clicked           (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_ajouter (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_modifier_clicked          (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_modifier (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_supprimer_clicked         (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_supprimer (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_afficher_clicked          (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_afficher (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_affecter_clicked          (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_ouvrir_affectation (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_statistiques_clicked      (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_ouvrir_statistiques (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_rechercher_clicked        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_rechercher (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_confirmer_affectation_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_confirmer_affectation (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_annuler_affectation_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_fermer_fenetre (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_calculer_statistiques_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_calculer_statistiques (GTK_WIDGET (button));
+}
+
+
+void
+on_SB_button_fermer_statistiques_clicked
+                                        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+  sb_fermer_fenetre (GTK_WIDGET (button));
+}
+

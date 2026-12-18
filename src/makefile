@@ -18,7 +18,7 @@ MOD_PERSONNEL =
 
 MOD_AVIONS =
 
-MOD_AEROPORTS =
+MOD_AEROPORTS = aeroport.o aeroport_ui.o aeroport_vol.o aeroport_vol_ui.o
 
 OBJ = $(OBJ_COMMUN) $(MOD_PASSAGERS) $(MOD_VOLS) $(MOD_RESERVATIONS) \
       $(MOD_PERSONNEL) $(MOD_AVIONS) $(MOD_AEROPORTS)
@@ -33,7 +33,7 @@ main.o: main.c interface.h support.h
 interface.o: interface.c interface.h callbacks.h support.h
 	$(CC) $(CFLAGS) -c interface.c
 
-callbacks.o: callbacks.c callbacks.h interface.h support.h ecrans.h outils.h auth.h
+callbacks.o: callbacks.c callbacks.h interface.h support.h ecrans.h outils.h auth.h aeroport.h aeroport_ui.h aeroport_vol_ui.h
 	$(CC) $(CFLAGS) -c callbacks.c
 
 support.o: support.c support.h
@@ -49,3 +49,15 @@ auth.o: auth.c auth.h
 
 clean:
 	rm -f *.o carthage_app
+
+aeroport.o: aeroport.c aeroport.h
+	$(CC) $(CFLAGS) -c aeroport.c
+
+aeroport_ui.o: aeroport_ui.c aeroport_ui.h aeroport.h support.h aeroport_vol.h
+	$(CC) $(CFLAGS) -c aeroport_ui.c
+
+aeroport_vol.o: aeroport_vol.c aeroport_vol.h aeroport.h
+	$(CC) $(CFLAGS) -c aeroport_vol.c
+
+aeroport_vol_ui.o: aeroport_vol_ui.c aeroport_vol_ui.h aeroport_vol.h aeroport.h interface.h support.h
+	$(CC) $(CFLAGS) -c aeroport_vol_ui.c
