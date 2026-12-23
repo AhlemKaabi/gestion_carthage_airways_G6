@@ -6,6 +6,7 @@
 
 #define FICHIER_AVIONS "../data/avions.txt"
 #define FICHIER_TMP "../data/avion-tmp.txt"   /* fichier temporaire */
+#define FICHIER_DISPO "../data/avions-dispo.txt"
 
 typedef struct {
     char immatriculation[10];   /* cle unique, ex : TS-IMB */
@@ -37,6 +38,8 @@ void afficher_avions(GtkWidget *liste, char *fichier, char *recherche);
 
 /* --- Fonction specifique : disponibilite --- */
 int places_disponibles(char *fichier, char *immat, int places_reservees); /* -1 introuvable */
+
+void avions_disponibles(char *fichier, Date d);
 
 
 #endif

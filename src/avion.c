@@ -363,3 +363,24 @@ int places_disponibles(char *fichier, char *immat, int places_reservees)
         return 0;                     /* complet */
     return a.capacite - places_reservees;
 }
+
+/* Copie dans FICHIER_DISPO les avions utilisables a la date d */
+void avions_disponibles(char *fichier, Date d)
+{
+    FILE *f, *g;
+    Avion a;
+
+    f = fopen(fichier, "r");
+    g = fopen(FICHIER_DISPO, "w");
+    if (f != NULL && g != NULL)
+    {
+        while (lire_avion(f, &a))
+        {
+            if (strcmp(a.etat, "Operationnel") == 0
+                && comparer_dates(d, a.prochaine_echeance) < 0)
+                ecrire_avion(g, a);
+        }
+    }
+    if (f != NULL) fclose(f);
+    if (g != NULL) fclose(g);
+}

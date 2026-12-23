@@ -159,6 +159,7 @@ on_COMboutonAdminAvions_clicked        (GtkButton       *button,
                                         gpointer         user_data)
 {
   changer_page (GTK_WIDGET (button), PAGE_GESTION_AVIONS);
+  afficher_avions (lookup_widget (GTK_WIDGET (button), "AKtreeviewAvions"), FICHIER_AVIONS, "");   // ADD THIS
 }
 
 
@@ -527,4 +528,51 @@ on_AKbuttonAfficherToutPN_clicked
   afficher_avions (treeview, FICHIER_AVIONS, "");
 }
 
+
+
+void
+on_AKboutonAvionsDisponibles_clicked   (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *jour, *mois, *annee, *treeview;
+  Date d;
+
+  jour = lookup_widget (objet_graphique, "AKspinbuttonVolJour");
+  mois = lookup_widget (objet_graphique, "AKspinbuttonVolMois");
+  annee = lookup_widget (objet_graphique, "AKspinbuttonVolAnnee");
+  treeview = lookup_widget (objet_graphique, "AKtreeviewAvions");
+
+  d.jour = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (jour));
+  d.mois = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (mois));
+  d.annee = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (annee));
+
+  avions_disponibles (FICHIER_AVIONS, d);
+  afficher_avions (treeview, FICHIER_DISPO, "");
+}
+
+
+void
+on_AKboutonPlacesDisponibles_clicked   (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *input, *spin;
+  char immat[10];
+  char message[100];
+  int reservees, places;
+
+  input = lookup_widget (objet_graphique, "AKtextImmatriculation");
+  spin = lookup_widget (objet_graphique, "AKspinbuttonPlacesReservees");
+
+  strcpy (immat, gtk_entry_get_text (GTK_ENTRY (input)));
+  reservees = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (spin));
+
+  places = places_disponibles (FICHIER_AVIONS, immat, reservees);
+
+  if (places == -1)
+    strcpy (message, "Choisissez d'abord un avion (double-clic).");
+  else
+    sprintf (message, "%s : %d places disponibles.", immat, places);
+
+  afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", message, places != -1);
+}
 

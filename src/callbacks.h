@@ -151,3 +151,11 @@ on_AKtreeviewAvions_row_activated      (GtkTreeView     *treeview,
                                         GtkTreeViewColumn *column,
                                         gpointer         user_data);                                        
                                         
+
+void
+on_AKboutonAvionsDisponibles_clicked   (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+
+void
+on_AKboutonPlacesDisponibles_clicked   (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
