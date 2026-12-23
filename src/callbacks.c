@@ -13,6 +13,7 @@
 #include "ecrans.h"
 #include "outils.h"
 #include "auth.h"
+#include "avion.h"
 /* Ajoutez ici le .h de votre module (ex. #include "avion.h") */
 
 
@@ -201,3 +202,329 @@ on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
    fichier. Ecrivez le code de votre module dans VOS fichiers .c/.h
    et appelez-le depuis ces callbacks.
    =================================================================== */
+
+/* ======================= MODULE AVIONS (AK) ======================= */
+ 
+int type_avion = 1;             /* radio : 1 Regional, 2 Moyen, 3 Long */
+int choix_avion[3] = {0, 0, 0}; /* cases : wifi, divertissement, business */
+ 
+/* Lire le formulaire dans *a. Retourne 0 si une liste n'est pas choisie. */
+int lire_formulaire_avion(GtkWidget *objet, Avion *a)
+{
+  GtkWidget *combo1, *combo2, *combo3;
+ 
+  combo1 = lookup_widget (objet, "AKcomboboxConstructeur");
+  combo2 = lookup_widget (objet, "AKcomboboxEtat");
+  combo3 = lookup_widget (objet, "AKcomboboxAeroport");
+ 
+  /* rien de choisi : get_active_text donne NULL et strcpy plante */
+  if (gtk_combo_box_get_active (GTK_COMBO_BOX (combo1)) == -1
+      || gtk_combo_box_get_active (GTK_COMBO_BOX (combo2)) == -1
+      || gtk_combo_box_get_active (GTK_COMBO_BOX (combo3)) == -1)
+    return 0;
+ 
+  strcpy (a->constructeur, gtk_combo_box_get_active_text (GTK_COMBO_BOX (combo1)));
+  strcpy (a->etat, gtk_combo_box_get_active_text (GTK_COMBO_BOX (combo2)));
+  strcpy (a->aeroport_attache, gtk_combo_box_get_active_text (GTK_COMBO_BOX (combo3)));
+ 
+  strcpy (a->immatriculation, gtk_entry_get_text (GTK_ENTRY (lookup_widget (objet, "AKtextImmatriculation"))));
+  strcpy (a->modele, gtk_entry_get_text (GTK_ENTRY (lookup_widget (objet, "AKtextModele"))));
+ 
+  a->capacite = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonCapacite")));
+  a->annee_service = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonAnnee")));
+  a->heures_vol = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonHeuresVol")));
+ 
+  a->derniere_revision.jour = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonRevJour")));
+  a->derniere_revision.mois = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonRevMois")));
+  a->derniere_revision.annee = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonRevAnnee")));
+ 
+  a->prochaine_echeance.jour = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonEchJour")));
+  a->prochaine_echeance.mois = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonEchMois")));
+  a->prochaine_echeance.annee = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonEchAnnee")));
+ 
+  a->type = type_avion;
+  a->wifi = choix_avion[0];
+  a->divertissement = choix_avion[1];
+  a->business = choix_avion[2];
+  return 1;
+}
+ 
+ 
+/* ---------------- Radio et cases a cocher ---------------- */
+ 
+void
+on_AKradioRegional_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data)
+{
+  if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (togglebutton)))
+    type_avion = 1;
+}
+ 
+ 
+void
+on_AKradioMoyen_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data)
+{
+  if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (togglebutton)))
+    type_avion = 2;
+}
+ 
+ 
+void
+on_AKradioLong_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data)
+{
+  if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (togglebutton)))
+    type_avion = 3;
+}
+ 
+ 
+void
+on_AKcheckWifi_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data)
+{
+  if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (togglebutton)))
+    choix_avion[0] = 1;
+  else
+    choix_avion[0] = 0;
+}
+ 
+ 
+void
+on_AKcheckDivertissement_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data)
+{
+  if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (togglebutton)))
+    choix_avion[1] = 1;
+  else
+    choix_avion[1] = 0;
+}
+ 
+ 
+void
+on_AKcheckBusiness_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data)
+{
+  if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (togglebutton)))
+    choix_avion[2] = 1;
+  else
+    choix_avion[2] = 0;
+}
+ 
+ 
+/* ---------------- Boutons de la page admin - Gestion des avions - CRUD ---------------- */
+ 
+void
+on_AKboutonAccAjouterAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *treeview;
+  Avion a;
+  char message[100];
+  int res = 0;
+ 
+  treeview = lookup_widget (objet_graphique, "AKtreeviewAvions");
+ 
+  if (lire_formulaire_avion (objet_graphique, &a) == 0)
+    strcpy (message, "Choisissez constructeur, etat et aeroport.");
+  else
+    res = ajouter_avion (FICHIER_AVIONS, a, message);
+ 
+  afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", message, res == 1);
+  afficher_avions (treeview, FICHIER_AVIONS, "");
+}
+ 
+ 
+void
+on_AKboutonModifierAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *treeview;
+  Avion a;
+  char message[100];
+  int res = 0;
+ 
+  treeview = lookup_widget (objet_graphique, "AKtreeviewAvions");
+ 
+  if (lire_formulaire_avion (objet_graphique, &a) == 0)
+    strcpy (message, "Choisissez constructeur, etat et aeroport.");
+  else if (verifier_avion (a, message) == 1)
+    {
+      res = modifier_avion (FICHIER_AVIONS, a.immatriculation, a);
+      if (res == 1)
+        strcpy (message, "Avion modifie avec succes.");
+      else
+        strcpy (message, "Cette immatriculation n'existe pas.");
+    }
+ 
+  afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", message, res == 1);
+  afficher_avions (treeview, FICHIER_AVIONS, "");
+}
+ 
+ 
+void
+on_AKboutonSupprimerAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *input, *treeview;
+  char immat[10];
+ 
+  input = lookup_widget (objet_graphique, "AKtextImmatriculation");
+  treeview = lookup_widget (objet_graphique, "AKtreeviewAvions");
+  strcpy (immat, gtk_entry_get_text (GTK_ENTRY (input)));
+ 
+  if (supprimer_avion (FICHIER_AVIONS, immat) == 1)
+    afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", "Avion supprime.", 1);
+  else
+    afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", "Cette immatriculation n'existe pas.", 0);
+ 
+  afficher_avions (treeview, FICHIER_AVIONS, "");
+}
+ 
+ 
+void
+on_AKboutonSecViderAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  gtk_entry_set_text (GTK_ENTRY (lookup_widget (objet_graphique, "AKtextImmatriculation")), "");
+  gtk_entry_set_text (GTK_ENTRY (lookup_widget (objet_graphique, "AKtextModele")), "");
+  gtk_entry_set_text (GTK_ENTRY (lookup_widget (objet_graphique, "AKtextRechercheAvion")), "");
+ 
+  gtk_combo_box_set_active (GTK_COMBO_BOX (lookup_widget (objet_graphique, "AKcomboboxConstructeur")), -1);
+  gtk_combo_box_set_active (GTK_COMBO_BOX (lookup_widget (objet_graphique, "AKcomboboxEtat")), -1);
+  gtk_combo_box_set_active (GTK_COMBO_BOX (lookup_widget (objet_graphique, "AKcomboboxAeroport")), -1);
+ 
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet_graphique, "AKradioRegional")), TRUE);
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet_graphique, "AKcheckWifi")), FALSE);
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet_graphique, "AKcheckDivertissement")), FALSE);
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet_graphique, "AKcheckBusiness")), FALSE);
+ 
+  afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", "", 1);
+  afficher_avions (lookup_widget (objet_graphique, "AKtreeviewAvions"), FICHIER_AVIONS, "");
+}
+ 
+ 
+void
+on_AKboutonRechercherAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *input, *treeview;
+  char recherche[30];
+ 
+  input = lookup_widget (objet_graphique, "AKtextRechercheAvion");
+  treeview = lookup_widget (objet_graphique, "AKtreeviewAvions");
+ 
+  strcpy (recherche, gtk_entry_get_text (GTK_ENTRY (input)));
+  afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", "", 1);
+  afficher_avions (treeview, FICHIER_AVIONS, recherche);
+}
+ 
+ 
+/* Double-clic : remplir le formulaire avec l'avion choisi */
+void
+on_AKtreeviewAvions_row_activated      (GtkTreeView     *treeview,
+                                        GtkTreePath     *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer         user_data)
+{
+  GtkWidget *objet = GTK_WIDGET (treeview);
+  GtkTreeModel *model;
+  GtkTreeIter iter;
+  gchar *immat;
+  Avion a;
+  char constructeurs[4][20] = {"Airbus", "Boeing", "ATR", "Embraer"};
+  char etats[3][20] = {"Operationnel", "En_Maintenance", "Hors_service"};
+  char aeroports[6][4] = {"TUN", "DJE", "MIR", "SFA", "NBE", "TOE"};
+  int i;
+ 
+  model = gtk_tree_view_get_model (treeview);
+  if (gtk_tree_model_get_iter (model, &iter, path))
+    {
+      /* colonne 0 = immatriculation ; le reste vient du fichier */
+      gtk_tree_model_get (model, &iter, 0, &immat, -1);
+      if (chercher_avion (FICHIER_AVIONS, immat, &a) == 0)
+        return;
+ 
+      gtk_entry_set_text (GTK_ENTRY (lookup_widget (objet, "AKtextImmatriculation")), a.immatriculation);
+      gtk_entry_set_text (GTK_ENTRY (lookup_widget (objet, "AKtextModele")), a.modele);
+ 
+      i = 0;
+      while (i < 4 && strcmp (constructeurs[i], a.constructeur) != 0)
+        i++;
+      gtk_combo_box_set_active (GTK_COMBO_BOX (lookup_widget (objet, "AKcomboboxConstructeur")), i);
+ 
+      i = 0;
+      while (i < 3 && strcmp (etats[i], a.etat) != 0)
+        i++;
+      gtk_combo_box_set_active (GTK_COMBO_BOX (lookup_widget (objet, "AKcomboboxEtat")), i);
+ 
+      i = 0;
+      while (i < 6 && strcmp (aeroports[i], a.aeroport_attache) != 0)
+        i++;
+      gtk_combo_box_set_active (GTK_COMBO_BOX (lookup_widget (objet, "AKcomboboxAeroport")), i);
+ 
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonCapacite")), a.capacite);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonAnnee")), a.annee_service);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonHeuresVol")), a.heures_vol);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonRevJour")), a.derniere_revision.jour);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonRevMois")), a.derniere_revision.mois);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonRevAnnee")), a.derniere_revision.annee);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonEchJour")), a.prochaine_echeance.jour);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonEchMois")), a.prochaine_echeance.mois);
+      gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (objet, "AKspinbuttonEchAnnee")), a.prochaine_echeance.annee);
+ 
+      if (a.type == 1)
+        gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet, "AKradioRegional")), TRUE);
+      else if (a.type == 2)
+        gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet, "AKradioMoyen")), TRUE);
+      else
+        gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet, "AKradioLong")), TRUE);
+ 
+      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet, "AKcheckWifi")), a.wifi);
+      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet, "AKcheckDivertissement")), a.divertissement);
+      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lookup_widget (objet, "AKcheckBusiness")), a.business);
+    }
+}
+ 
+ 
+/* ---------------- Personnel navigant : onglet Avions ---------------- */
+ 
+void
+on_AKbuttonRechercherPN_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *input, *treeview;
+  char immat[10];
+ 
+  input = lookup_widget (objet_graphique, "AKentryImmatPN");
+  treeview = lookup_widget (objet_graphique, "AKtreeviewAvionsPN");
+ 
+  strcpy (immat, gtk_entry_get_text (GTK_ENTRY (input)));
+  afficher_avions (treeview, FICHIER_AVIONS, immat);
+}
+ 
+ 
+void
+on_AKbuttonAfficherToutPN_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  GtkWidget *treeview;
+ 
+  treeview = lookup_widget (objet_graphique, "AKtreeviewAvionsPN");
+  afficher_avions (treeview, FICHIER_AVIONS, "");
+}
+
+

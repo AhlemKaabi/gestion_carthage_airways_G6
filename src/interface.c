@@ -98,6 +98,16 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMvboxPersonnelPlanning;
   GtkWidget *COMlabelOngletPersonnelPlanning;
   GtkWidget *COMvboxPersonnelAvions;
+  GtkWidget *AKvboxAvionsPN;
+  GtkWidget *AKlabelTitreAvionsPN;
+  GtkWidget *AKhboxRechercheAvionPN;
+  GtkWidget *AKlabelImmatPN;
+  GtkWidget *AKentryImmatPN;
+  GtkWidget *AKbuttonRechercherPN;
+  GtkWidget *AKbuttonAfficherToutPN;
+  GtkWidget *AKscrolledAvionsPN;
+  GtkWidget *AKtreeviewAvionsPN;
+  GtkWidget *AKlabelMessagePN;
   GtkWidget *COMlabelOngletPersonnelAvions;
   GtkWidget *COMlabelOngletPersonnel;
   GtkWidget *COMvboxGestionPassagers;
@@ -122,6 +132,67 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMlabelOngletGestionPersonnel;
   GtkWidget *COMvboxGestionAvions;
   GtkWidget *COMlabelTitreGestionAvions;
+  GtkWidget *AKtableFormAvion;
+  GtkWidget *AKlabelImmatriculation;
+  GtkWidget *AKtextImmatriculation;
+  GtkWidget *AKlabelConstructeur;
+  GtkWidget *AKcomboboxConstructeur;
+  GtkWidget *AKlabelModele;
+  GtkWidget *AKtextModele;
+  GtkWidget *AKlabelCapacite;
+  GtkObject *AKspinbuttonCapacite_adj;
+  GtkWidget *AKspinbuttonCapacite;
+  GtkWidget *AKlabelAnnee;
+  GtkObject *AKspinbuttonAnnee_adj;
+  GtkWidget *AKspinbuttonAnnee;
+  GtkWidget *AKlabelAeroport;
+  GtkWidget *AKcomboboxAeroport;
+  GtkWidget *AKlabelType;
+  GtkWidget *AKhboxType;
+  GtkWidget *AKradioRegional;
+  GSList *AKradioRegional_group = NULL;
+  GtkWidget *AKradioMoyen;
+  GtkWidget *AKradioLong;
+  GtkWidget *AKlabelEtat;
+  GtkWidget *AKcomboboxEtat;
+  GtkWidget *AKlabelOptions;
+  GtkWidget *AKhboxOptions;
+  GtkWidget *AKcheckWifi;
+  GtkWidget *AKcheckDivertissement;
+  GtkWidget *AKcheckBusiness;
+  GtkWidget *AKlabelHeuresVol;
+  GtkObject *AKspinbuttonHeuresVol_adj;
+  GtkWidget *AKspinbuttonHeuresVol;
+  GtkWidget *AKlabelRevision;
+  GtkWidget *AKhboxRevision;
+  GtkObject *AKspinbuttonRevJour_adj;
+  GtkWidget *AKspinbuttonRevJour;
+  GtkObject *AKspinbuttonRevMois_adj;
+  GtkWidget *AKspinbuttonRevMois;
+  GtkObject *AKspinbuttonRevAnnee_adj;
+  GtkWidget *AKspinbuttonRevAnnee;
+  GtkWidget *AKlabelEcheance;
+  GtkWidget *AKhboxEcheance;
+  GtkObject *AKspinbuttonEchJour_adj;
+  GtkWidget *AKspinbuttonEchJour;
+  GtkObject *AKspinbuttonEchMois_adj;
+  GtkWidget *AKspinbuttonEchMois;
+  GtkObject *AKspinbuttonEchAnnee_adj;
+  GtkWidget *AKspinbuttonEchAnnee;
+  GtkWidget *AKalignmentBoutonsAvions;
+  GtkWidget *AKhbuttonboxAvions;
+  GtkWidget *AKboutonAccAjouterAvion;
+  GtkWidget *AKboutonModifierAvion;
+  GtkWidget *AKboutonSupprimerAvion;
+  GtkWidget *AKboutonSecViderAvion;
+  GtkWidget *AKhboxMessagesAvions;
+  GtkWidget *AKlabelSuccesAvions;
+  GtkWidget *AKlabelErreurAvions;
+  GtkWidget *AKhboxRechercheAvion;
+  GtkWidget *AKtextRechercheAvion;
+  GtkWidget *AKboutonRechercherAvion;
+  GtkWidget *AKscrolledwindowAvions;
+  GtkWidget *AKtreeviewAvions;
   GtkWidget *COMalignmentRetourAvions;
   GtkWidget *COMboutonSecRetourAvions;
   GtkWidget *COMlabelOngletGestionAvions;
@@ -158,8 +229,6 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMnotebookPrincipal, "COMnotebookPrincipal");
   gtk_widget_show (COMnotebookPrincipal);
   gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMnotebookPrincipal, TRUE, TRUE, 0);
-  GTK_WIDGET_UNSET_FLAGS (COMnotebookPrincipal, GTK_CAN_FOCUS);
-  gtk_notebook_set_show_tabs (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
   gtk_notebook_set_show_border (GTK_NOTEBOOK (COMnotebookPrincipal), FALSE);
   gtk_notebook_set_scrollable (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
 
@@ -399,6 +468,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletAdmin, "COMlabelOngletAdmin");
   gtk_widget_show (COMlabelOngletAdmin);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 2), COMlabelOngletAdmin);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletAdmin), GTK_JUSTIFY_CENTER);
 
   COMvboxPassager = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxPassager, "COMvboxPassager");
@@ -499,6 +569,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletPassager, "COMlabelOngletPassager");
   gtk_widget_show (COMlabelOngletPassager);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 3), COMlabelOngletPassager);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassager), GTK_JUSTIFY_CENTER);
 
   COMvboxPersonnel = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxPersonnel, "COMvboxPersonnel");
@@ -565,6 +636,68 @@ create_COMwindowPrincipale (void)
   gtk_container_add (GTK_CONTAINER (COMnotebookPersonnel), COMvboxPersonnelAvions);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPersonnelAvions), 8);
 
+  AKvboxAvionsPN = gtk_vbox_new (FALSE, 10);
+  gtk_widget_set_name (AKvboxAvionsPN, "AKvboxAvionsPN");
+  gtk_widget_show (AKvboxAvionsPN);
+  gtk_box_pack_start (GTK_BOX (COMvboxPersonnelAvions), AKvboxAvionsPN, TRUE, TRUE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (AKvboxAvionsPN), 15);
+
+  AKlabelTitreAvionsPN = gtk_label_new ("<b>Rechercher un avion</b>");
+  gtk_widget_set_name (AKlabelTitreAvionsPN, "AKlabelTitreAvionsPN");
+  gtk_widget_show (AKlabelTitreAvionsPN);
+  gtk_box_pack_start (GTK_BOX (AKvboxAvionsPN), AKlabelTitreAvionsPN, FALSE, FALSE, 0);
+  gtk_label_set_use_markup (GTK_LABEL (AKlabelTitreAvionsPN), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelTitreAvionsPN), 0, 0.5);
+
+  AKhboxRechercheAvionPN = gtk_hbox_new (FALSE, 8);
+  gtk_widget_set_name (AKhboxRechercheAvionPN, "AKhboxRechercheAvionPN");
+  gtk_widget_show (AKhboxRechercheAvionPN);
+  gtk_box_pack_start (GTK_BOX (AKvboxAvionsPN), AKhboxRechercheAvionPN, FALSE, FALSE, 0);
+
+  AKlabelImmatPN = gtk_label_new ("Immatriculation :");
+  gtk_widget_set_name (AKlabelImmatPN, "AKlabelImmatPN");
+  gtk_widget_show (AKlabelImmatPN);
+  gtk_box_pack_start (GTK_BOX (AKhboxRechercheAvionPN), AKlabelImmatPN, FALSE, FALSE, 0);
+
+  AKentryImmatPN = gtk_entry_new ();
+  gtk_widget_set_name (AKentryImmatPN, "AKentryImmatPN");
+  gtk_widget_show (AKentryImmatPN);
+  gtk_box_pack_start (GTK_BOX (AKhboxRechercheAvionPN), AKentryImmatPN, FALSE, FALSE, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (AKentryImmatPN), 6);
+  gtk_entry_set_invisible_char (GTK_ENTRY (AKentryImmatPN), 8226);
+  gtk_entry_set_width_chars (GTK_ENTRY (AKentryImmatPN), 15);
+
+  AKbuttonRechercherPN = gtk_button_new_with_mnemonic ("Rechercher");
+  gtk_widget_set_name (AKbuttonRechercherPN, "AKbuttonRechercherPN");
+  gtk_widget_show (AKbuttonRechercherPN);
+  gtk_box_pack_start (GTK_BOX (AKhboxRechercheAvionPN), AKbuttonRechercherPN, FALSE, FALSE, 0);
+
+  AKbuttonAfficherToutPN = gtk_button_new_with_mnemonic ("Afficher tout");
+  gtk_widget_set_name (AKbuttonAfficherToutPN, "AKbuttonAfficherToutPN");
+  gtk_widget_show (AKbuttonAfficherToutPN);
+  gtk_box_pack_start (GTK_BOX (AKhboxRechercheAvionPN), AKbuttonAfficherToutPN, FALSE, FALSE, 0);
+
+  AKscrolledAvionsPN = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (AKscrolledAvionsPN, "AKscrolledAvionsPN");
+  gtk_widget_show (AKscrolledAvionsPN);
+  gtk_box_pack_start (GTK_BOX (AKvboxAvionsPN), AKscrolledAvionsPN, TRUE, TRUE, 0);
+  GTK_WIDGET_UNSET_FLAGS (AKscrolledAvionsPN, GTK_CAN_FOCUS);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (AKscrolledAvionsPN), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (AKscrolledAvionsPN), GTK_SHADOW_IN);
+
+  AKtreeviewAvionsPN = gtk_tree_view_new ();
+  gtk_widget_set_name (AKtreeviewAvionsPN, "AKtreeviewAvionsPN");
+  gtk_widget_show (AKtreeviewAvionsPN);
+  gtk_container_add (GTK_CONTAINER (AKscrolledAvionsPN), AKtreeviewAvionsPN);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (AKtreeviewAvionsPN), TRUE);
+  gtk_tree_view_set_enable_search (GTK_TREE_VIEW (AKtreeviewAvionsPN), FALSE);
+
+  AKlabelMessagePN = gtk_label_new ("");
+  gtk_widget_set_name (AKlabelMessagePN, "AKlabelMessagePN");
+  gtk_widget_show (AKlabelMessagePN);
+  gtk_box_pack_start (GTK_BOX (AKvboxAvionsPN), AKlabelMessagePN, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelMessagePN), 0, 0.5);
+
   COMlabelOngletPersonnelAvions = gtk_label_new ("Avions");
   gtk_widget_set_name (COMlabelOngletPersonnelAvions, "COMlabelOngletPersonnelAvions");
   gtk_widget_show (COMlabelOngletPersonnelAvions);
@@ -575,6 +708,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletPersonnel, "COMlabelOngletPersonnel");
   gtk_widget_show (COMlabelOngletPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 4), COMlabelOngletPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPassagers = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionPassagers, "COMvboxGestionPassagers");
@@ -603,6 +737,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionPassagers, "COMlabelOngletGestionPassagers");
   gtk_widget_show (COMlabelOngletGestionPassagers);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 5), COMlabelOngletGestionPassagers);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPassagers), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionVols = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionVols, "COMvboxGestionVols");
@@ -631,6 +766,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionVols, "COMlabelOngletGestionVols");
   gtk_widget_show (COMlabelOngletGestionVols);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 6), COMlabelOngletGestionVols);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionVols), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionReservations = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionReservations, "COMvboxGestionReservations");
@@ -659,6 +795,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionReservations, "COMlabelOngletGestionReservations");
   gtk_widget_show (COMlabelOngletGestionReservations);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 7), COMlabelOngletGestionReservations);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionReservations), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPersonnel = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionPersonnel, "COMvboxGestionPersonnel");
@@ -687,6 +824,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionPersonnel, "COMlabelOngletGestionPersonnel");
   gtk_widget_show (COMlabelOngletGestionPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 8), COMlabelOngletGestionPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAvions = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionAvions, "COMvboxGestionAvions");
@@ -699,6 +837,377 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (COMlabelTitreGestionAvions);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), COMlabelTitreGestionAvions, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionAvions), GTK_JUSTIFY_CENTER);
+
+  AKtableFormAvion = gtk_table_new (6, 4, FALSE);
+  gtk_widget_set_name (AKtableFormAvion, "AKtableFormAvion");
+  gtk_widget_show (AKtableFormAvion);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), AKtableFormAvion, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (AKtableFormAvion), 3);
+  gtk_table_set_col_spacings (GTK_TABLE (AKtableFormAvion), 6);
+
+  AKlabelImmatriculation = gtk_label_new ("Immatriculation :");
+  gtk_widget_set_name (AKlabelImmatriculation, "AKlabelImmatriculation");
+  gtk_widget_show (AKlabelImmatriculation);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelImmatriculation, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelImmatriculation), 0, 0.5);
+
+  AKtextImmatriculation = gtk_entry_new ();
+  gtk_widget_set_name (AKtextImmatriculation, "AKtextImmatriculation");
+  gtk_widget_show (AKtextImmatriculation);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKtextImmatriculation, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (AKtextImmatriculation), 6);
+  gtk_entry_set_invisible_char (GTK_ENTRY (AKtextImmatriculation), 9679);
+
+  AKlabelConstructeur = gtk_label_new ("Constructeur :");
+  gtk_widget_set_name (AKlabelConstructeur, "AKlabelConstructeur");
+  gtk_widget_show (AKlabelConstructeur);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelConstructeur, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelConstructeur), 0, 0.5);
+
+  AKcomboboxConstructeur = gtk_combo_box_new_text ();
+  gtk_widget_set_name (AKcomboboxConstructeur, "AKcomboboxConstructeur");
+  gtk_widget_show (AKcomboboxConstructeur);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKcomboboxConstructeur, 3, 4, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxConstructeur), "Airbus");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxConstructeur), "Boeing");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxConstructeur), "ATR");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxConstructeur), "Embraer");
+
+  AKlabelModele = gtk_label_new ("Mod\303\250le :");
+  gtk_widget_set_name (AKlabelModele, "AKlabelModele");
+  gtk_widget_show (AKlabelModele);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelModele, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelModele), 0, 0.5);
+
+  AKtextModele = gtk_entry_new ();
+  gtk_widget_set_name (AKtextModele, "AKtextModele");
+  gtk_widget_show (AKtextModele);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKtextModele, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (AKtextModele), 19);
+  gtk_entry_set_invisible_char (GTK_ENTRY (AKtextModele), 9679);
+
+  AKlabelCapacite = gtk_label_new ("Capacit\303\251 :");
+  gtk_widget_set_name (AKlabelCapacite, "AKlabelCapacite");
+  gtk_widget_show (AKlabelCapacite);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelCapacite, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelCapacite), 0, 0.5);
+
+  AKspinbuttonCapacite_adj = gtk_adjustment_new (150, 10, 500, 1, 10, 0);
+  AKspinbuttonCapacite = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonCapacite_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonCapacite, "AKspinbuttonCapacite");
+  gtk_widget_show (AKspinbuttonCapacite);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKspinbuttonCapacite, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonCapacite), TRUE);
+
+  AKlabelAnnee = gtk_label_new ("Ann\303\251e de service :");
+  gtk_widget_set_name (AKlabelAnnee, "AKlabelAnnee");
+  gtk_widget_show (AKlabelAnnee);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelAnnee, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelAnnee), 0, 0.5);
+
+  AKspinbuttonAnnee_adj = gtk_adjustment_new (2020, 1990, 2026, 1, 10, 0);
+  AKspinbuttonAnnee = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonAnnee_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonAnnee, "AKspinbuttonAnnee");
+  gtk_widget_show (AKspinbuttonAnnee);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKspinbuttonAnnee, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonAnnee), TRUE);
+
+  AKlabelAeroport = gtk_label_new ("A\303\251roport d'attache :");
+  gtk_widget_set_name (AKlabelAeroport, "AKlabelAeroport");
+  gtk_widget_show (AKlabelAeroport);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelAeroport, 2, 3, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelAeroport), 0, 0.5);
+
+  AKcomboboxAeroport = gtk_combo_box_new_text ();
+  gtk_widget_set_name (AKcomboboxAeroport, "AKcomboboxAeroport");
+  gtk_widget_show (AKcomboboxAeroport);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKcomboboxAeroport, 3, 4, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxAeroport), "TUN");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxAeroport), "DJE");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxAeroport), "MIR");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxAeroport), "SFA");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxAeroport), "NBE");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxAeroport), "TOE");
+
+  AKlabelType = gtk_label_new ("Type :");
+  gtk_widget_set_name (AKlabelType, "AKlabelType");
+  gtk_widget_show (AKlabelType);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelType, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelType), 0, 0.5);
+
+  AKhboxType = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (AKhboxType, "AKhboxType");
+  gtk_widget_show (AKhboxType);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKhboxType, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  AKradioRegional = gtk_radio_button_new_with_mnemonic (NULL, "R\303\251gional");
+  gtk_widget_set_name (AKradioRegional, "AKradioRegional");
+  gtk_widget_show (AKradioRegional);
+  gtk_box_pack_start (GTK_BOX (AKhboxType), AKradioRegional, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (AKradioRegional), AKradioRegional_group);
+  AKradioRegional_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (AKradioRegional));
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (AKradioRegional), TRUE);
+
+  AKradioMoyen = gtk_radio_button_new_with_mnemonic (NULL, "Moyen-courrier");
+  gtk_widget_set_name (AKradioMoyen, "AKradioMoyen");
+  gtk_widget_show (AKradioMoyen);
+  gtk_box_pack_start (GTK_BOX (AKhboxType), AKradioMoyen, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (AKradioMoyen), AKradioRegional_group);
+  AKradioRegional_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (AKradioMoyen));
+
+  AKradioLong = gtk_radio_button_new_with_mnemonic (NULL, "Long-courrier");
+  gtk_widget_set_name (AKradioLong, "AKradioLong");
+  gtk_widget_show (AKradioLong);
+  gtk_box_pack_start (GTK_BOX (AKhboxType), AKradioLong, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (AKradioLong), AKradioRegional_group);
+  AKradioRegional_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (AKradioLong));
+
+  AKlabelEtat = gtk_label_new ("\303\211tat :");
+  gtk_widget_set_name (AKlabelEtat, "AKlabelEtat");
+  gtk_widget_show (AKlabelEtat);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelEtat, 2, 3, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelEtat), 0, 0.5);
+
+  AKcomboboxEtat = gtk_combo_box_new_text ();
+  gtk_widget_set_name (AKcomboboxEtat, "AKcomboboxEtat");
+  gtk_widget_show (AKcomboboxEtat);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKcomboboxEtat, 3, 4, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxEtat), "Operationnel");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxEtat), "En_Maintenance");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (AKcomboboxEtat), "Hors_service");
+
+  AKlabelOptions = gtk_label_new ("Options :");
+  gtk_widget_set_name (AKlabelOptions, "AKlabelOptions");
+  gtk_widget_show (AKlabelOptions);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelOptions, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelOptions), 0, 0.5);
+
+  AKhboxOptions = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (AKhboxOptions, "AKhboxOptions");
+  gtk_widget_show (AKhboxOptions);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKhboxOptions, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  AKcheckWifi = gtk_check_button_new_with_mnemonic ("Wi-Fi");
+  gtk_widget_set_name (AKcheckWifi, "AKcheckWifi");
+  gtk_widget_show (AKcheckWifi);
+  gtk_box_pack_start (GTK_BOX (AKhboxOptions), AKcheckWifi, FALSE, FALSE, 0);
+
+  AKcheckDivertissement = gtk_check_button_new_with_mnemonic ("Divertissement");
+  gtk_widget_set_name (AKcheckDivertissement, "AKcheckDivertissement");
+  gtk_widget_show (AKcheckDivertissement);
+  gtk_box_pack_start (GTK_BOX (AKhboxOptions), AKcheckDivertissement, FALSE, FALSE, 0);
+
+  AKcheckBusiness = gtk_check_button_new_with_mnemonic ("Business");
+  gtk_widget_set_name (AKcheckBusiness, "AKcheckBusiness");
+  gtk_widget_show (AKcheckBusiness);
+  gtk_box_pack_start (GTK_BOX (AKhboxOptions), AKcheckBusiness, FALSE, FALSE, 0);
+
+  AKlabelHeuresVol = gtk_label_new ("Heures de vol :");
+  gtk_widget_set_name (AKlabelHeuresVol, "AKlabelHeuresVol");
+  gtk_widget_show (AKlabelHeuresVol);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelHeuresVol, 2, 3, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelHeuresVol), 0, 0.5);
+
+  AKspinbuttonHeuresVol_adj = gtk_adjustment_new (0, 0, 200000, 1, 10, 0);
+  AKspinbuttonHeuresVol = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonHeuresVol_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonHeuresVol, "AKspinbuttonHeuresVol");
+  gtk_widget_show (AKspinbuttonHeuresVol);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKspinbuttonHeuresVol, 3, 4, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonHeuresVol), TRUE);
+
+  AKlabelRevision = gtk_label_new ("Derni\303\250re r\303\251vision :");
+  gtk_widget_set_name (AKlabelRevision, "AKlabelRevision");
+  gtk_widget_show (AKlabelRevision);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelRevision, 0, 1, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelRevision), 0, 0.5);
+
+  AKhboxRevision = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (AKhboxRevision, "AKhboxRevision");
+  gtk_widget_show (AKhboxRevision);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKhboxRevision, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  AKspinbuttonRevJour_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  AKspinbuttonRevJour = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonRevJour_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonRevJour, "AKspinbuttonRevJour");
+  gtk_widget_show (AKspinbuttonRevJour);
+  gtk_box_pack_start (GTK_BOX (AKhboxRevision), AKspinbuttonRevJour, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonRevJour), TRUE);
+
+  AKspinbuttonRevMois_adj = gtk_adjustment_new (1, 1, 12, 1, 10, 0);
+  AKspinbuttonRevMois = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonRevMois_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonRevMois, "AKspinbuttonRevMois");
+  gtk_widget_show (AKspinbuttonRevMois);
+  gtk_box_pack_start (GTK_BOX (AKhboxRevision), AKspinbuttonRevMois, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonRevMois), TRUE);
+
+  AKspinbuttonRevAnnee_adj = gtk_adjustment_new (2026, 1990, 2040, 1, 10, 0);
+  AKspinbuttonRevAnnee = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonRevAnnee_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonRevAnnee, "AKspinbuttonRevAnnee");
+  gtk_widget_show (AKspinbuttonRevAnnee);
+  gtk_box_pack_start (GTK_BOX (AKhboxRevision), AKspinbuttonRevAnnee, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonRevAnnee), TRUE);
+
+  AKlabelEcheance = gtk_label_new ("Prochaine \303\251ch\303\251ance :");
+  gtk_widget_set_name (AKlabelEcheance, "AKlabelEcheance");
+  gtk_widget_show (AKlabelEcheance);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKlabelEcheance, 2, 3, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelEcheance), 0, 0.5);
+
+  AKhboxEcheance = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (AKhboxEcheance, "AKhboxEcheance");
+  gtk_widget_show (AKhboxEcheance);
+  gtk_table_attach (GTK_TABLE (AKtableFormAvion), AKhboxEcheance, 3, 4, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  AKspinbuttonEchJour_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  AKspinbuttonEchJour = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonEchJour_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonEchJour, "AKspinbuttonEchJour");
+  gtk_widget_show (AKspinbuttonEchJour);
+  gtk_box_pack_start (GTK_BOX (AKhboxEcheance), AKspinbuttonEchJour, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonEchJour), TRUE);
+
+  AKspinbuttonEchMois_adj = gtk_adjustment_new (1, 1, 12, 1, 10, 0);
+  AKspinbuttonEchMois = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonEchMois_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonEchMois, "AKspinbuttonEchMois");
+  gtk_widget_show (AKspinbuttonEchMois);
+  gtk_box_pack_start (GTK_BOX (AKhboxEcheance), AKspinbuttonEchMois, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonEchMois), TRUE);
+
+  AKspinbuttonEchAnnee_adj = gtk_adjustment_new (2026, 1990, 2040, 1, 10, 0);
+  AKspinbuttonEchAnnee = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonEchAnnee_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonEchAnnee, "AKspinbuttonEchAnnee");
+  gtk_widget_show (AKspinbuttonEchAnnee);
+  gtk_box_pack_start (GTK_BOX (AKhboxEcheance), AKspinbuttonEchAnnee, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonEchAnnee), TRUE);
+
+  AKalignmentBoutonsAvions = gtk_alignment_new (0.5, 0.5, 0, 1);
+  gtk_widget_set_name (AKalignmentBoutonsAvions, "AKalignmentBoutonsAvions");
+  gtk_widget_show (AKalignmentBoutonsAvions);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), AKalignmentBoutonsAvions, FALSE, FALSE, 0);
+
+  AKhbuttonboxAvions = gtk_hbutton_box_new ();
+  gtk_widget_set_name (AKhbuttonboxAvions, "AKhbuttonboxAvions");
+  gtk_widget_show (AKhbuttonboxAvions);
+  gtk_container_add (GTK_CONTAINER (AKalignmentBoutonsAvions), AKhbuttonboxAvions);
+  gtk_box_set_spacing (GTK_BOX (AKhbuttonboxAvions), 8);
+
+  AKboutonAccAjouterAvion = gtk_button_new_with_mnemonic ("Ajouter");
+  gtk_widget_set_name (AKboutonAccAjouterAvion, "AKboutonAccAjouterAvion");
+  gtk_widget_show (AKboutonAccAjouterAvion);
+  gtk_container_add (GTK_CONTAINER (AKhbuttonboxAvions), AKboutonAccAjouterAvion);
+  GTK_WIDGET_SET_FLAGS (AKboutonAccAjouterAvion, GTK_CAN_DEFAULT);
+
+  AKboutonModifierAvion = gtk_button_new_with_mnemonic ("Modifier");
+  gtk_widget_set_name (AKboutonModifierAvion, "AKboutonModifierAvion");
+  gtk_widget_show (AKboutonModifierAvion);
+  gtk_container_add (GTK_CONTAINER (AKhbuttonboxAvions), AKboutonModifierAvion);
+  GTK_WIDGET_SET_FLAGS (AKboutonModifierAvion, GTK_CAN_DEFAULT);
+
+  AKboutonSupprimerAvion = gtk_button_new_with_mnemonic ("Supprimer");
+  gtk_widget_set_name (AKboutonSupprimerAvion, "AKboutonSupprimerAvion");
+  gtk_widget_show (AKboutonSupprimerAvion);
+  gtk_container_add (GTK_CONTAINER (AKhbuttonboxAvions), AKboutonSupprimerAvion);
+  GTK_WIDGET_SET_FLAGS (AKboutonSupprimerAvion, GTK_CAN_DEFAULT);
+
+  AKboutonSecViderAvion = gtk_button_new_with_mnemonic ("Vider");
+  gtk_widget_set_name (AKboutonSecViderAvion, "AKboutonSecViderAvion");
+  gtk_widget_show (AKboutonSecViderAvion);
+  gtk_container_add (GTK_CONTAINER (AKhbuttonboxAvions), AKboutonSecViderAvion);
+  GTK_WIDGET_SET_FLAGS (AKboutonSecViderAvion, GTK_CAN_DEFAULT);
+
+  AKhboxMessagesAvions = gtk_hbox_new (TRUE, 0);
+  gtk_widget_set_name (AKhboxMessagesAvions, "AKhboxMessagesAvions");
+  gtk_widget_show (AKhboxMessagesAvions);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), AKhboxMessagesAvions, FALSE, FALSE, 0);
+
+  AKlabelSuccesAvions = gtk_label_new ("");
+  gtk_widget_set_name (AKlabelSuccesAvions, "AKlabelSuccesAvions");
+  gtk_widget_show (AKlabelSuccesAvions);
+  gtk_box_pack_start (GTK_BOX (AKhboxMessagesAvions), AKlabelSuccesAvions, TRUE, TRUE, 0);
+
+  AKlabelErreurAvions = gtk_label_new ("");
+  gtk_widget_set_name (AKlabelErreurAvions, "AKlabelErreurAvions");
+  gtk_widget_show (AKlabelErreurAvions);
+  gtk_box_pack_start (GTK_BOX (AKhboxMessagesAvions), AKlabelErreurAvions, TRUE, TRUE, 0);
+
+  AKhboxRechercheAvion = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (AKhboxRechercheAvion, "AKhboxRechercheAvion");
+  gtk_widget_show (AKhboxRechercheAvion);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), AKhboxRechercheAvion, FALSE, FALSE, 0);
+
+  AKtextRechercheAvion = gtk_entry_new ();
+  gtk_widget_set_name (AKtextRechercheAvion, "AKtextRechercheAvion");
+  gtk_widget_show (AKtextRechercheAvion);
+  gtk_box_pack_start (GTK_BOX (AKhboxRechercheAvion), AKtextRechercheAvion, TRUE, TRUE, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (AKtextRechercheAvion), 29);
+  gtk_entry_set_invisible_char (GTK_ENTRY (AKtextRechercheAvion), 9679);
+
+  AKboutonRechercherAvion = gtk_button_new_with_mnemonic ("Rechercher");
+  gtk_widget_set_name (AKboutonRechercherAvion, "AKboutonRechercherAvion");
+  gtk_widget_show (AKboutonRechercherAvion);
+  gtk_box_pack_start (GTK_BOX (AKhboxRechercheAvion), AKboutonRechercherAvion, FALSE, FALSE, 0);
+  GTK_WIDGET_SET_FLAGS (AKboutonRechercherAvion, GTK_CAN_DEFAULT);
+
+  AKscrolledwindowAvions = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (AKscrolledwindowAvions, "AKscrolledwindowAvions");
+  gtk_widget_show (AKscrolledwindowAvions);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), AKscrolledwindowAvions, TRUE, TRUE, 0);
+  gtk_widget_set_size_request (AKscrolledwindowAvions, -1, 150);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (AKscrolledwindowAvions), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (AKscrolledwindowAvions), GTK_SHADOW_IN);
+
+  AKtreeviewAvions = gtk_tree_view_new ();
+  gtk_widget_set_name (AKtreeviewAvions, "AKtreeviewAvions");
+  gtk_widget_show (AKtreeviewAvions);
+  gtk_container_add (GTK_CONTAINER (AKscrolledwindowAvions), AKtreeviewAvions);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (AKtreeviewAvions), TRUE);
 
   COMalignmentRetourAvions = gtk_alignment_new (0.5, 0.5, 0, 1);
   gtk_widget_set_name (COMalignmentRetourAvions, "COMalignmentRetourAvions");
@@ -715,6 +1224,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionAvions, "COMlabelOngletGestionAvions");
   gtk_widget_show (COMlabelOngletGestionAvions);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 9), COMlabelOngletGestionAvions);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAvions), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAeroports = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionAeroports, "COMvboxGestionAeroports");
@@ -743,6 +1253,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionAeroports, "COMlabelOngletGestionAeroports");
   gtk_widget_show (COMlabelOngletGestionAeroports);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 10), COMlabelOngletGestionAeroports);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAeroports), GTK_JUSTIFY_CENTER);
 
   g_signal_connect ((gpointer) COMwindowPrincipale, "destroy",
                     G_CALLBACK (on_COMwindowPrincipale_destroy),
@@ -786,6 +1297,12 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
+  g_signal_connect ((gpointer) AKbuttonRechercherPN, "clicked",
+                    G_CALLBACK (on_AKbuttonRechercherPN_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKbuttonAfficherToutPN, "clicked",
+                    G_CALLBACK (on_AKbuttonAfficherToutPN_clicked),
+                    NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourPassagers, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
                     NULL);
@@ -797,6 +1314,42 @@ create_COMwindowPrincipale (void)
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKradioRegional, "toggled",
+                    G_CALLBACK (on_AKradioRegional_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) AKradioMoyen, "toggled",
+                    G_CALLBACK (on_AKradioMoyen_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) AKradioLong, "toggled",
+                    G_CALLBACK (on_AKradioLong_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) AKcheckWifi, "toggled",
+                    G_CALLBACK (on_AKcheckWifi_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) AKcheckDivertissement, "toggled",
+                    G_CALLBACK (on_AKcheckDivertissement_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) AKcheckBusiness, "toggled",
+                    G_CALLBACK (on_AKcheckBusiness_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) AKboutonAccAjouterAvion, "clicked",
+                    G_CALLBACK (on_AKboutonAccAjouterAvion_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKboutonModifierAvion, "clicked",
+                    G_CALLBACK (on_AKboutonModifierAvion_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKboutonSupprimerAvion, "clicked",
+                    G_CALLBACK (on_AKboutonSupprimerAvion_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKboutonSecViderAvion, "clicked",
+                    G_CALLBACK (on_AKboutonSecViderAvion_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKboutonRechercherAvion, "clicked",
+                    G_CALLBACK (on_AKboutonRechercherAvion_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKtreeviewAvions, "row_activated",
+                    G_CALLBACK (on_AKtreeviewAvions_row_activated),
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourAvions, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
@@ -874,6 +1427,16 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPersonnelPlanning, "COMvboxPersonnelPlanning");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPersonnelPlanning, "COMlabelOngletPersonnelPlanning");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPersonnelAvions, "COMvboxPersonnelAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKvboxAvionsPN, "AKvboxAvionsPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelTitreAvionsPN, "AKlabelTitreAvionsPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxRechercheAvionPN, "AKhboxRechercheAvionPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelImmatPN, "AKlabelImmatPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKentryImmatPN, "AKentryImmatPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKbuttonRechercherPN, "AKbuttonRechercherPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKbuttonAfficherToutPN, "AKbuttonAfficherToutPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKscrolledAvionsPN, "AKscrolledAvionsPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtreeviewAvionsPN, "AKtreeviewAvionsPN");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelMessagePN, "AKlabelMessagePN");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPersonnelAvions, "COMlabelOngletPersonnelAvions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPersonnel, "COMlabelOngletPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionPassagers, "COMvboxGestionPassagers");
@@ -898,6 +1461,57 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionPersonnel, "COMlabelOngletGestionPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionAvions, "COMvboxGestionAvions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionAvions, "COMlabelTitreGestionAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtableFormAvion, "AKtableFormAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelImmatriculation, "AKlabelImmatriculation");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtextImmatriculation, "AKtextImmatriculation");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelConstructeur, "AKlabelConstructeur");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKcomboboxConstructeur, "AKcomboboxConstructeur");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelModele, "AKlabelModele");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtextModele, "AKtextModele");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelCapacite, "AKlabelCapacite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonCapacite, "AKspinbuttonCapacite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelAnnee, "AKlabelAnnee");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonAnnee, "AKspinbuttonAnnee");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelAeroport, "AKlabelAeroport");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKcomboboxAeroport, "AKcomboboxAeroport");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelType, "AKlabelType");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxType, "AKhboxType");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKradioRegional, "AKradioRegional");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKradioMoyen, "AKradioMoyen");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKradioLong, "AKradioLong");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelEtat, "AKlabelEtat");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKcomboboxEtat, "AKcomboboxEtat");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelOptions, "AKlabelOptions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxOptions, "AKhboxOptions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKcheckWifi, "AKcheckWifi");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKcheckDivertissement, "AKcheckDivertissement");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKcheckBusiness, "AKcheckBusiness");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelHeuresVol, "AKlabelHeuresVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonHeuresVol, "AKspinbuttonHeuresVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelRevision, "AKlabelRevision");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxRevision, "AKhboxRevision");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonRevJour, "AKspinbuttonRevJour");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonRevMois, "AKspinbuttonRevMois");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonRevAnnee, "AKspinbuttonRevAnnee");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelEcheance, "AKlabelEcheance");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxEcheance, "AKhboxEcheance");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonEchJour, "AKspinbuttonEchJour");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonEchMois, "AKspinbuttonEchMois");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonEchAnnee, "AKspinbuttonEchAnnee");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKalignmentBoutonsAvions, "AKalignmentBoutonsAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhbuttonboxAvions, "AKhbuttonboxAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonAccAjouterAvion, "AKboutonAccAjouterAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonModifierAvion, "AKboutonModifierAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonSupprimerAvion, "AKboutonSupprimerAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonSecViderAvion, "AKboutonSecViderAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxMessagesAvions, "AKhboxMessagesAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelSuccesAvions, "AKlabelSuccesAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelErreurAvions, "AKlabelErreurAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxRechercheAvion, "AKhboxRechercheAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtextRechercheAvion, "AKtextRechercheAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonRechercherAvion, "AKboutonRechercherAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKscrolledwindowAvions, "AKscrolledwindowAvions");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtreeviewAvions, "AKtreeviewAvions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourAvions, "COMalignmentRetourAvions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourAvions, "COMboutonSecRetourAvions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionAvions, "COMlabelOngletGestionAvions");
@@ -909,3 +1523,4 @@ create_COMwindowPrincipale (void)
 
   return COMwindowPrincipale;
 }
+

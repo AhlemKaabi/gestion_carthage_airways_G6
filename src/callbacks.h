@@ -53,3 +53,101 @@ on_COMboutonSecDeconnexion_clicked     (GtkButton       *button,
 void
 on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
                                         gpointer         user_data);
+
+void
+on_AKradioRegional_toggled             (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+
+void
+on_AKradioMoyen_toggled                (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+
+void
+on_AKradioLong_toggled                 (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+
+void
+on_AKcheckWifi_toggled                 (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+
+void
+on_AKcheckDivertissement_toggled       (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+
+void
+on_AKcheckBusiness_toggled             (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+                                        
+/* ======================= MODULE AVIONS (AK) ======================= */
+ 
+void
+on_AKboutonAccAjouterAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+ 
+void
+on_AKboutonModifierAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+ 
+void
+on_AKboutonSupprimerAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+ 
+void
+on_AKboutonSecViderAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+ 
+void
+on_AKboutonRechercherAvion_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+ 
+void
+on_AKbuttonRechercherPN_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+ 
+void
+on_AKbuttonAfficherToutPN_clicked
+                                        (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+ 
+void
+on_AKradioRegional_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+ 
+void
+on_AKradioMoyen_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+ 
+void
+on_AKradioLong_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+ 
+void
+on_AKcheckWifi_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+ 
+void
+on_AKcheckDivertissement_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+ 
+void
+on_AKcheckBusiness_toggled
+                                        (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+ 
+void
+on_AKtreeviewAvions_row_activated      (GtkTreeView     *treeview,
+                                        GtkTreePath     *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer         user_data);                                        
+                                        
