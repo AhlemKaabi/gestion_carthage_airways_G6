@@ -9,6 +9,7 @@
 #include "callbacks.h"
 #include "interface.h"
 #include "support.h"
+#include "reservation.h"
 
 #include "ecrans.h"
 #include "outils.h"
