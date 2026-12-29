@@ -53,6 +53,15 @@ Reservation chercher_reservation(char *filename, char *id_res);
 double calculer_prix_reservation(double prix_base, char *classe, int repas, int bagages, double remise_fidelite);
 int verifier_conflit_horaire(char *file_res, char *file_vols, char *id_passager, VolInfo nouveau_vol);
 int modifier_siege_passager(char *filename, char *id_res, char *nouveau_siege);
-double annuler_reservation_passager(char *filename, char *id_res, int heures_avant_depart);
+double annuler_reservation_passager(char *filename, char *id_res, double heures_avant_depart);
 
+
+int verifier_reservation(char *filename, Reservation r, char *message);
+int chercher_vol_res(char *file_vols, char *num_vol, VolInfo *v);
+double heures_avant_vol(VolInfo v);
+DateRes aujourdhui_res(void);
+void nouvel_id_res(char *filename, char *id_res);
+void afficher_reservations(GtkWidget *liste, char *filename, char *id_passager,
+                           char *num_vol, char *classe, char *statut);
+void afficher_vols_res(GtkWidget *liste, char *file_vols, char *depart, char *destination);
 #endif // RESERVATION.H INCLUDED
