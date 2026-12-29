@@ -4,6 +4,11 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <gtk/gtk.h>
+
+#define FICHIER_RESERVATIONS "../data/reservations.txt"
+#define FICHIER_VOLS_RES "../data/vols-reservation.txt"
+
 typedef struct
 {
     int jour;
