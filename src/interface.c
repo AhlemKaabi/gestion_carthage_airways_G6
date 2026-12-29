@@ -81,8 +81,61 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMvboxPassagerVols;
   GtkWidget *COMlabelOngletPassagerVols;
   GtkWidget *COMvboxPassagerReserver;
+  GtkWidget *ALhboxReserver;
+  GtkWidget *ALvboxVolsDispo;
+  GtkWidget *ALlabelTitreVolsDispo;
+  GtkWidget *ALhboxFiltreVolsDispo;
+  GtkWidget *ALlabelFiltreDepart;
+  GtkWidget *ALtextFiltreDepart;
+  GtkWidget *ALlabelFiltreDestination;
+  GtkWidget *ALtextFiltreDestination;
+  GtkWidget *ALboutonFiltrerVolsDispo;
+  GtkWidget *ALscrolledVolsDispo;
+  GtkWidget *ALtreeviewVolsDispo;
+  GtkWidget *ALvboxFormReserver;
+  GtkWidget *ALframeReserver;
+  GtkWidget *ALtableReserver;
+  GtkWidget *ALlabelVolChoisi;
+  GtkWidget *ALlabelVolChoisiValeur;
+  GtkWidget *ALlabelClasseReserver;
+  GtkWidget *ALvboxClassesReserver;
+  GtkWidget *ALradioEconomique;
+  GSList *ALradioEconomique_group = NULL;
+  GtkWidget *ALradioAffaires;
+  GtkWidget *ALradioPremiere;
+  GtkWidget *ALlabelSiegeReserver;
+  GtkWidget *ALtextSiegeReserver;
+  GtkWidget *ALlabelServicesReserver;
+  GtkWidget *ALvboxServicesReserver;
+  GtkWidget *ALcheckRepasReserver;
+  GtkWidget *ALcheckPmrReserver;
+  GtkWidget *ALcheckBagageReserver;
+  GtkWidget *ALlabelPrixReserver;
+  GtkWidget *ALlabelPrixTotalReserver;
+  GtkWidget *ALlabelFrameReserver;
+  GtkWidget *ALhbuttonboxReserver;
+  GtkWidget *ALboutonCalculerPrix;
+  GtkWidget *ALboutonConfirmerReservation;
+  GtkWidget *ALlabelMsgReserver;
   GtkWidget *COMlabelOngletPassagerReserver;
   GtkWidget *COMvboxPassagerReservations;
+  GtkWidget *ALvboxMesRes;
+  GtkWidget *ALlabelTitreMesRes;
+  GtkWidget *ALscrolledMesRes;
+  GtkWidget *ALtreeviewMesRes;
+  GtkWidget *ALhboxActionsMesRes;
+  GtkWidget *ALframeMesRes;
+  GtkWidget *ALtableMesRes;
+  GtkWidget *ALlabelResSelect;
+  GtkWidget *ALlabelResSelectValeur;
+  GtkWidget *ALlabelNouveauSiege;
+  GtkWidget *ALtextNouveauSiege;
+  GtkWidget *ALlabelFrameMesRes;
+  GtkWidget *ALhbuttonboxMesRes;
+  GtkWidget *ALboutonModifierSiege;
+  GtkWidget *ALboutonAnnulerRes;
+  GtkWidget *ALboutonActualiserMesRes;
+  GtkWidget *ALlabelMsgMesRes;
   GtkWidget *COMlabelOngletPassagerReservations;
   GtkWidget *COMvboxPassagerAeroports;
   GtkWidget *COMlabelOngletPassagerAeroports;
@@ -112,6 +165,63 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMlabelOngletGestionVols;
   GtkWidget *COMvboxGestionReservations;
   GtkWidget *COMlabelTitreGestionReservations;
+  GtkWidget *ALhboxAdminRes;
+  GtkWidget *ALvboxGaucheAdminRes;
+  GtkWidget *ALframeFormRes;
+  GtkWidget *ALtableFormRes;
+  GtkWidget *ALlabelIdRes;
+  GtkWidget *ALtextIdRes;
+  GtkWidget *ALlabelIdPassagerRes;
+  GtkWidget *ALtextIdPassagerRes;
+  GtkWidget *ALlabelNumVolRes;
+  GtkWidget *ALtextNumVolRes;
+  GtkWidget *ALlabelDateRes;
+  GtkWidget *ALhboxDateRes;
+  GtkObject *ALspinJourRes_adj;
+  GtkWidget *ALspinJourRes;
+  GtkObject *ALspinMoisRes_adj;
+  GtkWidget *ALspinMoisRes;
+  GtkObject *ALspinAnneeRes_adj;
+  GtkWidget *ALspinAnneeRes;
+  GtkWidget *ALlabelClasseRes;
+  GtkWidget *ALhboxClasseSiegeRes;
+  GtkWidget *ALcomboClasseRes;
+  GtkWidget *ALlabelSiegeRes;
+  GtkWidget *ALtextSiegeRes;
+  GtkWidget *ALlabelServicesRes;
+  GtkWidget *ALhboxServicesRes;
+  GtkWidget *ALcheckRepasRes;
+  GtkWidget *ALcheckPmrRes;
+  GtkWidget *ALcheckBagageRes;
+  GtkWidget *ALlabelStatutRes;
+  GtkWidget *ALhboxStatutPrixRes;
+  GtkWidget *ALcomboStatutRes;
+  GtkWidget *ALlabelPrixRes;
+  GtkWidget *ALlabelPrixValeurRes;
+  GtkWidget *ALlabelFrameFormRes;
+  GtkWidget *ALhbuttonboxCrudRes;
+  GtkWidget *ALboutonAjouterRes;
+  GtkWidget *ALboutonModifierRes;
+  GtkWidget *ALboutonSupprimerRes;
+  GtkWidget *ALboutonViderRes;
+  GtkWidget *ALlabelMsgAdminRes;
+  GtkWidget *ALvboxDroiteAdminRes;
+  GtkWidget *ALframeRechRes;
+  GtkWidget *ALtableRechRes;
+  GtkWidget *ALlabelRechIdPassager;
+  GtkWidget *ALtextRechIdPassager;
+  GtkWidget *ALlabelRechNumVol;
+  GtkWidget *ALtextRechNumVol;
+  GtkWidget *ALlabelRechClasse;
+  GtkWidget *ALcomboRechClasse;
+  GtkWidget *ALlabelRechStatut;
+  GtkWidget *ALcomboRechStatut;
+  GtkWidget *ALhbuttonboxRechRes;
+  GtkWidget *ALboutonRechercherRes;
+  GtkWidget *ALboutonAfficherToutRes;
+  GtkWidget *ALlabelFrameRechRes;
+  GtkWidget *ALscrolledAdminRes;
+  GtkWidget *ALtreeviewAdminRes;
   GtkWidget *COMalignmentRetourReservations;
   GtkWidget *COMboutonSecRetourReservations;
   GtkWidget *COMlabelOngletGestionReservations;
@@ -132,8 +242,7 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMlabelOngletGestionAeroports;
 
   COMwindowPrincipale = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-  gtk_widget_set_name (COMwindowPrincipale, "COMwindowPrincipale");
-  gtk_window_set_title (GTK_WINDOW (COMwindowPrincipale), "Carthage Airways");
+  gtk_window_set_title (GTK_WINDOW (COMwindowPrincipale), _("Carthage Airways"));
   gtk_window_set_position (GTK_WINDOW (COMwindowPrincipale), GTK_WIN_POS_CENTER);
   gtk_window_set_default_size (GTK_WINDOW (COMwindowPrincipale), 900, 600);
   gtk_window_set_resizable (GTK_WINDOW (COMwindowPrincipale), FALSE);
@@ -145,99 +254,81 @@ create_COMwindowPrincipale (void)
     }
 
   COMvboxPrincipale = gtk_vbox_new (FALSE, 0);
-  gtk_widget_set_name (COMvboxPrincipale, "COMvboxPrincipale");
   gtk_widget_show (COMvboxPrincipale);
   gtk_container_add (GTK_CONTAINER (COMwindowPrincipale), COMvboxPrincipale);
 
   COMimageEntete = create_pixmap (COMwindowPrincipale, "bandeau_entete_900x110.png");
-  gtk_widget_set_name (COMimageEntete, "COMimageEntete");
   gtk_widget_show (COMimageEntete);
   gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMimageEntete, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (COMimageEntete), 0.46, 0.5);
 
   COMnotebookPrincipal = gtk_notebook_new ();
-  gtk_widget_set_name (COMnotebookPrincipal, "COMnotebookPrincipal");
   gtk_widget_show (COMnotebookPrincipal);
   gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMnotebookPrincipal, TRUE, TRUE, 0);
-  GTK_WIDGET_UNSET_FLAGS (COMnotebookPrincipal, GTK_CAN_FOCUS);
-  gtk_notebook_set_show_tabs (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
   gtk_notebook_set_show_border (GTK_NOTEBOOK (COMnotebookPrincipal), FALSE);
   gtk_notebook_set_scrollable (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
 
   COMvboxAccueil = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxAccueil, "COMvboxAccueil");
   gtk_widget_show (COMvboxAccueil);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxAccueil);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxAccueil), 14);
 
   COMimageAccueil = create_pixmap (COMwindowPrincipale, "accueil_608x342.png");
-  gtk_widget_set_name (COMimageAccueil, "COMimageAccueil");
   gtk_widget_show (COMimageAccueil);
   gtk_box_pack_start (GTK_BOX (COMvboxAccueil), COMimageAccueil, FALSE, FALSE, 0);
 
-  COMlabelTitreAccueil = gtk_label_new ("Bienvenue \303\240 bord");
-  gtk_widget_set_name (COMlabelTitreAccueil, "COMlabelTitreAccueil");
+  COMlabelTitreAccueil = gtk_label_new (_("Bienvenue \303\240 bord"));
   gtk_widget_show (COMlabelTitreAccueil);
   gtk_box_pack_start (GTK_BOX (COMvboxAccueil), COMlabelTitreAccueil, FALSE, FALSE, 0);
 
-  COMlabelSousAccueil = gtk_label_new ("Gestion de la compagnie a\303\251rienne");
-  gtk_widget_set_name (COMlabelSousAccueil, "COMlabelSousAccueil");
+  COMlabelSousAccueil = gtk_label_new (_("Gestion de la compagnie a\303\251rienne"));
   gtk_widget_show (COMlabelSousAccueil);
   gtk_box_pack_start (GTK_BOX (COMvboxAccueil), COMlabelSousAccueil, FALSE, FALSE, 0);
 
   COMalignmentBoutonsAccueil = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentBoutonsAccueil, "COMalignmentBoutonsAccueil");
   gtk_widget_show (COMalignmentBoutonsAccueil);
   gtk_box_pack_start (GTK_BOX (COMvboxAccueil), COMalignmentBoutonsAccueil, FALSE, FALSE, 0);
 
   COMhbuttonboxAccueil = gtk_hbutton_box_new ();
-  gtk_widget_set_name (COMhbuttonboxAccueil, "COMhbuttonboxAccueil");
   gtk_widget_show (COMhbuttonboxAccueil);
   gtk_container_add (GTK_CONTAINER (COMalignmentBoutonsAccueil), COMhbuttonboxAccueil);
   gtk_button_box_set_layout (GTK_BUTTON_BOX (COMhbuttonboxAccueil), GTK_BUTTONBOX_SPREAD);
   gtk_box_set_spacing (GTK_BOX (COMhbuttonboxAccueil), 14);
 
-  COMboutonAccConnexion = gtk_button_new_with_mnemonic ("Se connecter");
-  gtk_widget_set_name (COMboutonAccConnexion, "COMboutonAccConnexion");
+  COMboutonAccConnexion = gtk_button_new_with_mnemonic (_("Se connecter"));
   gtk_widget_show (COMboutonAccConnexion);
   gtk_container_add (GTK_CONTAINER (COMhbuttonboxAccueil), COMboutonAccConnexion);
   GTK_WIDGET_SET_FLAGS (COMboutonAccConnexion, GTK_CAN_DEFAULT);
 
-  COMboutonSecQuitter = gtk_button_new_with_mnemonic ("Quitter");
-  gtk_widget_set_name (COMboutonSecQuitter, "COMboutonSecQuitter");
+  COMboutonSecQuitter = gtk_button_new_with_mnemonic (_("Quitter"));
   gtk_widget_show (COMboutonSecQuitter);
   gtk_container_add (GTK_CONTAINER (COMhbuttonboxAccueil), COMboutonSecQuitter);
   GTK_WIDGET_SET_FLAGS (COMboutonSecQuitter, GTK_CAN_DEFAULT);
 
-  COMlabelOngletAccueil = gtk_label_new ("Accueil");
-  gtk_widget_set_name (COMlabelOngletAccueil, "COMlabelOngletAccueil");
+  COMlabelOngletAccueil = gtk_label_new (_("Accueil"));
   gtk_widget_show (COMlabelOngletAccueil);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 0), COMlabelOngletAccueil);
 
   COMvboxConnexion = gtk_vbox_new (FALSE, 10);
-  gtk_widget_set_name (COMvboxConnexion, "COMvboxConnexion");
   gtk_widget_show (COMvboxConnexion);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxConnexion);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxConnexion), 40);
 
-  COMlabelTitreConnexion = gtk_label_new ("Connexion");
-  gtk_widget_set_name (COMlabelTitreConnexion, "COMlabelTitreConnexion");
+  COMlabelTitreConnexion = gtk_label_new (_("Connexion"));
   gtk_widget_show (COMlabelTitreConnexion);
   gtk_box_pack_start (GTK_BOX (COMvboxConnexion), COMlabelTitreConnexion, FALSE, FALSE, 0);
 
   COMalignmentTableConnexion = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentTableConnexion, "COMalignmentTableConnexion");
   gtk_widget_show (COMalignmentTableConnexion);
   gtk_box_pack_start (GTK_BOX (COMvboxConnexion), COMalignmentTableConnexion, FALSE, FALSE, 0);
 
   COMtableConnexion = gtk_table_new (2, 2, FALSE);
-  gtk_widget_set_name (COMtableConnexion, "COMtableConnexion");
   gtk_widget_show (COMtableConnexion);
   gtk_container_add (GTK_CONTAINER (COMalignmentTableConnexion), COMtableConnexion);
   gtk_table_set_row_spacings (GTK_TABLE (COMtableConnexion), 8);
   gtk_table_set_col_spacings (GTK_TABLE (COMtableConnexion), 8);
 
-  COMlabelLogin = gtk_label_new ("Login :");
-  gtk_widget_set_name (COMlabelLogin, "COMlabelLogin");
+  COMlabelLogin = gtk_label_new (_("Login :"));
   gtk_widget_show (COMlabelLogin);
   gtk_table_attach (GTK_TABLE (COMtableConnexion), COMlabelLogin, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
@@ -245,7 +336,6 @@ create_COMwindowPrincipale (void)
   gtk_misc_set_alignment (GTK_MISC (COMlabelLogin), 0, 0.5);
 
   COMtextLogin = gtk_entry_new ();
-  gtk_widget_set_name (COMtextLogin, "COMtextLogin");
   gtk_widget_show (COMtextLogin);
   gtk_table_attach (GTK_TABLE (COMtableConnexion), COMtextLogin, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
@@ -254,8 +344,7 @@ create_COMwindowPrincipale (void)
   gtk_entry_set_max_length (GTK_ENTRY (COMtextLogin), 19);
   gtk_entry_set_invisible_char (GTK_ENTRY (COMtextLogin), 9679);
 
-  COMlabelMdp = gtk_label_new ("Mot de passe :");
-  gtk_widget_set_name (COMlabelMdp, "COMlabelMdp");
+  COMlabelMdp = gtk_label_new (_("Mot de passe :"));
   gtk_widget_show (COMlabelMdp);
   gtk_table_attach (GTK_TABLE (COMtableConnexion), COMlabelMdp, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
@@ -263,7 +352,6 @@ create_COMwindowPrincipale (void)
   gtk_misc_set_alignment (GTK_MISC (COMlabelMdp), 0, 0.5);
 
   COMtextMdp = gtk_entry_new ();
-  gtk_widget_set_name (COMtextMdp, "COMtextMdp");
   gtk_widget_show (COMtextMdp);
   gtk_table_attach (GTK_TABLE (COMtableConnexion), COMtextMdp, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
@@ -274,64 +362,53 @@ create_COMwindowPrincipale (void)
   gtk_entry_set_invisible_char (GTK_ENTRY (COMtextMdp), 9679);
 
   COMlabelErreurConnexion = gtk_label_new ("");
-  gtk_widget_set_name (COMlabelErreurConnexion, "COMlabelErreurConnexion");
   gtk_widget_show (COMlabelErreurConnexion);
   gtk_box_pack_start (GTK_BOX (COMvboxConnexion), COMlabelErreurConnexion, FALSE, FALSE, 0);
 
   COMalignmentBoutonsConnexion = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentBoutonsConnexion, "COMalignmentBoutonsConnexion");
   gtk_widget_show (COMalignmentBoutonsConnexion);
   gtk_box_pack_start (GTK_BOX (COMvboxConnexion), COMalignmentBoutonsConnexion, FALSE, FALSE, 0);
 
   COMhbuttonboxConnexion = gtk_hbutton_box_new ();
-  gtk_widget_set_name (COMhbuttonboxConnexion, "COMhbuttonboxConnexion");
   gtk_widget_show (COMhbuttonboxConnexion);
   gtk_container_add (GTK_CONTAINER (COMalignmentBoutonsConnexion), COMhbuttonboxConnexion);
   gtk_box_set_spacing (GTK_BOX (COMhbuttonboxConnexion), 14);
 
-  COMboutonAccValiderConnexion = gtk_button_new_with_mnemonic ("Se connecter");
-  gtk_widget_set_name (COMboutonAccValiderConnexion, "COMboutonAccValiderConnexion");
+  COMboutonAccValiderConnexion = gtk_button_new_with_mnemonic (_("Se connecter"));
   gtk_widget_show (COMboutonAccValiderConnexion);
   gtk_container_add (GTK_CONTAINER (COMhbuttonboxConnexion), COMboutonAccValiderConnexion);
   GTK_WIDGET_SET_FLAGS (COMboutonAccValiderConnexion, GTK_CAN_DEFAULT);
 
-  COMboutonSecRetour = gtk_button_new_with_mnemonic ("Retour \303\240 l'accueil");
-  gtk_widget_set_name (COMboutonSecRetour, "COMboutonSecRetour");
+  COMboutonSecRetour = gtk_button_new_with_mnemonic (_("Retour \303\240 l'accueil"));
   gtk_widget_show (COMboutonSecRetour);
   gtk_container_add (GTK_CONTAINER (COMhbuttonboxConnexion), COMboutonSecRetour);
   GTK_WIDGET_SET_FLAGS (COMboutonSecRetour, GTK_CAN_DEFAULT);
 
-  COMlabelOngletConnexion = gtk_label_new ("Connexion");
-  gtk_widget_set_name (COMlabelOngletConnexion, "COMlabelOngletConnexion");
+  COMlabelOngletConnexion = gtk_label_new (_("Connexion"));
   gtk_widget_show (COMlabelOngletConnexion);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 1), COMlabelOngletConnexion);
 
   COMvboxAdmin = gtk_vbox_new (FALSE, 20);
-  gtk_widget_set_name (COMvboxAdmin, "COMvboxAdmin");
   gtk_widget_show (COMvboxAdmin);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxAdmin);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxAdmin), 30);
 
-  COMlabelTitreAdmin = gtk_label_new ("Espace administrateur");
-  gtk_widget_set_name (COMlabelTitreAdmin, "COMlabelTitreAdmin");
+  COMlabelTitreAdmin = gtk_label_new (_("Espace administrateur"));
   gtk_widget_show (COMlabelTitreAdmin);
   gtk_box_pack_start (GTK_BOX (COMvboxAdmin), COMlabelTitreAdmin, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreAdmin), GTK_JUSTIFY_CENTER);
 
   COMalignmentAdminTable = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentAdminTable, "COMalignmentAdminTable");
   gtk_widget_show (COMalignmentAdminTable);
   gtk_box_pack_start (GTK_BOX (COMvboxAdmin), COMalignmentAdminTable, FALSE, FALSE, 0);
 
   COMtableAdmin = gtk_table_new (3, 2, TRUE);
-  gtk_widget_set_name (COMtableAdmin, "COMtableAdmin");
   gtk_widget_show (COMtableAdmin);
   gtk_container_add (GTK_CONTAINER (COMalignmentAdminTable), COMtableAdmin);
   gtk_table_set_row_spacings (GTK_TABLE (COMtableAdmin), 12);
   gtk_table_set_col_spacings (GTK_TABLE (COMtableAdmin), 14);
 
-  COMboutonAdminPassagers = gtk_button_new_with_mnemonic ("Gestion des passagers");
-  gtk_widget_set_name (COMboutonAdminPassagers, "COMboutonAdminPassagers");
+  COMboutonAdminPassagers = gtk_button_new_with_mnemonic (_("Gestion des passagers"));
   gtk_widget_show (COMboutonAdminPassagers);
   gtk_table_attach (GTK_TABLE (COMtableAdmin), COMboutonAdminPassagers, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
@@ -339,8 +416,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_size_request (COMboutonAdminPassagers, 240, -1);
   GTK_WIDGET_SET_FLAGS (COMboutonAdminPassagers, GTK_CAN_DEFAULT);
 
-  COMboutonAdminVols = gtk_button_new_with_mnemonic ("Gestion des vols");
-  gtk_widget_set_name (COMboutonAdminVols, "COMboutonAdminVols");
+  COMboutonAdminVols = gtk_button_new_with_mnemonic (_("Gestion des vols"));
   gtk_widget_show (COMboutonAdminVols);
   gtk_table_attach (GTK_TABLE (COMtableAdmin), COMboutonAdminVols, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
@@ -348,8 +424,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_size_request (COMboutonAdminVols, 240, -1);
   GTK_WIDGET_SET_FLAGS (COMboutonAdminVols, GTK_CAN_DEFAULT);
 
-  COMboutonAdminReservations = gtk_button_new_with_mnemonic ("Gestion des r\303\251servations");
-  gtk_widget_set_name (COMboutonAdminReservations, "COMboutonAdminReservations");
+  COMboutonAdminReservations = gtk_button_new_with_mnemonic (_("Gestion des r\303\251servations"));
   gtk_widget_show (COMboutonAdminReservations);
   gtk_table_attach (GTK_TABLE (COMtableAdmin), COMboutonAdminReservations, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
@@ -357,8 +432,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_size_request (COMboutonAdminReservations, 240, -1);
   GTK_WIDGET_SET_FLAGS (COMboutonAdminReservations, GTK_CAN_DEFAULT);
 
-  COMboutonAdminPersonnel = gtk_button_new_with_mnemonic ("Personnel navigant");
-  gtk_widget_set_name (COMboutonAdminPersonnel, "COMboutonAdminPersonnel");
+  COMboutonAdminPersonnel = gtk_button_new_with_mnemonic (_("Personnel navigant"));
   gtk_widget_show (COMboutonAdminPersonnel);
   gtk_table_attach (GTK_TABLE (COMtableAdmin), COMboutonAdminPersonnel, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
@@ -366,8 +440,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_size_request (COMboutonAdminPersonnel, 240, -1);
   GTK_WIDGET_SET_FLAGS (COMboutonAdminPersonnel, GTK_CAN_DEFAULT);
 
-  COMboutonAdminAvions = gtk_button_new_with_mnemonic ("Gestion des avions");
-  gtk_widget_set_name (COMboutonAdminAvions, "COMboutonAdminAvions");
+  COMboutonAdminAvions = gtk_button_new_with_mnemonic (_("Gestion des avions"));
   gtk_widget_show (COMboutonAdminAvions);
   gtk_table_attach (GTK_TABLE (COMtableAdmin), COMboutonAdminAvions, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
@@ -375,8 +448,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_size_request (COMboutonAdminAvions, 240, -1);
   GTK_WIDGET_SET_FLAGS (COMboutonAdminAvions, GTK_CAN_DEFAULT);
 
-  COMboutonAdminAeroports = gtk_button_new_with_mnemonic ("Gestion des a\303\251roports");
-  gtk_widget_set_name (COMboutonAdminAeroports, "COMboutonAdminAeroports");
+  COMboutonAdminAeroports = gtk_button_new_with_mnemonic (_("Gestion des a\303\251roports"));
   gtk_widget_show (COMboutonAdminAeroports);
   gtk_table_attach (GTK_TABLE (COMtableAdmin), COMboutonAdminAeroports, 1, 2, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
@@ -385,364 +457,947 @@ create_COMwindowPrincipale (void)
   GTK_WIDGET_SET_FLAGS (COMboutonAdminAeroports, GTK_CAN_DEFAULT);
 
   COMalignmentAdminDeconnexion = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentAdminDeconnexion, "COMalignmentAdminDeconnexion");
   gtk_widget_show (COMalignmentAdminDeconnexion);
   gtk_box_pack_start (GTK_BOX (COMvboxAdmin), COMalignmentAdminDeconnexion, FALSE, FALSE, 0);
 
-  COMboutonSecDeconnexion = gtk_button_new_with_mnemonic ("D\303\251connexion");
-  gtk_widget_set_name (COMboutonSecDeconnexion, "COMboutonSecDeconnexion");
+  COMboutonSecDeconnexion = gtk_button_new_with_mnemonic (_("D\303\251connexion"));
   gtk_widget_show (COMboutonSecDeconnexion);
   gtk_container_add (GTK_CONTAINER (COMalignmentAdminDeconnexion), COMboutonSecDeconnexion);
   GTK_WIDGET_SET_FLAGS (COMboutonSecDeconnexion, GTK_CAN_DEFAULT);
 
-  COMlabelOngletAdmin = gtk_label_new ("Admin");
-  gtk_widget_set_name (COMlabelOngletAdmin, "COMlabelOngletAdmin");
+  COMlabelOngletAdmin = gtk_label_new (_("Admin"));
   gtk_widget_show (COMlabelOngletAdmin);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 2), COMlabelOngletAdmin);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletAdmin), GTK_JUSTIFY_CENTER);
 
   COMvboxPassager = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPassager, "COMvboxPassager");
   gtk_widget_show (COMvboxPassager);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxPassager);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassager), 8);
 
   COMhboxEntetePassager = gtk_hbox_new (FALSE, 14);
-  gtk_widget_set_name (COMhboxEntetePassager, "COMhboxEntetePassager");
   gtk_widget_show (COMhboxEntetePassager);
   gtk_box_pack_start (GTK_BOX (COMvboxPassager), COMhboxEntetePassager, FALSE, FALSE, 0);
 
-  COMlabelTitrePassager = gtk_label_new ("Espace passager");
-  gtk_widget_set_name (COMlabelTitrePassager, "COMlabelTitrePassager");
+  COMlabelTitrePassager = gtk_label_new (_("Espace passager"));
   gtk_widget_show (COMlabelTitrePassager);
   gtk_box_pack_start (GTK_BOX (COMhboxEntetePassager), COMlabelTitrePassager, TRUE, TRUE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitrePassager), GTK_JUSTIFY_CENTER);
   gtk_misc_set_alignment (GTK_MISC (COMlabelTitrePassager), 0, 0.5);
 
   COMlabelConnectePassager = gtk_label_new ("");
-  gtk_widget_set_name (COMlabelConnectePassager, "COMlabelConnectePassager");
   gtk_widget_show (COMlabelConnectePassager);
   gtk_box_pack_start (GTK_BOX (COMhboxEntetePassager), COMlabelConnectePassager, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelConnectePassager), GTK_JUSTIFY_CENTER);
 
-  COMboutonSecDeconnexionPassager = gtk_button_new_with_mnemonic ("D\303\251connexion");
-  gtk_widget_set_name (COMboutonSecDeconnexionPassager, "COMboutonSecDeconnexionPassager");
+  COMboutonSecDeconnexionPassager = gtk_button_new_with_mnemonic (_("D\303\251connexion"));
   gtk_widget_show (COMboutonSecDeconnexionPassager);
   gtk_box_pack_start (GTK_BOX (COMhboxEntetePassager), COMboutonSecDeconnexionPassager, FALSE, FALSE, 0);
   GTK_WIDGET_SET_FLAGS (COMboutonSecDeconnexionPassager, GTK_CAN_DEFAULT);
 
   COMnotebookPassager = gtk_notebook_new ();
-  gtk_widget_set_name (COMnotebookPassager, "COMnotebookPassager");
   gtk_widget_show (COMnotebookPassager);
   gtk_box_pack_start (GTK_BOX (COMvboxPassager), COMnotebookPassager, TRUE, TRUE, 0);
 
   COMvboxPassagerInfos = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPassagerInfos, "COMvboxPassagerInfos");
   gtk_widget_show (COMvboxPassagerInfos);
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerInfos);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerInfos), 8);
 
-  COMlabelOngletPassagerInfos = gtk_label_new ("Mes infos et fid\303\251lit\303\251");
-  gtk_widget_set_name (COMlabelOngletPassagerInfos, "COMlabelOngletPassagerInfos");
+  COMlabelOngletPassagerInfos = gtk_label_new (_("Mes infos et fid\303\251lit\303\251"));
   gtk_widget_show (COMlabelOngletPassagerInfos);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPassager), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPassager), 0), COMlabelOngletPassagerInfos);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassagerInfos), GTK_JUSTIFY_CENTER);
 
   COMvboxPassagerVols = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPassagerVols, "COMvboxPassagerVols");
   gtk_widget_show (COMvboxPassagerVols);
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerVols);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerVols), 8);
 
-  COMlabelOngletPassagerVols = gtk_label_new ("Rechercher un vol");
-  gtk_widget_set_name (COMlabelOngletPassagerVols, "COMlabelOngletPassagerVols");
+  COMlabelOngletPassagerVols = gtk_label_new (_("Rechercher un vol"));
   gtk_widget_show (COMlabelOngletPassagerVols);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPassager), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPassager), 1), COMlabelOngletPassagerVols);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassagerVols), GTK_JUSTIFY_CENTER);
 
   COMvboxPassagerReserver = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPassagerReserver, "COMvboxPassagerReserver");
   gtk_widget_show (COMvboxPassagerReserver);
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerReserver);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerReserver), 8);
 
-  COMlabelOngletPassagerReserver = gtk_label_new ("R\303\251server un vol");
-  gtk_widget_set_name (COMlabelOngletPassagerReserver, "COMlabelOngletPassagerReserver");
+  ALhboxReserver = gtk_hbox_new (FALSE, 8);
+  gtk_widget_show (ALhboxReserver);
+  gtk_box_pack_start (GTK_BOX (COMvboxPassagerReserver), ALhboxReserver, TRUE, TRUE, 0);
+
+  ALvboxVolsDispo = gtk_vbox_new (FALSE, 4);
+  gtk_widget_show (ALvboxVolsDispo);
+  gtk_box_pack_start (GTK_BOX (ALhboxReserver), ALvboxVolsDispo, TRUE, TRUE, 0);
+
+  ALlabelTitreVolsDispo = gtk_label_new (_("<b>Vols disponibles</b> (double-clic pour choisir)"));
+  gtk_widget_show (ALlabelTitreVolsDispo);
+  gtk_box_pack_start (GTK_BOX (ALvboxVolsDispo), ALlabelTitreVolsDispo, FALSE, FALSE, 0);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelTitreVolsDispo), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelTitreVolsDispo), 0, 0.5);
+
+  ALhboxFiltreVolsDispo = gtk_hbox_new (FALSE, 4);
+  gtk_widget_show (ALhboxFiltreVolsDispo);
+  gtk_box_pack_start (GTK_BOX (ALvboxVolsDispo), ALhboxFiltreVolsDispo, FALSE, FALSE, 0);
+
+  ALlabelFiltreDepart = gtk_label_new (_("D\303\251part :"));
+  gtk_widget_show (ALlabelFiltreDepart);
+  gtk_box_pack_start (GTK_BOX (ALhboxFiltreVolsDispo), ALlabelFiltreDepart, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelFiltreDepart), 0, 0.5);
+
+  ALtextFiltreDepart = gtk_entry_new ();
+  gtk_widget_show (ALtextFiltreDepart);
+  gtk_box_pack_start (GTK_BOX (ALhboxFiltreVolsDispo), ALtextFiltreDepart, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (ALtextFiltreDepart, 110, -1);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextFiltreDepart), 20);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextFiltreDepart), 9679);
+
+  ALlabelFiltreDestination = gtk_label_new (_("Destination :"));
+  gtk_widget_show (ALlabelFiltreDestination);
+  gtk_box_pack_start (GTK_BOX (ALhboxFiltreVolsDispo), ALlabelFiltreDestination, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelFiltreDestination), 0, 0.5);
+
+  ALtextFiltreDestination = gtk_entry_new ();
+  gtk_widget_show (ALtextFiltreDestination);
+  gtk_box_pack_start (GTK_BOX (ALhboxFiltreVolsDispo), ALtextFiltreDestination, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (ALtextFiltreDestination, 110, -1);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextFiltreDestination), 20);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextFiltreDestination), 9679);
+
+  ALboutonFiltrerVolsDispo = gtk_button_new_with_mnemonic (_("Filtrer"));
+  gtk_widget_show (ALboutonFiltrerVolsDispo);
+  gtk_box_pack_start (GTK_BOX (ALhboxFiltreVolsDispo), ALboutonFiltrerVolsDispo, FALSE, FALSE, 0);
+  GTK_WIDGET_SET_FLAGS (ALboutonFiltrerVolsDispo, GTK_CAN_DEFAULT);
+
+  ALscrolledVolsDispo = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_show (ALscrolledVolsDispo);
+  gtk_box_pack_start (GTK_BOX (ALvboxVolsDispo), ALscrolledVolsDispo, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (ALscrolledVolsDispo), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (ALscrolledVolsDispo), GTK_SHADOW_IN);
+
+  ALtreeviewVolsDispo = gtk_tree_view_new ();
+  gtk_widget_show (ALtreeviewVolsDispo);
+  gtk_container_add (GTK_CONTAINER (ALscrolledVolsDispo), ALtreeviewVolsDispo);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (ALtreeviewVolsDispo), TRUE);
+
+  ALvboxFormReserver = gtk_vbox_new (FALSE, 4);
+  gtk_widget_show (ALvboxFormReserver);
+  gtk_box_pack_start (GTK_BOX (ALhboxReserver), ALvboxFormReserver, FALSE, FALSE, 0);
+
+  ALframeReserver = gtk_frame_new (NULL);
+  gtk_widget_show (ALframeReserver);
+  gtk_box_pack_start (GTK_BOX (ALvboxFormReserver), ALframeReserver, FALSE, FALSE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (ALframeReserver), 4);
+
+  ALtableReserver = gtk_table_new (5, 2, FALSE);
+  gtk_widget_show (ALtableReserver);
+  gtk_container_add (GTK_CONTAINER (ALframeReserver), ALtableReserver);
+  gtk_container_set_border_width (GTK_CONTAINER (ALtableReserver), 4);
+  gtk_table_set_row_spacings (GTK_TABLE (ALtableReserver), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (ALtableReserver), 8);
+
+  ALlabelVolChoisi = gtk_label_new (_("Vol choisi :"));
+  gtk_widget_show (ALlabelVolChoisi);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALlabelVolChoisi, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelVolChoisi), 0, 0.5);
+
+  ALlabelVolChoisiValeur = gtk_label_new (_("aucun"));
+  gtk_widget_show (ALlabelVolChoisiValeur);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALlabelVolChoisiValeur, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelVolChoisiValeur), 0, 0.5);
+
+  ALlabelClasseReserver = gtk_label_new (_("Classe :"));
+  gtk_widget_show (ALlabelClasseReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALlabelClasseReserver, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelClasseReserver), 0, 0.5);
+
+  ALvboxClassesReserver = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (ALvboxClassesReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALvboxClassesReserver, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  ALradioEconomique = gtk_radio_button_new_with_mnemonic (NULL, _("\303\211conomique"));
+  gtk_widget_show (ALradioEconomique);
+  gtk_box_pack_start (GTK_BOX (ALvboxClassesReserver), ALradioEconomique, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (ALradioEconomique), ALradioEconomique_group);
+  ALradioEconomique_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (ALradioEconomique));
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (ALradioEconomique), TRUE);
+
+  ALradioAffaires = gtk_radio_button_new_with_mnemonic (NULL, _("Affaires"));
+  gtk_widget_show (ALradioAffaires);
+  gtk_box_pack_start (GTK_BOX (ALvboxClassesReserver), ALradioAffaires, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (ALradioAffaires), ALradioEconomique_group);
+  ALradioEconomique_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (ALradioAffaires));
+
+  ALradioPremiere = gtk_radio_button_new_with_mnemonic (NULL, _("Premi\303\250re"));
+  gtk_widget_show (ALradioPremiere);
+  gtk_box_pack_start (GTK_BOX (ALvboxClassesReserver), ALradioPremiere, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (ALradioPremiere), ALradioEconomique_group);
+  ALradioEconomique_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (ALradioPremiere));
+
+  ALlabelSiegeReserver = gtk_label_new (_("Si\303\250ge :"));
+  gtk_widget_show (ALlabelSiegeReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALlabelSiegeReserver, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelSiegeReserver), 0, 0.5);
+
+  ALtextSiegeReserver = gtk_entry_new ();
+  gtk_widget_show (ALtextSiegeReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALtextSiegeReserver, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextSiegeReserver), 4);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextSiegeReserver), 9679);
+
+  ALlabelServicesReserver = gtk_label_new (_("Services :"));
+  gtk_widget_show (ALlabelServicesReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALlabelServicesReserver, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelServicesReserver), 0, 0.5);
+
+  ALvboxServicesReserver = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (ALvboxServicesReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALvboxServicesReserver, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  ALcheckRepasReserver = gtk_check_button_new_with_mnemonic (_("Repas particulier"));
+  gtk_widget_show (ALcheckRepasReserver);
+  gtk_box_pack_start (GTK_BOX (ALvboxServicesReserver), ALcheckRepasReserver, FALSE, FALSE, 0);
+
+  ALcheckPmrReserver = gtk_check_button_new_with_mnemonic (_("Assistance PMR"));
+  gtk_widget_show (ALcheckPmrReserver);
+  gtk_box_pack_start (GTK_BOX (ALvboxServicesReserver), ALcheckPmrReserver, FALSE, FALSE, 0);
+
+  ALcheckBagageReserver = gtk_check_button_new_with_mnemonic (_("Bagage suppl\303\251mentaire"));
+  gtk_widget_show (ALcheckBagageReserver);
+  gtk_box_pack_start (GTK_BOX (ALvboxServicesReserver), ALcheckBagageReserver, FALSE, FALSE, 0);
+
+  ALlabelPrixReserver = gtk_label_new (_("Prix total :"));
+  gtk_widget_show (ALlabelPrixReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALlabelPrixReserver, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelPrixReserver), 0, 0.5);
+
+  ALlabelPrixTotalReserver = gtk_label_new (_("<b>0.000 DT</b>"));
+  gtk_widget_show (ALlabelPrixTotalReserver);
+  gtk_table_attach (GTK_TABLE (ALtableReserver), ALlabelPrixTotalReserver, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelPrixTotalReserver), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelPrixTotalReserver), 0, 0.5);
+
+  ALlabelFrameReserver = gtk_label_new (_("<b>Ma r\303\251servation</b>"));
+  gtk_widget_show (ALlabelFrameReserver);
+  gtk_frame_set_label_widget (GTK_FRAME (ALframeReserver), ALlabelFrameReserver);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelFrameReserver), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelFrameReserver), 0, 0.5);
+
+  ALhbuttonboxReserver = gtk_hbutton_box_new ();
+  gtk_widget_show (ALhbuttonboxReserver);
+  gtk_box_pack_start (GTK_BOX (ALvboxFormReserver), ALhbuttonboxReserver, FALSE, FALSE, 0);
+  gtk_button_box_set_layout (GTK_BUTTON_BOX (ALhbuttonboxReserver), GTK_BUTTONBOX_SPREAD);
+  gtk_box_set_spacing (GTK_BOX (ALhbuttonboxReserver), 4);
+
+  ALboutonCalculerPrix = gtk_button_new_with_mnemonic (_("Calculer le prix"));
+  gtk_widget_show (ALboutonCalculerPrix);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxReserver), ALboutonCalculerPrix);
+  GTK_WIDGET_SET_FLAGS (ALboutonCalculerPrix, GTK_CAN_DEFAULT);
+
+  ALboutonConfirmerReservation = gtk_button_new_with_mnemonic (_("Confirmer"));
+  gtk_widget_show (ALboutonConfirmerReservation);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxReserver), ALboutonConfirmerReservation);
+  GTK_WIDGET_SET_FLAGS (ALboutonConfirmerReservation, GTK_CAN_DEFAULT);
+
+  ALlabelMsgReserver = gtk_label_new ("");
+  gtk_widget_show (ALlabelMsgReserver);
+  gtk_box_pack_start (GTK_BOX (ALvboxFormReserver), ALlabelMsgReserver, FALSE, FALSE, 0);
+
+  COMlabelOngletPassagerReserver = gtk_label_new (_("R\303\251server un vol"));
   gtk_widget_show (COMlabelOngletPassagerReserver);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPassager), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPassager), 2), COMlabelOngletPassagerReserver);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassagerReserver), GTK_JUSTIFY_CENTER);
 
   COMvboxPassagerReservations = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPassagerReservations, "COMvboxPassagerReservations");
   gtk_widget_show (COMvboxPassagerReservations);
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerReservations);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerReservations), 8);
 
-  COMlabelOngletPassagerReservations = gtk_label_new ("Mes r\303\251servations");
-  gtk_widget_set_name (COMlabelOngletPassagerReservations, "COMlabelOngletPassagerReservations");
+  ALvboxMesRes = gtk_vbox_new (FALSE, 4);
+  gtk_widget_show (ALvboxMesRes);
+  gtk_box_pack_start (GTK_BOX (COMvboxPassagerReservations), ALvboxMesRes, TRUE, TRUE, 0);
+
+  ALlabelTitreMesRes = gtk_label_new (_("<b>Mes r\303\251servations</b> (double-clic pour choisir)"));
+  gtk_widget_show (ALlabelTitreMesRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxMesRes), ALlabelTitreMesRes, FALSE, FALSE, 0);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelTitreMesRes), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelTitreMesRes), 0, 0.5);
+
+  ALscrolledMesRes = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_show (ALscrolledMesRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxMesRes), ALscrolledMesRes, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (ALscrolledMesRes), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (ALscrolledMesRes), GTK_SHADOW_IN);
+
+  ALtreeviewMesRes = gtk_tree_view_new ();
+  gtk_widget_show (ALtreeviewMesRes);
+  gtk_container_add (GTK_CONTAINER (ALscrolledMesRes), ALtreeviewMesRes);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (ALtreeviewMesRes), TRUE);
+
+  ALhboxActionsMesRes = gtk_hbox_new (FALSE, 8);
+  gtk_widget_show (ALhboxActionsMesRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxMesRes), ALhboxActionsMesRes, FALSE, FALSE, 0);
+
+  ALframeMesRes = gtk_frame_new (NULL);
+  gtk_widget_show (ALframeMesRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxActionsMesRes), ALframeMesRes, FALSE, FALSE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (ALframeMesRes), 4);
+
+  ALtableMesRes = gtk_table_new (2, 2, FALSE);
+  gtk_widget_show (ALtableMesRes);
+  gtk_container_add (GTK_CONTAINER (ALframeMesRes), ALtableMesRes);
+  gtk_container_set_border_width (GTK_CONTAINER (ALtableMesRes), 4);
+  gtk_table_set_row_spacings (GTK_TABLE (ALtableMesRes), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (ALtableMesRes), 8);
+
+  ALlabelResSelect = gtk_label_new (_("R\303\251servation choisie :"));
+  gtk_widget_show (ALlabelResSelect);
+  gtk_table_attach (GTK_TABLE (ALtableMesRes), ALlabelResSelect, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelResSelect), 0, 0.5);
+
+  ALlabelResSelectValeur = gtk_label_new (_("aucune"));
+  gtk_widget_show (ALlabelResSelectValeur);
+  gtk_table_attach (GTK_TABLE (ALtableMesRes), ALlabelResSelectValeur, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelResSelectValeur), 0, 0.5);
+
+  ALlabelNouveauSiege = gtk_label_new (_("Nouveau si\303\250ge :"));
+  gtk_widget_show (ALlabelNouveauSiege);
+  gtk_table_attach (GTK_TABLE (ALtableMesRes), ALlabelNouveauSiege, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelNouveauSiege), 0, 0.5);
+
+  ALtextNouveauSiege = gtk_entry_new ();
+  gtk_widget_show (ALtextNouveauSiege);
+  gtk_table_attach (GTK_TABLE (ALtableMesRes), ALtextNouveauSiege, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_size_request (ALtextNouveauSiege, 80, -1);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextNouveauSiege), 4);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextNouveauSiege), 9679);
+
+  ALlabelFrameMesRes = gtk_label_new (_("<b>Modifier</b>"));
+  gtk_widget_show (ALlabelFrameMesRes);
+  gtk_frame_set_label_widget (GTK_FRAME (ALframeMesRes), ALlabelFrameMesRes);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelFrameMesRes), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelFrameMesRes), 0, 0.5);
+
+  ALhbuttonboxMesRes = gtk_hbutton_box_new ();
+  gtk_widget_show (ALhbuttonboxMesRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxActionsMesRes), ALhbuttonboxMesRes, TRUE, TRUE, 0);
+  gtk_button_box_set_layout (GTK_BUTTON_BOX (ALhbuttonboxMesRes), GTK_BUTTONBOX_SPREAD);
+  gtk_box_set_spacing (GTK_BOX (ALhbuttonboxMesRes), 6);
+
+  ALboutonModifierSiege = gtk_button_new_with_mnemonic (_("Modifier le si\303\250ge"));
+  gtk_widget_show (ALboutonModifierSiege);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxMesRes), ALboutonModifierSiege);
+  GTK_WIDGET_SET_FLAGS (ALboutonModifierSiege, GTK_CAN_DEFAULT);
+
+  ALboutonAnnulerRes = gtk_button_new_with_mnemonic (_("Annuler la r\303\251servation"));
+  gtk_widget_show (ALboutonAnnulerRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxMesRes), ALboutonAnnulerRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonAnnulerRes, GTK_CAN_DEFAULT);
+
+  ALboutonActualiserMesRes = gtk_button_new_with_mnemonic (_("Actualiser"));
+  gtk_widget_show (ALboutonActualiserMesRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxMesRes), ALboutonActualiserMesRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonActualiserMesRes, GTK_CAN_DEFAULT);
+
+  ALlabelMsgMesRes = gtk_label_new ("");
+  gtk_widget_show (ALlabelMsgMesRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxMesRes), ALlabelMsgMesRes, FALSE, FALSE, 0);
+
+  COMlabelOngletPassagerReservations = gtk_label_new (_("Mes r\303\251servations"));
   gtk_widget_show (COMlabelOngletPassagerReservations);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPassager), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPassager), 3), COMlabelOngletPassagerReservations);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassagerReservations), GTK_JUSTIFY_CENTER);
 
   COMvboxPassagerAeroports = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPassagerAeroports, "COMvboxPassagerAeroports");
   gtk_widget_show (COMvboxPassagerAeroports);
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerAeroports);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerAeroports), 8);
 
-  COMlabelOngletPassagerAeroports = gtk_label_new ("A\303\251roports");
-  gtk_widget_set_name (COMlabelOngletPassagerAeroports, "COMlabelOngletPassagerAeroports");
+  COMlabelOngletPassagerAeroports = gtk_label_new (_("A\303\251roports"));
   gtk_widget_show (COMlabelOngletPassagerAeroports);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPassager), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPassager), 4), COMlabelOngletPassagerAeroports);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassagerAeroports), GTK_JUSTIFY_CENTER);
 
-  COMlabelOngletPassager = gtk_label_new ("Esp. passager");
-  gtk_widget_set_name (COMlabelOngletPassager, "COMlabelOngletPassager");
+  COMlabelOngletPassager = gtk_label_new (_("Esp. passager"));
   gtk_widget_show (COMlabelOngletPassager);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 3), COMlabelOngletPassager);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassager), GTK_JUSTIFY_CENTER);
 
   COMvboxPersonnel = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPersonnel, "COMvboxPersonnel");
   gtk_widget_show (COMvboxPersonnel);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxPersonnel);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPersonnel), 8);
 
   COMhboxEntetePersonnel = gtk_hbox_new (FALSE, 14);
-  gtk_widget_set_name (COMhboxEntetePersonnel, "COMhboxEntetePersonnel");
   gtk_widget_show (COMhboxEntetePersonnel);
   gtk_box_pack_start (GTK_BOX (COMvboxPersonnel), COMhboxEntetePersonnel, FALSE, FALSE, 0);
 
-  COMlabelTitrePersonnel = gtk_label_new ("Espace personnel navigant");
-  gtk_widget_set_name (COMlabelTitrePersonnel, "COMlabelTitrePersonnel");
+  COMlabelTitrePersonnel = gtk_label_new (_("Espace personnel navigant"));
   gtk_widget_show (COMlabelTitrePersonnel);
   gtk_box_pack_start (GTK_BOX (COMhboxEntetePersonnel), COMlabelTitrePersonnel, TRUE, TRUE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitrePersonnel), GTK_JUSTIFY_CENTER);
   gtk_misc_set_alignment (GTK_MISC (COMlabelTitrePersonnel), 0, 0.5);
 
   COMlabelConnectePersonnel = gtk_label_new ("");
-  gtk_widget_set_name (COMlabelConnectePersonnel, "COMlabelConnectePersonnel");
   gtk_widget_show (COMlabelConnectePersonnel);
   gtk_box_pack_start (GTK_BOX (COMhboxEntetePersonnel), COMlabelConnectePersonnel, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelConnectePersonnel), GTK_JUSTIFY_CENTER);
 
-  COMboutonSecDeconnexionPersonnel = gtk_button_new_with_mnemonic ("D\303\251connexion");
-  gtk_widget_set_name (COMboutonSecDeconnexionPersonnel, "COMboutonSecDeconnexionPersonnel");
+  COMboutonSecDeconnexionPersonnel = gtk_button_new_with_mnemonic (_("D\303\251connexion"));
   gtk_widget_show (COMboutonSecDeconnexionPersonnel);
   gtk_box_pack_start (GTK_BOX (COMhboxEntetePersonnel), COMboutonSecDeconnexionPersonnel, FALSE, FALSE, 0);
   GTK_WIDGET_SET_FLAGS (COMboutonSecDeconnexionPersonnel, GTK_CAN_DEFAULT);
 
   COMnotebookPersonnel = gtk_notebook_new ();
-  gtk_widget_set_name (COMnotebookPersonnel, "COMnotebookPersonnel");
   gtk_widget_show (COMnotebookPersonnel);
   gtk_box_pack_start (GTK_BOX (COMvboxPersonnel), COMnotebookPersonnel, TRUE, TRUE, 0);
 
   COMvboxPersonnelInfos = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPersonnelInfos, "COMvboxPersonnelInfos");
   gtk_widget_show (COMvboxPersonnelInfos);
   gtk_container_add (GTK_CONTAINER (COMnotebookPersonnel), COMvboxPersonnelInfos);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPersonnelInfos), 8);
 
-  COMlabelOngletPersonnelInfos = gtk_label_new ("Mes infos");
-  gtk_widget_set_name (COMlabelOngletPersonnelInfos, "COMlabelOngletPersonnelInfos");
+  COMlabelOngletPersonnelInfos = gtk_label_new (_("Mes infos"));
   gtk_widget_show (COMlabelOngletPersonnelInfos);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPersonnel), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPersonnel), 0), COMlabelOngletPersonnelInfos);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPersonnelInfos), GTK_JUSTIFY_CENTER);
 
   COMvboxPersonnelPlanning = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPersonnelPlanning, "COMvboxPersonnelPlanning");
   gtk_widget_show (COMvboxPersonnelPlanning);
   gtk_container_add (GTK_CONTAINER (COMnotebookPersonnel), COMvboxPersonnelPlanning);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPersonnelPlanning), 8);
 
-  COMlabelOngletPersonnelPlanning = gtk_label_new ("Planning et affectations");
-  gtk_widget_set_name (COMlabelOngletPersonnelPlanning, "COMlabelOngletPersonnelPlanning");
+  COMlabelOngletPersonnelPlanning = gtk_label_new (_("Planning et affectations"));
   gtk_widget_show (COMlabelOngletPersonnelPlanning);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPersonnel), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPersonnel), 1), COMlabelOngletPersonnelPlanning);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPersonnelPlanning), GTK_JUSTIFY_CENTER);
 
   COMvboxPersonnelAvions = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxPersonnelAvions, "COMvboxPersonnelAvions");
   gtk_widget_show (COMvboxPersonnelAvions);
   gtk_container_add (GTK_CONTAINER (COMnotebookPersonnel), COMvboxPersonnelAvions);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPersonnelAvions), 8);
 
-  COMlabelOngletPersonnelAvions = gtk_label_new ("Avions");
-  gtk_widget_set_name (COMlabelOngletPersonnelAvions, "COMlabelOngletPersonnelAvions");
+  COMlabelOngletPersonnelAvions = gtk_label_new (_("Avions"));
   gtk_widget_show (COMlabelOngletPersonnelAvions);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPersonnel), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPersonnel), 2), COMlabelOngletPersonnelAvions);
   gtk_label_set_justify (GTK_LABEL (COMlabelOngletPersonnelAvions), GTK_JUSTIFY_CENTER);
 
-  COMlabelOngletPersonnel = gtk_label_new ("Esp. personnel");
-  gtk_widget_set_name (COMlabelOngletPersonnel, "COMlabelOngletPersonnel");
+  COMlabelOngletPersonnel = gtk_label_new (_("Esp. personnel"));
   gtk_widget_show (COMlabelOngletPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 4), COMlabelOngletPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPassagers = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxGestionPassagers, "COMvboxGestionPassagers");
   gtk_widget_show (COMvboxGestionPassagers);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxGestionPassagers);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxGestionPassagers), 8);
 
-  COMlabelTitreGestionPassagers = gtk_label_new ("Gestion des passagers");
-  gtk_widget_set_name (COMlabelTitreGestionPassagers, "COMlabelTitreGestionPassagers");
+  COMlabelTitreGestionPassagers = gtk_label_new (_("Gestion des passagers"));
   gtk_widget_show (COMlabelTitreGestionPassagers);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionPassagers), COMlabelTitreGestionPassagers, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionPassagers), GTK_JUSTIFY_CENTER);
 
   COMalignmentRetourPassagers = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentRetourPassagers, "COMalignmentRetourPassagers");
   gtk_widget_show (COMalignmentRetourPassagers);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionPassagers), COMalignmentRetourPassagers, FALSE, FALSE, 0);
 
-  COMboutonSecRetourPassagers = gtk_button_new_with_mnemonic ("Retour");
-  gtk_widget_set_name (COMboutonSecRetourPassagers, "COMboutonSecRetourPassagers");
+  COMboutonSecRetourPassagers = gtk_button_new_with_mnemonic (_("Retour"));
   gtk_widget_show (COMboutonSecRetourPassagers);
   gtk_container_add (GTK_CONTAINER (COMalignmentRetourPassagers), COMboutonSecRetourPassagers);
   GTK_WIDGET_SET_FLAGS (COMboutonSecRetourPassagers, GTK_CAN_DEFAULT);
 
-  COMlabelOngletGestionPassagers = gtk_label_new ("Passagers");
-  gtk_widget_set_name (COMlabelOngletGestionPassagers, "COMlabelOngletGestionPassagers");
+  COMlabelOngletGestionPassagers = gtk_label_new (_("Passagers"));
   gtk_widget_show (COMlabelOngletGestionPassagers);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 5), COMlabelOngletGestionPassagers);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPassagers), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionVols = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxGestionVols, "COMvboxGestionVols");
   gtk_widget_show (COMvboxGestionVols);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxGestionVols);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxGestionVols), 8);
 
-  COMlabelTitreGestionVols = gtk_label_new ("Gestion des vols");
-  gtk_widget_set_name (COMlabelTitreGestionVols, "COMlabelTitreGestionVols");
+  COMlabelTitreGestionVols = gtk_label_new (_("Gestion des vols"));
   gtk_widget_show (COMlabelTitreGestionVols);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionVols), COMlabelTitreGestionVols, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionVols), GTK_JUSTIFY_CENTER);
 
   COMalignmentRetourVols = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentRetourVols, "COMalignmentRetourVols");
   gtk_widget_show (COMalignmentRetourVols);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionVols), COMalignmentRetourVols, FALSE, FALSE, 0);
 
-  COMboutonSecRetourVols = gtk_button_new_with_mnemonic ("Retour");
-  gtk_widget_set_name (COMboutonSecRetourVols, "COMboutonSecRetourVols");
+  COMboutonSecRetourVols = gtk_button_new_with_mnemonic (_("Retour"));
   gtk_widget_show (COMboutonSecRetourVols);
   gtk_container_add (GTK_CONTAINER (COMalignmentRetourVols), COMboutonSecRetourVols);
   GTK_WIDGET_SET_FLAGS (COMboutonSecRetourVols, GTK_CAN_DEFAULT);
 
-  COMlabelOngletGestionVols = gtk_label_new ("Vols");
-  gtk_widget_set_name (COMlabelOngletGestionVols, "COMlabelOngletGestionVols");
+  COMlabelOngletGestionVols = gtk_label_new (_("Vols"));
   gtk_widget_show (COMlabelOngletGestionVols);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 6), COMlabelOngletGestionVols);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionVols), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionReservations = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxGestionReservations, "COMvboxGestionReservations");
   gtk_widget_show (COMvboxGestionReservations);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxGestionReservations);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxGestionReservations), 8);
 
-  COMlabelTitreGestionReservations = gtk_label_new ("Gestion des r\303\251servations");
-  gtk_widget_set_name (COMlabelTitreGestionReservations, "COMlabelTitreGestionReservations");
+  COMlabelTitreGestionReservations = gtk_label_new (_("Gestion des r\303\251servations"));
   gtk_widget_show (COMlabelTitreGestionReservations);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionReservations), COMlabelTitreGestionReservations, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionReservations), GTK_JUSTIFY_CENTER);
 
+  ALhboxAdminRes = gtk_hbox_new (FALSE, 8);
+  gtk_widget_show (ALhboxAdminRes);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionReservations), ALhboxAdminRes, TRUE, TRUE, 0);
+
+  ALvboxGaucheAdminRes = gtk_vbox_new (FALSE, 4);
+  gtk_widget_show (ALvboxGaucheAdminRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxAdminRes), ALvboxGaucheAdminRes, FALSE, FALSE, 0);
+
+  ALframeFormRes = gtk_frame_new (NULL);
+  gtk_widget_show (ALframeFormRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxGaucheAdminRes), ALframeFormRes, FALSE, FALSE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (ALframeFormRes), 4);
+
+  ALtableFormRes = gtk_table_new (7, 2, FALSE);
+  gtk_widget_show (ALtableFormRes);
+  gtk_container_add (GTK_CONTAINER (ALframeFormRes), ALtableFormRes);
+  gtk_container_set_border_width (GTK_CONTAINER (ALtableFormRes), 4);
+  gtk_table_set_row_spacings (GTK_TABLE (ALtableFormRes), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (ALtableFormRes), 8);
+
+  ALlabelIdRes = gtk_label_new (_("ID r\303\251servation :"));
+  gtk_widget_show (ALlabelIdRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALlabelIdRes, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelIdRes), 0, 0.5);
+
+  ALtextIdRes = gtk_entry_new ();
+  gtk_widget_show (ALtextIdRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALtextIdRes, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextIdRes), 10);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextIdRes), 9679);
+
+  ALlabelIdPassagerRes = gtk_label_new (_("ID passager (CIN) :"));
+  gtk_widget_show (ALlabelIdPassagerRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALlabelIdPassagerRes, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelIdPassagerRes), 0, 0.5);
+
+  ALtextIdPassagerRes = gtk_entry_new ();
+  gtk_widget_show (ALtextIdPassagerRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALtextIdPassagerRes, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextIdPassagerRes), 8);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextIdPassagerRes), 9679);
+
+  ALlabelNumVolRes = gtk_label_new (_("N\302\260 vol :"));
+  gtk_widget_show (ALlabelNumVolRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALlabelNumVolRes, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelNumVolRes), 0, 0.5);
+
+  ALtextNumVolRes = gtk_entry_new ();
+  gtk_widget_show (ALtextNumVolRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALtextNumVolRes, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextNumVolRes), 10);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextNumVolRes), 9679);
+
+  ALlabelDateRes = gtk_label_new (_("Date r\303\251servation :"));
+  gtk_widget_show (ALlabelDateRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALlabelDateRes, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelDateRes), 0, 0.5);
+
+  ALhboxDateRes = gtk_hbox_new (FALSE, 4);
+  gtk_widget_show (ALhboxDateRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALhboxDateRes, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  ALspinJourRes_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  ALspinJourRes = gtk_spin_button_new (GTK_ADJUSTMENT (ALspinJourRes_adj), 1, 0);
+  gtk_widget_show (ALspinJourRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxDateRes), ALspinJourRes, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (ALspinJourRes, 55, -1);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (ALspinJourRes), TRUE);
+
+  ALspinMoisRes_adj = gtk_adjustment_new (1, 1, 12, 1, 10, 0);
+  ALspinMoisRes = gtk_spin_button_new (GTK_ADJUSTMENT (ALspinMoisRes_adj), 1, 0);
+  gtk_widget_show (ALspinMoisRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxDateRes), ALspinMoisRes, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (ALspinMoisRes, 55, -1);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (ALspinMoisRes), TRUE);
+
+  ALspinAnneeRes_adj = gtk_adjustment_new (2026, 2026, 2030, 1, 10, 0);
+  ALspinAnneeRes = gtk_spin_button_new (GTK_ADJUSTMENT (ALspinAnneeRes_adj), 1, 0);
+  gtk_widget_show (ALspinAnneeRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxDateRes), ALspinAnneeRes, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (ALspinAnneeRes, 70, -1);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (ALspinAnneeRes), TRUE);
+
+  ALlabelClasseRes = gtk_label_new (_("Classe :"));
+  gtk_widget_show (ALlabelClasseRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALlabelClasseRes, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelClasseRes), 0, 0.5);
+
+  ALhboxClasseSiegeRes = gtk_hbox_new (FALSE, 4);
+  gtk_widget_show (ALhboxClasseSiegeRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALhboxClasseSiegeRes, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  ALcomboClasseRes = gtk_combo_box_new_text ();
+  gtk_widget_show (ALcomboClasseRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxClasseSiegeRes), ALcomboClasseRes, TRUE, TRUE, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboClasseRes), _("\303\211conomique"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboClasseRes), _("Affaires"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboClasseRes), _("Premi\303\250re"));
+
+  ALlabelSiegeRes = gtk_label_new (_("Si\303\250ge :"));
+  gtk_widget_show (ALlabelSiegeRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxClasseSiegeRes), ALlabelSiegeRes, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelSiegeRes), 0, 0.5);
+
+  ALtextSiegeRes = gtk_entry_new ();
+  gtk_widget_show (ALtextSiegeRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxClasseSiegeRes), ALtextSiegeRes, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (ALtextSiegeRes, 50, -1);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextSiegeRes), 4);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextSiegeRes), 9679);
+
+  ALlabelServicesRes = gtk_label_new (_("Services :"));
+  gtk_widget_show (ALlabelServicesRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALlabelServicesRes, 0, 1, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelServicesRes), 0, 0.5);
+
+  ALhboxServicesRes = gtk_hbox_new (FALSE, 6);
+  gtk_widget_show (ALhboxServicesRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALhboxServicesRes, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  ALcheckRepasRes = gtk_check_button_new_with_mnemonic (_("Repas"));
+  gtk_widget_show (ALcheckRepasRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxServicesRes), ALcheckRepasRes, FALSE, FALSE, 0);
+
+  ALcheckPmrRes = gtk_check_button_new_with_mnemonic (_("PMR"));
+  gtk_widget_show (ALcheckPmrRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxServicesRes), ALcheckPmrRes, FALSE, FALSE, 0);
+
+  ALcheckBagageRes = gtk_check_button_new_with_mnemonic (_("Bagage +"));
+  gtk_widget_show (ALcheckBagageRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxServicesRes), ALcheckBagageRes, FALSE, FALSE, 0);
+
+  ALlabelStatutRes = gtk_label_new (_("Statut :"));
+  gtk_widget_show (ALlabelStatutRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALlabelStatutRes, 0, 1, 6, 7,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelStatutRes), 0, 0.5);
+
+  ALhboxStatutPrixRes = gtk_hbox_new (FALSE, 4);
+  gtk_widget_show (ALhboxStatutPrixRes);
+  gtk_table_attach (GTK_TABLE (ALtableFormRes), ALhboxStatutPrixRes, 1, 2, 6, 7,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  ALcomboStatutRes = gtk_combo_box_new_text ();
+  gtk_widget_show (ALcomboStatutRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxStatutPrixRes), ALcomboStatutRes, TRUE, TRUE, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboStatutRes), _("Confirm\303\251e"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboStatutRes), _("Annul\303\251e"));
+
+  ALlabelPrixRes = gtk_label_new (_("Prix (DT) :"));
+  gtk_widget_show (ALlabelPrixRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxStatutPrixRes), ALlabelPrixRes, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelPrixRes), 0, 0.5);
+
+  ALlabelPrixValeurRes = gtk_label_new (_("<b>0.000</b>"));
+  gtk_widget_show (ALlabelPrixValeurRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxStatutPrixRes), ALlabelPrixValeurRes, FALSE, FALSE, 0);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelPrixValeurRes), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelPrixValeurRes), 0, 0.5);
+
+  ALlabelFrameFormRes = gtk_label_new (_("<b>R\303\251servation</b>"));
+  gtk_widget_show (ALlabelFrameFormRes);
+  gtk_frame_set_label_widget (GTK_FRAME (ALframeFormRes), ALlabelFrameFormRes);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelFrameFormRes), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelFrameFormRes), 0, 0.5);
+
+  ALhbuttonboxCrudRes = gtk_hbutton_box_new ();
+  gtk_widget_show (ALhbuttonboxCrudRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxGaucheAdminRes), ALhbuttonboxCrudRes, FALSE, FALSE, 0);
+  gtk_button_box_set_layout (GTK_BUTTON_BOX (ALhbuttonboxCrudRes), GTK_BUTTONBOX_SPREAD);
+  gtk_box_set_spacing (GTK_BOX (ALhbuttonboxCrudRes), 4);
+
+  ALboutonAjouterRes = gtk_button_new_with_mnemonic (_("Ajouter"));
+  gtk_widget_show (ALboutonAjouterRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxCrudRes), ALboutonAjouterRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonAjouterRes, GTK_CAN_DEFAULT);
+
+  ALboutonModifierRes = gtk_button_new_with_mnemonic (_("Modifier"));
+  gtk_widget_show (ALboutonModifierRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxCrudRes), ALboutonModifierRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonModifierRes, GTK_CAN_DEFAULT);
+
+  ALboutonSupprimerRes = gtk_button_new_with_mnemonic (_("Supprimer"));
+  gtk_widget_show (ALboutonSupprimerRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxCrudRes), ALboutonSupprimerRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonSupprimerRes, GTK_CAN_DEFAULT);
+
+  ALboutonViderRes = gtk_button_new_with_mnemonic (_("Vider"));
+  gtk_widget_show (ALboutonViderRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxCrudRes), ALboutonViderRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonViderRes, GTK_CAN_DEFAULT);
+
+  ALlabelMsgAdminRes = gtk_label_new ("");
+  gtk_widget_show (ALlabelMsgAdminRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxGaucheAdminRes), ALlabelMsgAdminRes, FALSE, FALSE, 0);
+
+  ALvboxDroiteAdminRes = gtk_vbox_new (FALSE, 4);
+  gtk_widget_show (ALvboxDroiteAdminRes);
+  gtk_box_pack_start (GTK_BOX (ALhboxAdminRes), ALvboxDroiteAdminRes, TRUE, TRUE, 0);
+
+  ALframeRechRes = gtk_frame_new (NULL);
+  gtk_widget_show (ALframeRechRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxDroiteAdminRes), ALframeRechRes, FALSE, FALSE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (ALframeRechRes), 4);
+
+  ALtableRechRes = gtk_table_new (3, 4, FALSE);
+  gtk_widget_show (ALtableRechRes);
+  gtk_container_add (GTK_CONTAINER (ALframeRechRes), ALtableRechRes);
+  gtk_container_set_border_width (GTK_CONTAINER (ALtableRechRes), 4);
+  gtk_table_set_row_spacings (GTK_TABLE (ALtableRechRes), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (ALtableRechRes), 8);
+
+  ALlabelRechIdPassager = gtk_label_new (_("ID passager :"));
+  gtk_widget_show (ALlabelRechIdPassager);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALlabelRechIdPassager, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelRechIdPassager), 0, 0.5);
+
+  ALtextRechIdPassager = gtk_entry_new ();
+  gtk_widget_show (ALtextRechIdPassager);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALtextRechIdPassager, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_size_request (ALtextRechIdPassager, 110, -1);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextRechIdPassager), 8);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextRechIdPassager), 9679);
+
+  ALlabelRechNumVol = gtk_label_new (_("N\302\260 vol :"));
+  gtk_widget_show (ALlabelRechNumVol);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALlabelRechNumVol, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelRechNumVol), 0, 0.5);
+
+  ALtextRechNumVol = gtk_entry_new ();
+  gtk_widget_show (ALtextRechNumVol);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALtextRechNumVol, 3, 4, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_size_request (ALtextRechNumVol, 110, -1);
+  gtk_entry_set_max_length (GTK_ENTRY (ALtextRechNumVol), 10);
+  gtk_entry_set_invisible_char (GTK_ENTRY (ALtextRechNumVol), 9679);
+
+  ALlabelRechClasse = gtk_label_new (_("Classe :"));
+  gtk_widget_show (ALlabelRechClasse);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALlabelRechClasse, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelRechClasse), 0, 0.5);
+
+  ALcomboRechClasse = gtk_combo_box_new_text ();
+  gtk_widget_show (ALcomboRechClasse);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALcomboRechClasse, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboRechClasse), _("Toutes"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboRechClasse), _("\303\211conomique"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboRechClasse), _("Affaires"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboRechClasse), _("Premi\303\250re"));
+
+  ALlabelRechStatut = gtk_label_new (_("Statut :"));
+  gtk_widget_show (ALlabelRechStatut);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALlabelRechStatut, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelRechStatut), 0, 0.5);
+
+  ALcomboRechStatut = gtk_combo_box_new_text ();
+  gtk_widget_show (ALcomboRechStatut);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALcomboRechStatut, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboRechStatut), _("Tous"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboRechStatut), _("Confirm\303\251e"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (ALcomboRechStatut), _("Annul\303\251e"));
+
+  ALhbuttonboxRechRes = gtk_hbutton_box_new ();
+  gtk_widget_show (ALhbuttonboxRechRes);
+  gtk_table_attach (GTK_TABLE (ALtableRechRes), ALhbuttonboxRechRes, 0, 4, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_button_box_set_layout (GTK_BUTTON_BOX (ALhbuttonboxRechRes), GTK_BUTTONBOX_END);
+  gtk_box_set_spacing (GTK_BOX (ALhbuttonboxRechRes), 6);
+
+  ALboutonRechercherRes = gtk_button_new_with_mnemonic (_("Rechercher"));
+  gtk_widget_show (ALboutonRechercherRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxRechRes), ALboutonRechercherRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonRechercherRes, GTK_CAN_DEFAULT);
+
+  ALboutonAfficherToutRes = gtk_button_new_with_mnemonic (_("Afficher tout"));
+  gtk_widget_show (ALboutonAfficherToutRes);
+  gtk_container_add (GTK_CONTAINER (ALhbuttonboxRechRes), ALboutonAfficherToutRes);
+  GTK_WIDGET_SET_FLAGS (ALboutonAfficherToutRes, GTK_CAN_DEFAULT);
+
+  ALlabelFrameRechRes = gtk_label_new (_("<b>Rechercher / filtrer</b>"));
+  gtk_widget_show (ALlabelFrameRechRes);
+  gtk_frame_set_label_widget (GTK_FRAME (ALframeRechRes), ALlabelFrameRechRes);
+  gtk_label_set_use_markup (GTK_LABEL (ALlabelFrameRechRes), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (ALlabelFrameRechRes), 0, 0.5);
+
+  ALscrolledAdminRes = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_show (ALscrolledAdminRes);
+  gtk_box_pack_start (GTK_BOX (ALvboxDroiteAdminRes), ALscrolledAdminRes, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (ALscrolledAdminRes), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (ALscrolledAdminRes), GTK_SHADOW_IN);
+
+  ALtreeviewAdminRes = gtk_tree_view_new ();
+  gtk_widget_show (ALtreeviewAdminRes);
+  gtk_container_add (GTK_CONTAINER (ALscrolledAdminRes), ALtreeviewAdminRes);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (ALtreeviewAdminRes), TRUE);
+
   COMalignmentRetourReservations = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentRetourReservations, "COMalignmentRetourReservations");
   gtk_widget_show (COMalignmentRetourReservations);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionReservations), COMalignmentRetourReservations, FALSE, FALSE, 0);
 
-  COMboutonSecRetourReservations = gtk_button_new_with_mnemonic ("Retour");
-  gtk_widget_set_name (COMboutonSecRetourReservations, "COMboutonSecRetourReservations");
+  COMboutonSecRetourReservations = gtk_button_new_with_mnemonic (_("Retour"));
   gtk_widget_show (COMboutonSecRetourReservations);
   gtk_container_add (GTK_CONTAINER (COMalignmentRetourReservations), COMboutonSecRetourReservations);
   GTK_WIDGET_SET_FLAGS (COMboutonSecRetourReservations, GTK_CAN_DEFAULT);
 
-  COMlabelOngletGestionReservations = gtk_label_new ("R\303\251servations");
-  gtk_widget_set_name (COMlabelOngletGestionReservations, "COMlabelOngletGestionReservations");
+  COMlabelOngletGestionReservations = gtk_label_new (_("R\303\251servations"));
   gtk_widget_show (COMlabelOngletGestionReservations);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 7), COMlabelOngletGestionReservations);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionReservations), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPersonnel = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxGestionPersonnel, "COMvboxGestionPersonnel");
   gtk_widget_show (COMvboxGestionPersonnel);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxGestionPersonnel);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxGestionPersonnel), 8);
 
-  COMlabelTitreGestionPersonnel = gtk_label_new ("Gestion du personnel navigant");
-  gtk_widget_set_name (COMlabelTitreGestionPersonnel, "COMlabelTitreGestionPersonnel");
+  COMlabelTitreGestionPersonnel = gtk_label_new (_("Gestion du personnel navigant"));
   gtk_widget_show (COMlabelTitreGestionPersonnel);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionPersonnel), COMlabelTitreGestionPersonnel, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionPersonnel), GTK_JUSTIFY_CENTER);
 
   COMalignmentRetourPersonnel = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentRetourPersonnel, "COMalignmentRetourPersonnel");
   gtk_widget_show (COMalignmentRetourPersonnel);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionPersonnel), COMalignmentRetourPersonnel, FALSE, FALSE, 0);
 
-  COMboutonSecRetourPersonnel = gtk_button_new_with_mnemonic ("Retour");
-  gtk_widget_set_name (COMboutonSecRetourPersonnel, "COMboutonSecRetourPersonnel");
+  COMboutonSecRetourPersonnel = gtk_button_new_with_mnemonic (_("Retour"));
   gtk_widget_show (COMboutonSecRetourPersonnel);
   gtk_container_add (GTK_CONTAINER (COMalignmentRetourPersonnel), COMboutonSecRetourPersonnel);
   GTK_WIDGET_SET_FLAGS (COMboutonSecRetourPersonnel, GTK_CAN_DEFAULT);
 
-  COMlabelOngletGestionPersonnel = gtk_label_new ("Personnel nav.");
-  gtk_widget_set_name (COMlabelOngletGestionPersonnel, "COMlabelOngletGestionPersonnel");
+  COMlabelOngletGestionPersonnel = gtk_label_new (_("Personnel nav."));
   gtk_widget_show (COMlabelOngletGestionPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 8), COMlabelOngletGestionPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAvions = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxGestionAvions, "COMvboxGestionAvions");
   gtk_widget_show (COMvboxGestionAvions);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxGestionAvions);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxGestionAvions), 8);
 
-  COMlabelTitreGestionAvions = gtk_label_new ("Gestion des avions");
-  gtk_widget_set_name (COMlabelTitreGestionAvions, "COMlabelTitreGestionAvions");
+  COMlabelTitreGestionAvions = gtk_label_new (_("Gestion des avions"));
   gtk_widget_show (COMlabelTitreGestionAvions);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), COMlabelTitreGestionAvions, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionAvions), GTK_JUSTIFY_CENTER);
 
   COMalignmentRetourAvions = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentRetourAvions, "COMalignmentRetourAvions");
   gtk_widget_show (COMalignmentRetourAvions);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionAvions), COMalignmentRetourAvions, FALSE, FALSE, 0);
 
-  COMboutonSecRetourAvions = gtk_button_new_with_mnemonic ("Retour");
-  gtk_widget_set_name (COMboutonSecRetourAvions, "COMboutonSecRetourAvions");
+  COMboutonSecRetourAvions = gtk_button_new_with_mnemonic (_("Retour"));
   gtk_widget_show (COMboutonSecRetourAvions);
   gtk_container_add (GTK_CONTAINER (COMalignmentRetourAvions), COMboutonSecRetourAvions);
   GTK_WIDGET_SET_FLAGS (COMboutonSecRetourAvions, GTK_CAN_DEFAULT);
 
-  COMlabelOngletGestionAvions = gtk_label_new ("Avions");
-  gtk_widget_set_name (COMlabelOngletGestionAvions, "COMlabelOngletGestionAvions");
+  COMlabelOngletGestionAvions = gtk_label_new (_("Avions"));
   gtk_widget_show (COMlabelOngletGestionAvions);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 9), COMlabelOngletGestionAvions);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAvions), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAeroports = gtk_vbox_new (FALSE, 6);
-  gtk_widget_set_name (COMvboxGestionAeroports, "COMvboxGestionAeroports");
   gtk_widget_show (COMvboxGestionAeroports);
   gtk_container_add (GTK_CONTAINER (COMnotebookPrincipal), COMvboxGestionAeroports);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxGestionAeroports), 8);
 
-  COMlabelTitreGestionAeroports = gtk_label_new ("Gestion des a\303\251roports");
-  gtk_widget_set_name (COMlabelTitreGestionAeroports, "COMlabelTitreGestionAeroports");
+  COMlabelTitreGestionAeroports = gtk_label_new (_("Gestion des a\303\251roports"));
   gtk_widget_show (COMlabelTitreGestionAeroports);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionAeroports), COMlabelTitreGestionAeroports, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionAeroports), GTK_JUSTIFY_CENTER);
 
   COMalignmentRetourAeroports = gtk_alignment_new (0.5, 0.5, 0, 1);
-  gtk_widget_set_name (COMalignmentRetourAeroports, "COMalignmentRetourAeroports");
   gtk_widget_show (COMalignmentRetourAeroports);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionAeroports), COMalignmentRetourAeroports, FALSE, FALSE, 0);
 
-  COMboutonSecRetourAeroports = gtk_button_new_with_mnemonic ("Retour");
-  gtk_widget_set_name (COMboutonSecRetourAeroports, "COMboutonSecRetourAeroports");
+  COMboutonSecRetourAeroports = gtk_button_new_with_mnemonic (_("Retour"));
   gtk_widget_show (COMboutonSecRetourAeroports);
   gtk_container_add (GTK_CONTAINER (COMalignmentRetourAeroports), COMboutonSecRetourAeroports);
   GTK_WIDGET_SET_FLAGS (COMboutonSecRetourAeroports, GTK_CAN_DEFAULT);
 
-  COMlabelOngletGestionAeroports = gtk_label_new ("A\303\251roports");
-  gtk_widget_set_name (COMlabelOngletGestionAeroports, "COMlabelOngletGestionAeroports");
+  COMlabelOngletGestionAeroports = gtk_label_new (_("A\303\251roports"));
   gtk_widget_show (COMlabelOngletGestionAeroports);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 10), COMlabelOngletGestionAeroports);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAeroports), GTK_JUSTIFY_CENTER);
 
   g_signal_connect ((gpointer) COMwindowPrincipale, "destroy",
                     G_CALLBACK (on_COMwindowPrincipale_destroy),
@@ -783,6 +1438,48 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPassager, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
+  g_signal_connect ((gpointer) ALboutonFiltrerVolsDispo, "clicked",
+                    G_CALLBACK (on_ALboutonFiltrerVolsDispo_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALtreeviewVolsDispo, "row_activated",
+                    G_CALLBACK (on_ALtreeviewVolsDispo_row_activated),
+                    NULL);
+  g_signal_connect ((gpointer) ALradioEconomique, "toggled",
+                    G_CALLBACK (on_ALradioEconomique_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) ALradioAffaires, "toggled",
+                    G_CALLBACK (on_ALradioAffaires_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) ALradioPremiere, "toggled",
+                    G_CALLBACK (on_ALradioPremiere_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) ALcheckRepasReserver, "toggled",
+                    G_CALLBACK (on_ALcheckRepasReserver_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) ALcheckPmrReserver, "toggled",
+                    G_CALLBACK (on_ALcheckPmrReserver_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) ALcheckBagageReserver, "toggled",
+                    G_CALLBACK (on_ALcheckBagageReserver_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonCalculerPrix, "clicked",
+                    G_CALLBACK (on_ALboutonCalculerPrix_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonConfirmerReservation, "clicked",
+                    G_CALLBACK (on_ALboutonConfirmerReservation_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALtreeviewMesRes, "row_activated",
+                    G_CALLBACK (on_ALtreeviewMesRes_row_activated),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonModifierSiege, "clicked",
+                    G_CALLBACK (on_ALboutonModifierSiege_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonAnnulerRes, "clicked",
+                    G_CALLBACK (on_ALboutonAnnulerRes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonActualiserMesRes, "clicked",
+                    G_CALLBACK (on_ALboutonActualiserMesRes_clicked),
+                    NULL);
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
@@ -791,6 +1488,27 @@ create_COMwindowPrincipale (void)
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourVols, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonAjouterRes, "clicked",
+                    G_CALLBACK (on_ALboutonAjouterRes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonModifierRes, "clicked",
+                    G_CALLBACK (on_ALboutonModifierRes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonSupprimerRes, "clicked",
+                    G_CALLBACK (on_ALboutonSupprimerRes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonViderRes, "clicked",
+                    G_CALLBACK (on_ALboutonViderRes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonRechercherRes, "clicked",
+                    G_CALLBACK (on_ALboutonRechercherRes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALboutonAfficherToutRes, "clicked",
+                    G_CALLBACK (on_ALboutonAfficherToutRes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) ALtreeviewAdminRes, "row_activated",
+                    G_CALLBACK (on_ALtreeviewAdminRes_row_activated),
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourReservations, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
@@ -857,8 +1575,60 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerVols, "COMvboxPassagerVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerVols, "COMlabelOngletPassagerVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerReserver, "COMvboxPassagerReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxReserver, "ALhboxReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALvboxVolsDispo, "ALvboxVolsDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelTitreVolsDispo, "ALlabelTitreVolsDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxFiltreVolsDispo, "ALhboxFiltreVolsDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelFiltreDepart, "ALlabelFiltreDepart");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextFiltreDepart, "ALtextFiltreDepart");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelFiltreDestination, "ALlabelFiltreDestination");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextFiltreDestination, "ALtextFiltreDestination");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonFiltrerVolsDispo, "ALboutonFiltrerVolsDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALscrolledVolsDispo, "ALscrolledVolsDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtreeviewVolsDispo, "ALtreeviewVolsDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALvboxFormReserver, "ALvboxFormReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALframeReserver, "ALframeReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtableReserver, "ALtableReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelVolChoisi, "ALlabelVolChoisi");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelVolChoisiValeur, "ALlabelVolChoisiValeur");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelClasseReserver, "ALlabelClasseReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALvboxClassesReserver, "ALvboxClassesReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALradioEconomique, "ALradioEconomique");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALradioAffaires, "ALradioAffaires");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALradioPremiere, "ALradioPremiere");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelSiegeReserver, "ALlabelSiegeReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextSiegeReserver, "ALtextSiegeReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelServicesReserver, "ALlabelServicesReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALvboxServicesReserver, "ALvboxServicesReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcheckRepasReserver, "ALcheckRepasReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcheckPmrReserver, "ALcheckPmrReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcheckBagageReserver, "ALcheckBagageReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelPrixReserver, "ALlabelPrixReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelPrixTotalReserver, "ALlabelPrixTotalReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelFrameReserver, "ALlabelFrameReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhbuttonboxReserver, "ALhbuttonboxReserver");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonCalculerPrix, "ALboutonCalculerPrix");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonConfirmerReservation, "ALboutonConfirmerReservation");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelMsgReserver, "ALlabelMsgReserver");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerReserver, "COMlabelOngletPassagerReserver");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerReservations, "COMvboxPassagerReservations");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALvboxMesRes, "ALvboxMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelTitreMesRes, "ALlabelTitreMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALscrolledMesRes, "ALscrolledMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtreeviewMesRes, "ALtreeviewMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxActionsMesRes, "ALhboxActionsMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALframeMesRes, "ALframeMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtableMesRes, "ALtableMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelResSelect, "ALlabelResSelect");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelResSelectValeur, "ALlabelResSelectValeur");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelNouveauSiege, "ALlabelNouveauSiege");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextNouveauSiege, "ALtextNouveauSiege");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelFrameMesRes, "ALlabelFrameMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhbuttonboxMesRes, "ALhbuttonboxMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonModifierSiege, "ALboutonModifierSiege");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonAnnulerRes, "ALboutonAnnulerRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonActualiserMesRes, "ALboutonActualiserMesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelMsgMesRes, "ALlabelMsgMesRes");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerReservations, "COMlabelOngletPassagerReservations");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerAeroports, "COMvboxPassagerAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerAeroports, "COMlabelOngletPassagerAeroports");
@@ -888,6 +1658,60 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionVols, "COMlabelOngletGestionVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionReservations, "COMvboxGestionReservations");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionReservations, "COMlabelTitreGestionReservations");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxAdminRes, "ALhboxAdminRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALvboxGaucheAdminRes, "ALvboxGaucheAdminRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALframeFormRes, "ALframeFormRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtableFormRes, "ALtableFormRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelIdRes, "ALlabelIdRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextIdRes, "ALtextIdRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelIdPassagerRes, "ALlabelIdPassagerRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextIdPassagerRes, "ALtextIdPassagerRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelNumVolRes, "ALlabelNumVolRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextNumVolRes, "ALtextNumVolRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelDateRes, "ALlabelDateRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxDateRes, "ALhboxDateRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALspinJourRes, "ALspinJourRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALspinMoisRes, "ALspinMoisRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALspinAnneeRes, "ALspinAnneeRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelClasseRes, "ALlabelClasseRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxClasseSiegeRes, "ALhboxClasseSiegeRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcomboClasseRes, "ALcomboClasseRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelSiegeRes, "ALlabelSiegeRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextSiegeRes, "ALtextSiegeRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelServicesRes, "ALlabelServicesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxServicesRes, "ALhboxServicesRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcheckRepasRes, "ALcheckRepasRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcheckPmrRes, "ALcheckPmrRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcheckBagageRes, "ALcheckBagageRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelStatutRes, "ALlabelStatutRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhboxStatutPrixRes, "ALhboxStatutPrixRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcomboStatutRes, "ALcomboStatutRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelPrixRes, "ALlabelPrixRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelPrixValeurRes, "ALlabelPrixValeurRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelFrameFormRes, "ALlabelFrameFormRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhbuttonboxCrudRes, "ALhbuttonboxCrudRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonAjouterRes, "ALboutonAjouterRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonModifierRes, "ALboutonModifierRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonSupprimerRes, "ALboutonSupprimerRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonViderRes, "ALboutonViderRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelMsgAdminRes, "ALlabelMsgAdminRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALvboxDroiteAdminRes, "ALvboxDroiteAdminRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALframeRechRes, "ALframeRechRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtableRechRes, "ALtableRechRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelRechIdPassager, "ALlabelRechIdPassager");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextRechIdPassager, "ALtextRechIdPassager");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelRechNumVol, "ALlabelRechNumVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtextRechNumVol, "ALtextRechNumVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelRechClasse, "ALlabelRechClasse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcomboRechClasse, "ALcomboRechClasse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelRechStatut, "ALlabelRechStatut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALcomboRechStatut, "ALcomboRechStatut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALhbuttonboxRechRes, "ALhbuttonboxRechRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonRechercherRes, "ALboutonRechercherRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALboutonAfficherToutRes, "ALboutonAfficherToutRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALlabelFrameRechRes, "ALlabelFrameRechRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALscrolledAdminRes, "ALscrolledAdminRes");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, ALtreeviewAdminRes, "ALtreeviewAdminRes");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourReservations, "COMalignmentRetourReservations");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourReservations, "COMboutonSecRetourReservations");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionReservations, "COMlabelOngletGestionReservations");
@@ -909,3 +1733,4 @@ create_COMwindowPrincipale (void)
 
   return COMwindowPrincipale;
 }
+
