@@ -53,3 +53,42 @@ on_COMboutonSecDeconnexion_clicked     (GtkButton       *button,
 void
 on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
                                         gpointer         user_data);
+
+void
+on_MMbtnAjouter_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnModifier_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnSupprimer_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnAffecterAvion_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnVider_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnFiltrer_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnReset_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnRechercher_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnRechReset_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMbtnReserverVol_clicked (GtkButton *button, gpointer user_data);
+
+void
+on_MMtreeVols_row_activated (GtkTreeView *treeview, GtkTreePath *path,
+                             GtkTreeViewColumn *column, gpointer user_data);
+
+void
+on_MMtreeRechVols_cursor_changed (GtkTreeView *treeview, gpointer user_data);
+
+

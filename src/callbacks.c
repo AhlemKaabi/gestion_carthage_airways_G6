@@ -13,6 +13,7 @@
 #include "ecrans.h"
 #include "outils.h"
 #include "auth.h"
+#include "vol.h"
 /* Ajoutez ici le .h de votre module (ex. #include "avion.h") */
 
 
@@ -201,3 +202,82 @@ on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
    fichier. Ecrivez le code de votre module dans VOS fichiers .c/.h
    et appelez-le depuis ces callbacks.
    =================================================================== */
+
+/* ===================== MODULE GESTION DES VOLS ===================== */
+
+void
+on_MMbtnAjouter_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_ajouter (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnModifier_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_modifier (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnSupprimer_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_supprimer (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnAffecterAvion_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_affecter (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnVider_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_vider (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnFiltrer_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_filtrer (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnReset_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_reset (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnRechercher_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_rechercher (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnRechReset_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_reset_recherche (GTK_WIDGET (button));
+}
+
+void
+on_MMbtnReserverVol_clicked (GtkButton *button, gpointer user_data)
+{
+  vols_reserver (GTK_WIDGET (button));
+}
+
+void
+on_MMtreeVols_row_activated (GtkTreeView *treeview, GtkTreePath *path,
+                             GtkTreeViewColumn *column, gpointer user_data)
+{
+  vols_choisir (GTK_WIDGET (treeview), path);
+}
+
+void
+on_MMtreeRechVols_cursor_changed (GtkTreeView *treeview, gpointer user_data)
+{
+  vols_details (GTK_WIDGET (treeview));
+}
+
+
+
+

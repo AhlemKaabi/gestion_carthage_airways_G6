@@ -79,6 +79,40 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMvboxPassagerInfos;
   GtkWidget *COMlabelOngletPassagerInfos;
   GtkWidget *COMvboxPassagerVols;
+  GtkWidget *MMvboxRechVol;
+  GtkWidget *MMframeRechCrit;
+  GtkWidget *MMframeRechCritAlign;
+  GtkWidget *MMtableRechCrit;
+  GtkWidget *MMrechCap1;
+  GtkWidget *MMrechCap2;
+  GtkWidget *MMrechCap3;
+  GtkWidget *MMcomboRechDepart;
+  GtkWidget *MMcomboRechDest;
+  GtkWidget *MMentryRechDate;
+  GtkWidget *MMhboxRechBtn;
+  GtkWidget *MMbtnRechercher;
+  GtkWidget *MMbtnRechReset;
+  GtkWidget *MMframeRechCritTitre;
+  GtkWidget *MMlabelRechNb;
+  GtkWidget *MMscrollRechVols;
+  GtkWidget *MMtreeRechVols;
+  GtkWidget *MMframeRechDet;
+  GtkWidget *MMframeRechDetAlign;
+  GtkWidget *MMtableRechDet;
+  GtkWidget *MMrechCap4;
+  GtkWidget *MMlabelDetVol;
+  GtkWidget *MMrechCap5;
+  GtkWidget *MMlabelDetTrajet;
+  GtkWidget *MMrechCap6;
+  GtkWidget *MMlabelDetDuree;
+  GtkWidget *MMrechCap7;
+  GtkWidget *MMlabelDetDepart;
+  GtkWidget *MMrechCap8;
+  GtkWidget *MMlabelDetArrivee;
+  GtkWidget *MMrechCap9;
+  GtkWidget *MMlabelDetPrix;
+  GtkWidget *MMbtnReserverVol;
+  GtkWidget *MMframeRechDetTitre;
   GtkWidget *COMlabelOngletPassagerVols;
   GtkWidget *COMvboxPassagerReserver;
   GtkWidget *COMlabelOngletPassagerReserver;
@@ -107,6 +141,63 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMlabelOngletGestionPassagers;
   GtkWidget *COMvboxGestionVols;
   GtkWidget *COMlabelTitreGestionVols;
+  GtkWidget *MMvboxVols;
+  GtkWidget *MMframeInfos;
+  GtkWidget *MMframeInfosAlign;
+  GtkWidget *MMtableInfos;
+  GtkWidget *MMlabel_0_0_984;
+  GtkWidget *MMlabel_0_1_984;
+  GtkWidget *MMlabel_0_2_984;
+  GtkWidget *MMlabel_0_3_984;
+  GtkWidget *MMentryNumVol;
+  GtkWidget *MMcomboVilleDep;
+  GtkWidget *MMcomboDest;
+  GtkWidget *MMentryDate;
+  GtkWidget *MMlabel_2_0_984;
+  GtkWidget *MMlabel_2_1_984;
+  GtkWidget *MMlabel_2_2_984;
+  GtkWidget *MMlabel_2_3_984;
+  GtkWidget *MMcomboAeroDep;
+  GtkWidget *MMcomboAeroArr;
+  GtkWidget *MMentryHeureDep;
+  GtkWidget *MMentryHeureArr;
+  GtkWidget *MMlabel_4_0_984;
+  GtkWidget *MMlabel_4_1_984;
+  GtkWidget *MMlabel_4_2_984;
+  GtkWidget *MMlabel_4_3_984;
+  GtkWidget *MMentryDuree;
+  GtkWidget *MMcomboAvion;
+  GtkObject *MMspinNbPass_adj;
+  GtkWidget *MMspinNbPass;
+  GtkWidget *MMentryPrix;
+  GtkWidget *MMlabel_6_0_984;
+  GtkWidget *MMhboxStatut;
+  GtkWidget *MMradioProgramme;
+  GSList *MMradioProgramme_group = NULL;
+  GtkWidget *MMradioAnnule;
+  GtkWidget *MMcheckInternational;
+  GtkWidget *MMframeInfosTitre;
+  GtkWidget *MMhboxBoutons;
+  GtkWidget *MMbtnAjouter;
+  GtkWidget *MMbtnModifier;
+  GtkWidget *MMbtnSupprimer;
+  GtkWidget *MMbtnAffecterAvion;
+  GtkWidget *MMbtnVider;
+  GtkWidget *MMframeRecherche;
+  GtkWidget *MMframeRechercheAlign;
+  GtkWidget *MMtableRecherche;
+  GtkWidget *MMlabel_0_0_800;
+  GtkWidget *MMlabel_0_1_800;
+  GtkWidget *MMlabel_0_2_800;
+  GtkWidget *MMentryFiltreDep;
+  GtkWidget *MMentryFiltreDest;
+  GtkWidget *MMentryFiltreDate;
+  GtkWidget *MMhboxFiltre;
+  GtkWidget *MMbtnFiltrer;
+  GtkWidget *MMbtnReset;
+  GtkWidget *MMframeRechercheTitre;
+  GtkWidget *MMscrollVols;
+  GtkWidget *MMtreeVols;
   GtkWidget *COMalignmentRetourVols;
   GtkWidget *COMboutonSecRetourVols;
   GtkWidget *COMlabelOngletGestionVols;
@@ -158,8 +249,6 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMnotebookPrincipal, "COMnotebookPrincipal");
   gtk_widget_show (COMnotebookPrincipal);
   gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMnotebookPrincipal, TRUE, TRUE, 0);
-  GTK_WIDGET_UNSET_FLAGS (COMnotebookPrincipal, GTK_CAN_FOCUS);
-  gtk_notebook_set_show_tabs (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
   gtk_notebook_set_show_border (GTK_NOTEBOOK (COMnotebookPrincipal), FALSE);
   gtk_notebook_set_scrollable (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
 
@@ -399,6 +488,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletAdmin, "COMlabelOngletAdmin");
   gtk_widget_show (COMlabelOngletAdmin);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 2), COMlabelOngletAdmin);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletAdmin), GTK_JUSTIFY_CENTER);
 
   COMvboxPassager = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxPassager, "COMvboxPassager");
@@ -453,6 +543,269 @@ create_COMwindowPrincipale (void)
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerVols);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerVols), 8);
 
+  MMvboxRechVol = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (MMvboxRechVol, "MMvboxRechVol");
+  gtk_widget_show (MMvboxRechVol);
+  gtk_box_pack_start (GTK_BOX (COMvboxPassagerVols), MMvboxRechVol, TRUE, TRUE, 0);
+
+  MMframeRechCrit = gtk_frame_new (NULL);
+  gtk_widget_set_name (MMframeRechCrit, "MMframeRechCrit");
+  gtk_widget_show (MMframeRechCrit);
+  gtk_box_pack_start (GTK_BOX (MMvboxRechVol), MMframeRechCrit, FALSE, FALSE, 0);
+
+  MMframeRechCritAlign = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (MMframeRechCritAlign, "MMframeRechCritAlign");
+  gtk_widget_show (MMframeRechCritAlign);
+  gtk_container_add (GTK_CONTAINER (MMframeRechCrit), MMframeRechCritAlign);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (MMframeRechCritAlign), 2, 4, 12, 12);
+
+  MMtableRechCrit = gtk_table_new (2, 4, FALSE);
+  gtk_widget_set_name (MMtableRechCrit, "MMtableRechCrit");
+  gtk_widget_show (MMtableRechCrit);
+  gtk_container_add (GTK_CONTAINER (MMframeRechCritAlign), MMtableRechCrit);
+  gtk_table_set_row_spacings (GTK_TABLE (MMtableRechCrit), 2);
+  gtk_table_set_col_spacings (GTK_TABLE (MMtableRechCrit), 12);
+
+  MMrechCap1 = gtk_label_new ("Ville de d\303\251part");
+  gtk_widget_set_name (MMrechCap1, "MMrechCap1");
+  gtk_widget_show (MMrechCap1);
+  gtk_table_attach (GTK_TABLE (MMtableRechCrit), MMrechCap1, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap1), 0, 0.5);
+
+  MMrechCap2 = gtk_label_new ("Destination");
+  gtk_widget_set_name (MMrechCap2, "MMrechCap2");
+  gtk_widget_show (MMrechCap2);
+  gtk_table_attach (GTK_TABLE (MMtableRechCrit), MMrechCap2, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap2), 0, 0.5);
+
+  MMrechCap3 = gtk_label_new ("Date (jj/mm/aaaa)");
+  gtk_widget_set_name (MMrechCap3, "MMrechCap3");
+  gtk_widget_show (MMrechCap3);
+  gtk_table_attach (GTK_TABLE (MMtableRechCrit), MMrechCap3, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap3), 0, 0.5);
+
+  MMcomboRechDepart = gtk_combo_box_new_text ();
+  gtk_widget_set_name (MMcomboRechDepart, "MMcomboRechDepart");
+  gtk_widget_show (MMcomboRechDepart);
+  gtk_table_attach (GTK_TABLE (MMtableRechCrit), MMcomboRechDepart, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDepart), "Tunis");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDepart), "Djerba");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDepart), "Monastir");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDepart), "Paris");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDepart), "Rome");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDepart), "Lyon");
+
+  MMcomboRechDest = gtk_combo_box_new_text ();
+  gtk_widget_set_name (MMcomboRechDest, "MMcomboRechDest");
+  gtk_widget_show (MMcomboRechDest);
+  gtk_table_attach (GTK_TABLE (MMtableRechCrit), MMcomboRechDest, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDest), "Tunis");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDest), "Djerba");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDest), "Monastir");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDest), "Paris");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDest), "Rome");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboRechDest), "Lyon");
+
+  MMentryRechDate = gtk_entry_new ();
+  gtk_widget_set_name (MMentryRechDate, "MMentryRechDate");
+  gtk_widget_show (MMentryRechDate);
+  gtk_table_attach (GTK_TABLE (MMtableRechCrit), MMentryRechDate, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (MMentryRechDate), 10);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryRechDate), 9679);
+
+  MMhboxRechBtn = gtk_hbox_new (FALSE, 8);
+  gtk_widget_set_name (MMhboxRechBtn, "MMhboxRechBtn");
+  gtk_widget_show (MMhboxRechBtn);
+  gtk_table_attach (GTK_TABLE (MMtableRechCrit), MMhboxRechBtn, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  MMbtnRechercher = gtk_button_new_with_mnemonic ("Rechercher");
+  gtk_widget_set_name (MMbtnRechercher, "MMbtnRechercher");
+  gtk_widget_show (MMbtnRechercher);
+  gtk_box_pack_start (GTK_BOX (MMhboxRechBtn), MMbtnRechercher, FALSE, FALSE, 0);
+
+  MMbtnRechReset = gtk_button_new_with_mnemonic ("R\303\251initialiser");
+  gtk_widget_set_name (MMbtnRechReset, "MMbtnRechReset");
+  gtk_widget_show (MMbtnRechReset);
+  gtk_box_pack_start (GTK_BOX (MMhboxRechBtn), MMbtnRechReset, FALSE, FALSE, 0);
+
+  MMframeRechCritTitre = gtk_label_new ("<b>Crit\303\250res de recherche</b>");
+  gtk_widget_set_name (MMframeRechCritTitre, "MMframeRechCritTitre");
+  gtk_widget_show (MMframeRechCritTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (MMframeRechCrit), MMframeRechCritTitre);
+  gtk_label_set_use_markup (GTK_LABEL (MMframeRechCritTitre), TRUE);
+
+  MMlabelRechNb = gtk_label_new ("Aucune recherche lanc\303\251e");
+  gtk_widget_set_name (MMlabelRechNb, "MMlabelRechNb");
+  gtk_widget_show (MMlabelRechNb);
+  gtk_box_pack_start (GTK_BOX (MMvboxRechVol), MMlabelRechNb, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabelRechNb), 0, 0.5);
+
+  MMscrollRechVols = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (MMscrollRechVols, "MMscrollRechVols");
+  gtk_widget_show (MMscrollRechVols);
+  gtk_box_pack_start (GTK_BOX (MMvboxRechVol), MMscrollRechVols, TRUE, TRUE, 0);
+  gtk_widget_set_size_request (MMscrollRechVols, -1, 100);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (MMscrollRechVols), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (MMscrollRechVols), GTK_SHADOW_IN);
+
+  MMtreeRechVols = gtk_tree_view_new ();
+  gtk_widget_set_name (MMtreeRechVols, "MMtreeRechVols");
+  gtk_widget_show (MMtreeRechVols);
+  gtk_container_add (GTK_CONTAINER (MMscrollRechVols), MMtreeRechVols);
+
+  MMframeRechDet = gtk_frame_new (NULL);
+  gtk_widget_set_name (MMframeRechDet, "MMframeRechDet");
+  gtk_widget_show (MMframeRechDet);
+  gtk_box_pack_start (GTK_BOX (MMvboxRechVol), MMframeRechDet, FALSE, FALSE, 0);
+
+  MMframeRechDetAlign = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (MMframeRechDetAlign, "MMframeRechDetAlign");
+  gtk_widget_show (MMframeRechDetAlign);
+  gtk_container_add (GTK_CONTAINER (MMframeRechDet), MMframeRechDetAlign);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (MMframeRechDetAlign), 2, 4, 12, 12);
+
+  MMtableRechDet = gtk_table_new (3, 6, FALSE);
+  gtk_widget_set_name (MMtableRechDet, "MMtableRechDet");
+  gtk_widget_show (MMtableRechDet);
+  gtk_container_add (GTK_CONTAINER (MMframeRechDetAlign), MMtableRechDet);
+  gtk_table_set_row_spacings (GTK_TABLE (MMtableRechDet), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (MMtableRechDet), 10);
+
+  MMrechCap4 = gtk_label_new ("Vol :");
+  gtk_widget_set_name (MMrechCap4, "MMrechCap4");
+  gtk_widget_show (MMrechCap4);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMrechCap4, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap4), 0, 0.5);
+
+  MMlabelDetVol = gtk_label_new ("-");
+  gtk_widget_set_name (MMlabelDetVol, "MMlabelDetVol");
+  gtk_widget_show (MMlabelDetVol);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMlabelDetVol, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  GTK_WIDGET_SET_FLAGS (MMlabelDetVol, GTK_CAN_FOCUS);
+  gtk_label_set_selectable (GTK_LABEL (MMlabelDetVol), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (MMlabelDetVol), 0, 0.5);
+
+  MMrechCap5 = gtk_label_new ("Trajet :");
+  gtk_widget_set_name (MMrechCap5, "MMrechCap5");
+  gtk_widget_show (MMrechCap5);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMrechCap5, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap5), 0, 0.5);
+
+  MMlabelDetTrajet = gtk_label_new ("-");
+  gtk_widget_set_name (MMlabelDetTrajet, "MMlabelDetTrajet");
+  gtk_widget_show (MMlabelDetTrajet);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMlabelDetTrajet, 3, 4, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  GTK_WIDGET_SET_FLAGS (MMlabelDetTrajet, GTK_CAN_FOCUS);
+  gtk_label_set_selectable (GTK_LABEL (MMlabelDetTrajet), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (MMlabelDetTrajet), 0, 0.5);
+
+  MMrechCap6 = gtk_label_new ("Dur\303\251e :");
+  gtk_widget_set_name (MMrechCap6, "MMrechCap6");
+  gtk_widget_show (MMrechCap6);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMrechCap6, 4, 5, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap6), 0, 0.5);
+
+  MMlabelDetDuree = gtk_label_new ("-");
+  gtk_widget_set_name (MMlabelDetDuree, "MMlabelDetDuree");
+  gtk_widget_show (MMlabelDetDuree);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMlabelDetDuree, 5, 6, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  GTK_WIDGET_SET_FLAGS (MMlabelDetDuree, GTK_CAN_FOCUS);
+  gtk_label_set_selectable (GTK_LABEL (MMlabelDetDuree), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (MMlabelDetDuree), 0, 0.5);
+
+  MMrechCap7 = gtk_label_new ("D\303\251part :");
+  gtk_widget_set_name (MMrechCap7, "MMrechCap7");
+  gtk_widget_show (MMrechCap7);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMrechCap7, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap7), 0, 0.5);
+
+  MMlabelDetDepart = gtk_label_new ("-");
+  gtk_widget_set_name (MMlabelDetDepart, "MMlabelDetDepart");
+  gtk_widget_show (MMlabelDetDepart);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMlabelDetDepart, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  GTK_WIDGET_SET_FLAGS (MMlabelDetDepart, GTK_CAN_FOCUS);
+  gtk_label_set_selectable (GTK_LABEL (MMlabelDetDepart), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (MMlabelDetDepart), 0, 0.5);
+
+  MMrechCap8 = gtk_label_new ("Arriv\303\251e :");
+  gtk_widget_set_name (MMrechCap8, "MMrechCap8");
+  gtk_widget_show (MMrechCap8);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMrechCap8, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap8), 0, 0.5);
+
+  MMlabelDetArrivee = gtk_label_new ("-");
+  gtk_widget_set_name (MMlabelDetArrivee, "MMlabelDetArrivee");
+  gtk_widget_show (MMlabelDetArrivee);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMlabelDetArrivee, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  GTK_WIDGET_SET_FLAGS (MMlabelDetArrivee, GTK_CAN_FOCUS);
+  gtk_label_set_selectable (GTK_LABEL (MMlabelDetArrivee), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (MMlabelDetArrivee), 0, 0.5);
+
+  MMrechCap9 = gtk_label_new ("Prix de base :");
+  gtk_widget_set_name (MMrechCap9, "MMrechCap9");
+  gtk_widget_show (MMrechCap9);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMrechCap9, 4, 5, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMrechCap9), 0, 0.5);
+
+  MMlabelDetPrix = gtk_label_new ("-");
+  gtk_widget_set_name (MMlabelDetPrix, "MMlabelDetPrix");
+  gtk_widget_show (MMlabelDetPrix);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMlabelDetPrix, 5, 6, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  GTK_WIDGET_SET_FLAGS (MMlabelDetPrix, GTK_CAN_FOCUS);
+  gtk_label_set_selectable (GTK_LABEL (MMlabelDetPrix), TRUE);
+  gtk_misc_set_alignment (GTK_MISC (MMlabelDetPrix), 0, 0.5);
+
+  MMbtnReserverVol = gtk_button_new_with_mnemonic ("R\303\251server ce vol");
+  gtk_widget_set_name (MMbtnReserverVol, "MMbtnReserverVol");
+  gtk_widget_show (MMbtnReserverVol);
+  gtk_table_attach (GTK_TABLE (MMtableRechDet), MMbtnReserverVol, 4, 6, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  MMframeRechDetTitre = gtk_label_new ("<b>D\303\251tails du vol s\303\251lectionn\303\251</b>");
+  gtk_widget_set_name (MMframeRechDetTitre, "MMframeRechDetTitre");
+  gtk_widget_show (MMframeRechDetTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (MMframeRechDet), MMframeRechDetTitre);
+  gtk_label_set_use_markup (GTK_LABEL (MMframeRechDetTitre), TRUE);
+
   COMlabelOngletPassagerVols = gtk_label_new ("Rechercher un vol");
   gtk_widget_set_name (COMlabelOngletPassagerVols, "COMlabelOngletPassagerVols");
   gtk_widget_show (COMlabelOngletPassagerVols);
@@ -499,6 +852,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletPassager, "COMlabelOngletPassager");
   gtk_widget_show (COMlabelOngletPassager);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 3), COMlabelOngletPassager);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassager), GTK_JUSTIFY_CENTER);
 
   COMvboxPersonnel = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxPersonnel, "COMvboxPersonnel");
@@ -575,6 +929,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletPersonnel, "COMlabelOngletPersonnel");
   gtk_widget_show (COMlabelOngletPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 4), COMlabelOngletPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPassagers = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionPassagers, "COMvboxGestionPassagers");
@@ -603,6 +958,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionPassagers, "COMlabelOngletGestionPassagers");
   gtk_widget_show (COMlabelOngletGestionPassagers);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 5), COMlabelOngletGestionPassagers);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPassagers), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionVols = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionVols, "COMvboxGestionVols");
@@ -615,6 +971,418 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (COMlabelTitreGestionVols);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionVols), COMlabelTitreGestionVols, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionVols), GTK_JUSTIFY_CENTER);
+
+  MMvboxVols = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (MMvboxVols, "MMvboxVols");
+  gtk_widget_show (MMvboxVols);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionVols), MMvboxVols, TRUE, TRUE, 0);
+
+  MMframeInfos = gtk_frame_new (NULL);
+  gtk_widget_set_name (MMframeInfos, "MMframeInfos");
+  gtk_widget_show (MMframeInfos);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMframeInfos, FALSE, FALSE, 0);
+
+  MMframeInfosAlign = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (MMframeInfosAlign, "MMframeInfosAlign");
+  gtk_widget_show (MMframeInfosAlign);
+  gtk_container_add (GTK_CONTAINER (MMframeInfos), MMframeInfosAlign);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (MMframeInfosAlign), 4, 4, 12, 12);
+
+  MMtableInfos = gtk_table_new (8, 4, FALSE);
+  gtk_widget_set_name (MMtableInfos, "MMtableInfos");
+  gtk_widget_show (MMtableInfos);
+  gtk_container_add (GTK_CONTAINER (MMframeInfosAlign), MMtableInfos);
+  gtk_table_set_row_spacings (GTK_TABLE (MMtableInfos), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (MMtableInfos), 12);
+
+  MMlabel_0_0_984 = gtk_label_new ("Num\303\251ro du vol");
+  gtk_widget_set_name (MMlabel_0_0_984, "MMlabel_0_0_984");
+  gtk_widget_show (MMlabel_0_0_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_0_0_984, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_0_0_984), 0, 0.5);
+
+  MMlabel_0_1_984 = gtk_label_new ("Ville de d\303\251part");
+  gtk_widget_set_name (MMlabel_0_1_984, "MMlabel_0_1_984");
+  gtk_widget_show (MMlabel_0_1_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_0_1_984, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_0_1_984), 0, 0.5);
+
+  MMlabel_0_2_984 = gtk_label_new ("Destination");
+  gtk_widget_set_name (MMlabel_0_2_984, "MMlabel_0_2_984");
+  gtk_widget_show (MMlabel_0_2_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_0_2_984, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_0_2_984), 0, 0.5);
+
+  MMlabel_0_3_984 = gtk_label_new ("Date");
+  gtk_widget_set_name (MMlabel_0_3_984, "MMlabel_0_3_984");
+  gtk_widget_show (MMlabel_0_3_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_0_3_984, 3, 4, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_0_3_984), 0, 0.5);
+
+  MMentryNumVol = gtk_entry_new ();
+  gtk_widget_set_name (MMentryNumVol, "MMentryNumVol");
+  gtk_widget_show (MMentryNumVol);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMentryNumVol, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryNumVol), 9679);
+
+  MMcomboVilleDep = gtk_combo_box_new_text ();
+  gtk_widget_set_name (MMcomboVilleDep, "MMcomboVilleDep");
+  gtk_widget_show (MMcomboVilleDep);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcomboVilleDep, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboVilleDep), "Tunis");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboVilleDep), "Djerba");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboVilleDep), "Monastir");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboVilleDep), "Paris");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboVilleDep), "Rome");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboVilleDep), "Lyon");
+
+  MMcomboDest = gtk_combo_box_new_text ();
+  gtk_widget_set_name (MMcomboDest, "MMcomboDest");
+  gtk_widget_show (MMcomboDest);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcomboDest, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboDest), "Tunis");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboDest), "Djerba");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboDest), "Monastir");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboDest), "Paris");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboDest), "Rome");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboDest), "Lyon");
+
+  MMentryDate = gtk_entry_new ();
+  gtk_widget_set_name (MMentryDate, "MMentryDate");
+  gtk_widget_show (MMentryDate);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMentryDate, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryDate), 9679);
+
+  MMlabel_2_0_984 = gtk_label_new ("A\303\251roport d\303\251part");
+  gtk_widget_set_name (MMlabel_2_0_984, "MMlabel_2_0_984");
+  gtk_widget_show (MMlabel_2_0_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_2_0_984, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_2_0_984), 0, 0.5);
+
+  MMlabel_2_1_984 = gtk_label_new ("A\303\251roport arriv\303\251e");
+  gtk_widget_set_name (MMlabel_2_1_984, "MMlabel_2_1_984");
+  gtk_widget_show (MMlabel_2_1_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_2_1_984, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_2_1_984), 0, 0.5);
+
+  MMlabel_2_2_984 = gtk_label_new ("Heure d\303\251part");
+  gtk_widget_set_name (MMlabel_2_2_984, "MMlabel_2_2_984");
+  gtk_widget_show (MMlabel_2_2_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_2_2_984, 2, 3, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_2_2_984), 0, 0.5);
+
+  MMlabel_2_3_984 = gtk_label_new ("Heure arriv\303\251e");
+  gtk_widget_set_name (MMlabel_2_3_984, "MMlabel_2_3_984");
+  gtk_widget_show (MMlabel_2_3_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_2_3_984, 3, 4, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_2_3_984), 0, 0.5);
+
+  MMcomboAeroDep = gtk_combo_box_new_text ();
+  gtk_widget_set_name (MMcomboAeroDep, "MMcomboAeroDep");
+  gtk_widget_show (MMcomboAeroDep);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcomboAeroDep, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroDep), "TUN");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroDep), "DJE");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroDep), "MIR");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroDep), "CDG");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroDep), "FCO");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroDep), "LYS");
+
+  MMcomboAeroArr = gtk_combo_box_new_text ();
+  gtk_widget_set_name (MMcomboAeroArr, "MMcomboAeroArr");
+  gtk_widget_show (MMcomboAeroArr);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcomboAeroArr, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroArr), "TUN");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroArr), "DJE");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroArr), "MIR");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroArr), "CDG");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroArr), "FCO");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAeroArr), "LYS");
+
+  MMentryHeureDep = gtk_entry_new ();
+  gtk_widget_set_name (MMentryHeureDep, "MMentryHeureDep");
+  gtk_widget_show (MMentryHeureDep);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMentryHeureDep, 2, 3, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryHeureDep), 9679);
+
+  MMentryHeureArr = gtk_entry_new ();
+  gtk_widget_set_name (MMentryHeureArr, "MMentryHeureArr");
+  gtk_widget_show (MMentryHeureArr);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMentryHeureArr, 3, 4, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryHeureArr), 9679);
+
+  MMlabel_4_0_984 = gtk_label_new ("Dur\303\251e (auto)");
+  gtk_widget_set_name (MMlabel_4_0_984, "MMlabel_4_0_984");
+  gtk_widget_show (MMlabel_4_0_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_4_0_984, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_4_0_984), 0, 0.5);
+
+  MMlabel_4_1_984 = gtk_label_new ("Avion affect\303\251");
+  gtk_widget_set_name (MMlabel_4_1_984, "MMlabel_4_1_984");
+  gtk_widget_show (MMlabel_4_1_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_4_1_984, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_4_1_984), 0, 0.5);
+
+  MMlabel_4_2_984 = gtk_label_new ("Passagers pr\303\251vus");
+  gtk_widget_set_name (MMlabel_4_2_984, "MMlabel_4_2_984");
+  gtk_widget_show (MMlabel_4_2_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_4_2_984, 2, 3, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_4_2_984), 0, 0.5);
+
+  MMlabel_4_3_984 = gtk_label_new ("Prix de base (DT)");
+  gtk_widget_set_name (MMlabel_4_3_984, "MMlabel_4_3_984");
+  gtk_widget_show (MMlabel_4_3_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_4_3_984, 3, 4, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_4_3_984), 0, 0.5);
+
+  MMentryDuree = gtk_entry_new ();
+  gtk_widget_set_name (MMentryDuree, "MMentryDuree");
+  gtk_widget_show (MMentryDuree);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMentryDuree, 0, 1, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_editable_set_editable (GTK_EDITABLE (MMentryDuree), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryDuree), 9679);
+
+  MMcomboAvion = gtk_combo_box_new_text ();
+  gtk_widget_set_name (MMcomboAvion, "MMcomboAvion");
+  gtk_widget_show (MMcomboAvion);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcomboAvion, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAvion), "A320-TS01");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAvion), "A319-TS02");
+
+  MMspinNbPass_adj = gtk_adjustment_new (0, 0, 500, 1, 10, 0);
+  MMspinNbPass = gtk_spin_button_new (GTK_ADJUSTMENT (MMspinNbPass_adj), 1, 0);
+  gtk_widget_set_name (MMspinNbPass, "MMspinNbPass");
+  gtk_widget_show (MMspinNbPass);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMspinNbPass, 2, 3, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (MMspinNbPass), TRUE);
+
+  MMentryPrix = gtk_entry_new ();
+  gtk_widget_set_name (MMentryPrix, "MMentryPrix");
+  gtk_widget_show (MMentryPrix);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMentryPrix, 3, 4, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryPrix), 9679);
+
+  MMlabel_6_0_984 = gtk_label_new ("Statut");
+  gtk_widget_set_name (MMlabel_6_0_984, "MMlabel_6_0_984");
+  gtk_widget_show (MMlabel_6_0_984);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMlabel_6_0_984, 0, 1, 6, 7,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_6_0_984), 0, 0.5);
+
+  MMhboxStatut = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (MMhboxStatut, "MMhboxStatut");
+  gtk_widget_show (MMhboxStatut);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMhboxStatut, 0, 2, 7, 8,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  MMradioProgramme = gtk_radio_button_new_with_mnemonic (NULL, "Programm\303\251");
+  gtk_widget_set_name (MMradioProgramme, "MMradioProgramme");
+  gtk_widget_show (MMradioProgramme);
+  gtk_box_pack_start (GTK_BOX (MMhboxStatut), MMradioProgramme, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (MMradioProgramme), MMradioProgramme_group);
+  MMradioProgramme_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (MMradioProgramme));
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (MMradioProgramme), TRUE);
+
+  MMradioAnnule = gtk_radio_button_new_with_mnemonic (NULL, "Annul\303\251");
+  gtk_widget_set_name (MMradioAnnule, "MMradioAnnule");
+  gtk_widget_show (MMradioAnnule);
+  gtk_box_pack_start (GTK_BOX (MMhboxStatut), MMradioAnnule, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (MMradioAnnule), MMradioProgramme_group);
+  MMradioProgramme_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (MMradioAnnule));
+
+  MMcheckInternational = gtk_check_button_new_with_mnemonic ("Vol international");
+  gtk_widget_set_name (MMcheckInternational, "MMcheckInternational");
+  gtk_widget_show (MMcheckInternational);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcheckInternational, 2, 4, 7, 8,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  MMframeInfosTitre = gtk_label_new ("<b>Informations du vol</b>");
+  gtk_widget_set_name (MMframeInfosTitre, "MMframeInfosTitre");
+  gtk_widget_show (MMframeInfosTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (MMframeInfos), MMframeInfosTitre);
+  gtk_label_set_use_markup (GTK_LABEL (MMframeInfosTitre), TRUE);
+
+  MMhboxBoutons = gtk_hbox_new (FALSE, 8);
+  gtk_widget_set_name (MMhboxBoutons, "MMhboxBoutons");
+  gtk_widget_show (MMhboxBoutons);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMhboxBoutons, FALSE, FALSE, 0);
+
+  MMbtnAjouter = gtk_button_new_with_mnemonic ("Ajouter");
+  gtk_widget_set_name (MMbtnAjouter, "MMbtnAjouter");
+  gtk_widget_show (MMbtnAjouter);
+  gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnAjouter, FALSE, FALSE, 0);
+
+  MMbtnModifier = gtk_button_new_with_mnemonic ("Modifier");
+  gtk_widget_set_name (MMbtnModifier, "MMbtnModifier");
+  gtk_widget_show (MMbtnModifier);
+  gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnModifier, FALSE, FALSE, 0);
+
+  MMbtnSupprimer = gtk_button_new_with_mnemonic ("Supprimer");
+  gtk_widget_set_name (MMbtnSupprimer, "MMbtnSupprimer");
+  gtk_widget_show (MMbtnSupprimer);
+  gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnSupprimer, FALSE, FALSE, 0);
+
+  MMbtnAffecterAvion = gtk_button_new_with_mnemonic ("Affecter avion");
+  gtk_widget_set_name (MMbtnAffecterAvion, "MMbtnAffecterAvion");
+  gtk_widget_show (MMbtnAffecterAvion);
+  gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnAffecterAvion, FALSE, FALSE, 0);
+
+  MMbtnVider = gtk_button_new_with_mnemonic ("Vider");
+  gtk_widget_set_name (MMbtnVider, "MMbtnVider");
+  gtk_widget_show (MMbtnVider);
+  gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnVider, FALSE, FALSE, 0);
+
+  MMframeRecherche = gtk_frame_new (NULL);
+  gtk_widget_set_name (MMframeRecherche, "MMframeRecherche");
+  gtk_widget_show (MMframeRecherche);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMframeRecherche, FALSE, FALSE, 0);
+
+  MMframeRechercheAlign = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (MMframeRechercheAlign, "MMframeRechercheAlign");
+  gtk_widget_show (MMframeRechercheAlign);
+  gtk_container_add (GTK_CONTAINER (MMframeRecherche), MMframeRechercheAlign);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (MMframeRechercheAlign), 4, 4, 12, 12);
+
+  MMtableRecherche = gtk_table_new (2, 4, FALSE);
+  gtk_widget_set_name (MMtableRecherche, "MMtableRecherche");
+  gtk_widget_show (MMtableRecherche);
+  gtk_container_add (GTK_CONTAINER (MMframeRechercheAlign), MMtableRecherche);
+  gtk_table_set_row_spacings (GTK_TABLE (MMtableRecherche), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (MMtableRecherche), 12);
+
+  MMlabel_0_0_800 = gtk_label_new ("D\303\251part");
+  gtk_widget_set_name (MMlabel_0_0_800, "MMlabel_0_0_800");
+  gtk_widget_show (MMlabel_0_0_800);
+  gtk_table_attach (GTK_TABLE (MMtableRecherche), MMlabel_0_0_800, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_0_0_800), 0, 0.5);
+
+  MMlabel_0_1_800 = gtk_label_new ("Destination");
+  gtk_widget_set_name (MMlabel_0_1_800, "MMlabel_0_1_800");
+  gtk_widget_show (MMlabel_0_1_800);
+  gtk_table_attach (GTK_TABLE (MMtableRecherche), MMlabel_0_1_800, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_0_1_800), 0, 0.5);
+
+  MMlabel_0_2_800 = gtk_label_new ("Date");
+  gtk_widget_set_name (MMlabel_0_2_800, "MMlabel_0_2_800");
+  gtk_widget_show (MMlabel_0_2_800);
+  gtk_table_attach (GTK_TABLE (MMtableRecherche), MMlabel_0_2_800, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (MMlabel_0_2_800), 0, 0.5);
+
+  MMentryFiltreDep = gtk_entry_new ();
+  gtk_widget_set_name (MMentryFiltreDep, "MMentryFiltreDep");
+  gtk_widget_show (MMentryFiltreDep);
+  gtk_table_attach (GTK_TABLE (MMtableRecherche), MMentryFiltreDep, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryFiltreDep), 9679);
+
+  MMentryFiltreDest = gtk_entry_new ();
+  gtk_widget_set_name (MMentryFiltreDest, "MMentryFiltreDest");
+  gtk_widget_show (MMentryFiltreDest);
+  gtk_table_attach (GTK_TABLE (MMtableRecherche), MMentryFiltreDest, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryFiltreDest), 9679);
+
+  MMentryFiltreDate = gtk_entry_new ();
+  gtk_widget_set_name (MMentryFiltreDate, "MMentryFiltreDate");
+  gtk_widget_show (MMentryFiltreDate);
+  gtk_table_attach (GTK_TABLE (MMtableRecherche), MMentryFiltreDate, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (MMentryFiltreDate), 9679);
+
+  MMhboxFiltre = gtk_hbox_new (FALSE, 8);
+  gtk_widget_set_name (MMhboxFiltre, "MMhboxFiltre");
+  gtk_widget_show (MMhboxFiltre);
+  gtk_table_attach (GTK_TABLE (MMtableRecherche), MMhboxFiltre, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  MMbtnFiltrer = gtk_button_new_with_mnemonic ("Filtrer");
+  gtk_widget_set_name (MMbtnFiltrer, "MMbtnFiltrer");
+  gtk_widget_show (MMbtnFiltrer);
+  gtk_box_pack_start (GTK_BOX (MMhboxFiltre), MMbtnFiltrer, FALSE, FALSE, 0);
+
+  MMbtnReset = gtk_button_new_with_mnemonic ("Reset");
+  gtk_widget_set_name (MMbtnReset, "MMbtnReset");
+  gtk_widget_show (MMbtnReset);
+  gtk_box_pack_start (GTK_BOX (MMhboxFiltre), MMbtnReset, FALSE, FALSE, 0);
+
+  MMframeRechercheTitre = gtk_label_new ("<b>Recherche / Filtrage</b>");
+  gtk_widget_set_name (MMframeRechercheTitre, "MMframeRechercheTitre");
+  gtk_widget_show (MMframeRechercheTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (MMframeRecherche), MMframeRechercheTitre);
+  gtk_label_set_use_markup (GTK_LABEL (MMframeRechercheTitre), TRUE);
+
+  MMscrollVols = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (MMscrollVols, "MMscrollVols");
+  gtk_widget_show (MMscrollVols);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMscrollVols, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (MMscrollVols), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (MMscrollVols), GTK_SHADOW_IN);
+
+  MMtreeVols = gtk_tree_view_new ();
+  gtk_widget_set_name (MMtreeVols, "MMtreeVols");
+  gtk_widget_show (MMtreeVols);
+  gtk_container_add (GTK_CONTAINER (MMscrollVols), MMtreeVols);
 
   COMalignmentRetourVols = gtk_alignment_new (0.5, 0.5, 0, 1);
   gtk_widget_set_name (COMalignmentRetourVols, "COMalignmentRetourVols");
@@ -631,6 +1399,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionVols, "COMlabelOngletGestionVols");
   gtk_widget_show (COMlabelOngletGestionVols);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 6), COMlabelOngletGestionVols);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionVols), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionReservations = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionReservations, "COMvboxGestionReservations");
@@ -659,6 +1428,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionReservations, "COMlabelOngletGestionReservations");
   gtk_widget_show (COMlabelOngletGestionReservations);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 7), COMlabelOngletGestionReservations);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionReservations), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPersonnel = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionPersonnel, "COMvboxGestionPersonnel");
@@ -687,6 +1457,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionPersonnel, "COMlabelOngletGestionPersonnel");
   gtk_widget_show (COMlabelOngletGestionPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 8), COMlabelOngletGestionPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAvions = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionAvions, "COMvboxGestionAvions");
@@ -715,6 +1486,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionAvions, "COMlabelOngletGestionAvions");
   gtk_widget_show (COMlabelOngletGestionAvions);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 9), COMlabelOngletGestionAvions);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAvions), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAeroports = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionAeroports, "COMvboxGestionAeroports");
@@ -743,6 +1515,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionAeroports, "COMlabelOngletGestionAeroports");
   gtk_widget_show (COMlabelOngletGestionAeroports);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 10), COMlabelOngletGestionAeroports);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAeroports), GTK_JUSTIFY_CENTER);
 
   g_signal_connect ((gpointer) COMwindowPrincipale, "destroy",
                     G_CALLBACK (on_COMwindowPrincipale_destroy),
@@ -783,11 +1556,47 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPassager, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
+  g_signal_connect ((gpointer) MMbtnRechercher, "clicked",
+                    G_CALLBACK (on_MMbtnRechercher_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnRechReset, "clicked",
+                    G_CALLBACK (on_MMbtnRechReset_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMtreeRechVols, "cursor_changed",
+                    G_CALLBACK (on_MMtreeRechVols_cursor_changed),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnReserverVol, "clicked",
+                    G_CALLBACK (on_MMbtnReserverVol_clicked),
+                    NULL);
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourPassagers, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnAjouter, "clicked",
+                    G_CALLBACK (on_MMbtnAjouter_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnModifier, "clicked",
+                    G_CALLBACK (on_MMbtnModifier_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnSupprimer, "clicked",
+                    G_CALLBACK (on_MMbtnSupprimer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnAffecterAvion, "clicked",
+                    G_CALLBACK (on_MMbtnAffecterAvion_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnVider, "clicked",
+                    G_CALLBACK (on_MMbtnVider_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnFiltrer, "clicked",
+                    G_CALLBACK (on_MMbtnFiltrer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMbtnReset, "clicked",
+                    G_CALLBACK (on_MMbtnReset_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) MMtreeVols, "row_activated",
+                    G_CALLBACK (on_MMtreeVols_row_activated),
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourVols, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
@@ -855,6 +1664,40 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerInfos, "COMvboxPassagerInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerInfos, "COMlabelOngletPassagerInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerVols, "COMvboxPassagerVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMvboxRechVol, "MMvboxRechVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechCrit, "MMframeRechCrit");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechCritAlign, "MMframeRechCritAlign");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtableRechCrit, "MMtableRechCrit");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap1, "MMrechCap1");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap2, "MMrechCap2");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap3, "MMrechCap3");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboRechDepart, "MMcomboRechDepart");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboRechDest, "MMcomboRechDest");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryRechDate, "MMentryRechDate");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMhboxRechBtn, "MMhboxRechBtn");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnRechercher, "MMbtnRechercher");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnRechReset, "MMbtnRechReset");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechCritTitre, "MMframeRechCritTitre");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelRechNb, "MMlabelRechNb");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMscrollRechVols, "MMscrollRechVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtreeRechVols, "MMtreeRechVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechDet, "MMframeRechDet");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechDetAlign, "MMframeRechDetAlign");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtableRechDet, "MMtableRechDet");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap4, "MMrechCap4");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelDetVol, "MMlabelDetVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap5, "MMrechCap5");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelDetTrajet, "MMlabelDetTrajet");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap6, "MMrechCap6");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelDetDuree, "MMlabelDetDuree");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap7, "MMrechCap7");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelDetDepart, "MMlabelDetDepart");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap8, "MMrechCap8");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelDetArrivee, "MMlabelDetArrivee");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMrechCap9, "MMrechCap9");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelDetPrix, "MMlabelDetPrix");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnReserverVol, "MMbtnReserverVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechDetTitre, "MMframeRechDetTitre");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerVols, "COMlabelOngletPassagerVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerReserver, "COMvboxPassagerReserver");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerReserver, "COMlabelOngletPassagerReserver");
@@ -883,6 +1726,61 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionPassagers, "COMlabelOngletGestionPassagers");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionVols, "COMvboxGestionVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionVols, "COMlabelTitreGestionVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMvboxVols, "MMvboxVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeInfos, "MMframeInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeInfosAlign, "MMframeInfosAlign");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtableInfos, "MMtableInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_0_0_984, "MMlabel_0_0_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_0_1_984, "MMlabel_0_1_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_0_2_984, "MMlabel_0_2_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_0_3_984, "MMlabel_0_3_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryNumVol, "MMentryNumVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboVilleDep, "MMcomboVilleDep");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboDest, "MMcomboDest");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryDate, "MMentryDate");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_2_0_984, "MMlabel_2_0_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_2_1_984, "MMlabel_2_1_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_2_2_984, "MMlabel_2_2_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_2_3_984, "MMlabel_2_3_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboAeroDep, "MMcomboAeroDep");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboAeroArr, "MMcomboAeroArr");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryHeureDep, "MMentryHeureDep");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryHeureArr, "MMentryHeureArr");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_4_0_984, "MMlabel_4_0_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_4_1_984, "MMlabel_4_1_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_4_2_984, "MMlabel_4_2_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_4_3_984, "MMlabel_4_3_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryDuree, "MMentryDuree");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboAvion, "MMcomboAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMspinNbPass, "MMspinNbPass");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryPrix, "MMentryPrix");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_6_0_984, "MMlabel_6_0_984");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMhboxStatut, "MMhboxStatut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMradioProgramme, "MMradioProgramme");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMradioAnnule, "MMradioAnnule");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcheckInternational, "MMcheckInternational");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeInfosTitre, "MMframeInfosTitre");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMhboxBoutons, "MMhboxBoutons");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnAjouter, "MMbtnAjouter");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnModifier, "MMbtnModifier");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnSupprimer, "MMbtnSupprimer");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnAffecterAvion, "MMbtnAffecterAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnVider, "MMbtnVider");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRecherche, "MMframeRecherche");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechercheAlign, "MMframeRechercheAlign");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtableRecherche, "MMtableRecherche");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_0_0_800, "MMlabel_0_0_800");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_0_1_800, "MMlabel_0_1_800");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_0_2_800, "MMlabel_0_2_800");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryFiltreDep, "MMentryFiltreDep");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryFiltreDest, "MMentryFiltreDest");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryFiltreDate, "MMentryFiltreDate");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMhboxFiltre, "MMhboxFiltre");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnFiltrer, "MMbtnFiltrer");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnReset, "MMbtnReset");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechercheTitre, "MMframeRechercheTitre");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMscrollVols, "MMscrollVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtreeVols, "MMtreeVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourVols, "COMalignmentRetourVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourVols, "COMboutonSecRetourVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionVols, "COMlabelOngletGestionVols");
@@ -909,3 +1807,4 @@ create_COMwindowPrincipale (void)
 
   return COMwindowPrincipale;
 }
+

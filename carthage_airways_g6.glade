@@ -734,7 +734,6 @@
 	    </packing>
 	  </child>
 
-
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxPassager">
 	      <property name="border_width">8</property>
@@ -749,71 +748,71 @@
 		  <property name="spacing">14</property>
 
 		  <child>
-			<widget class="GtkLabel" id="COMlabelTitrePassager">
-			  <property name="visible">True</property>
-			  <property name="label" translatable="yes">Espace passager</property>
-			  <property name="use_underline">False</property>
-			  <property name="use_markup">False</property>
-			  <property name="justify">GTK_JUSTIFY_CENTER</property>
-			  <property name="wrap">False</property>
-			  <property name="selectable">False</property>
-			  <property name="xalign">0</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-			  <property name="width_chars">-1</property>
-			  <property name="single_line_mode">False</property>
-			  <property name="angle">0</property>
-			</widget>
-			<packing>
-			  <property name="padding">0</property>
-			  <property name="expand">True</property>
-			  <property name="fill">True</property>
-			</packing>
+		    <widget class="GtkLabel" id="COMlabelTitrePassager">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Espace passager</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">True</property>
+		      <property name="fill">True</property>
+		    </packing>
 		  </child>
 
 		  <child>
-			<widget class="GtkLabel" id="COMlabelConnectePassager">
-			  <property name="visible">True</property>
-			  <property name="label" translatable="yes"></property>
-			  <property name="use_underline">False</property>
-			  <property name="use_markup">False</property>
-			  <property name="justify">GTK_JUSTIFY_CENTER</property>
-			  <property name="wrap">False</property>
-			  <property name="selectable">False</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-			  <property name="width_chars">-1</property>
-			  <property name="single_line_mode">False</property>
-			  <property name="angle">0</property>
-			</widget>
-			<packing>
-			  <property name="padding">0</property>
-			  <property name="expand">False</property>
-			  <property name="fill">False</property>
-			</packing>
+		    <widget class="GtkLabel" id="COMlabelConnectePassager">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes"></property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
 		  </child>
 
 		  <child>
-			<widget class="GtkButton" id="COMboutonSecDeconnexionPassager">
-			  <property name="visible">True</property>
-			  <property name="can_default">True</property>
-			  <property name="can_focus">True</property>
-			  <property name="label" translatable="yes">Déconnexion</property>
-			  <property name="use_underline">True</property>
-			  <property name="relief">GTK_RELIEF_NORMAL</property>
-			  <property name="focus_on_click">True</property>
-			  <signal name="clicked" handler="on_COMboutonSecDeconnexion_clicked" last_modification_time="Tue, 10 Nov 2026 20:00:00 GMT"/>
-			</widget>
-			<packing>
-			  <property name="padding">0</property>
-			  <property name="expand">False</property>
-			  <property name="fill">False</property>
-			</packing>
+		    <widget class="GtkButton" id="COMboutonSecDeconnexionPassager">
+		      <property name="visible">True</property>
+		      <property name="can_default">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="label" translatable="yes">Déconnexion</property>
+		      <property name="use_underline">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">True</property>
+		      <signal name="clicked" handler="on_COMboutonSecDeconnexion_clicked" last_modification_time="Tue, 10 Nov 2026 20:00:00 GMT"/>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
 		  </child>
 		</widget>
 		<packing>
@@ -833,703 +832,954 @@
 		  <property name="scrollable">False</property>
 		  <property name="enable_popup">False</property>
 
-		      <child>
-		        <widget class="GtkVBox" id="COMvboxPassagerInfos">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPassagerInfos">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
-		          <child>
-		    	<placeholder/>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
+		      <child>
+			<placeholder/>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPassagerInfos">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Mes infos et fidélité</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPassagerVols">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
 		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPassagerInfos">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Mes infos et fidélité</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
-		      </child>
+			<widget class="GtkVBox" id="MMvboxRechVol">
+			  <property name="visible">True</property>
+			  <property name="homogeneous">False</property>
+			  <property name="spacing">6</property>
 
-		      <child>
-		        <widget class="GtkVBox" id="COMvboxPassagerVols">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
+			  <child>
+			    <widget class="GtkFrame" id="MMframeRechCrit">
+			      <property name="visible">True</property>
+			      <property name="label_xalign">0</property>
+			      <property name="label_yalign">0.5</property>
+			      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
-		          <child>
-		    	
-  <widget class="GtkVBox" id="MMvboxRechVol">
-    <property name="visible">True</property>
-    <property name="homogeneous">False</property>
-    <property name="spacing">6</property>
-    <child>
-      <widget class="GtkFrame" id="MMframeRechCrit">
-        <property name="visible">True</property>
-        <property name="label_xalign">0</property>
-        <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
-        <child>
-          <widget class="GtkAlignment" id="MMframeRechCritAlign">
-            <property name="visible">True</property>
-            <property name="xalign">0.5</property>
-            <property name="yalign">0.5</property>
-            <property name="xscale">1</property>
-            <property name="yscale">1</property>
-            <property name="top_padding">2</property>
-            <property name="bottom_padding">4</property>
-            <property name="left_padding">12</property>
-            <property name="right_padding">12</property>
-            <child>
-              <widget class="GtkTable" id="MMtableRechCrit">
-                <property name="visible">True</property>
-                <property name="n_rows">2</property>
-                <property name="n_columns">4</property>
-                <property name="homogeneous">False</property>
-                <property name="row_spacing">2</property>
-                <property name="column_spacing">12</property>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap1">
-                    <property name="visible">True</property>
-                    <property name="label">Ville de départ</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap2">
-                    <property name="visible">True</property>
-                    <property name="label">Destination</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap3">
-                    <property name="visible">True</property>
-                    <property name="label">Date (jj/mm/aaaa)</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkComboBox" id="MMcomboRechDepart">
-                    <property name="visible">True</property>
-                    <property name="items">Tunis
+			      <child>
+				<widget class="GtkAlignment" id="MMframeRechCritAlign">
+				  <property name="visible">True</property>
+				  <property name="xalign">0.5</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xscale">1</property>
+				  <property name="yscale">1</property>
+				  <property name="top_padding">2</property>
+				  <property name="bottom_padding">4</property>
+				  <property name="left_padding">12</property>
+				  <property name="right_padding">12</property>
+
+				  <child>
+				    <widget class="GtkTable" id="MMtableRechCrit">
+				      <property name="visible">True</property>
+				      <property name="n_rows">2</property>
+				      <property name="n_columns">4</property>
+				      <property name="homogeneous">False</property>
+				      <property name="row_spacing">2</property>
+				      <property name="column_spacing">12</property>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap1">
+					  <property name="visible">True</property>
+					  <property name="label">Ville de départ</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">0</property>
+					  <property name="right_attach">1</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap2">
+					  <property name="visible">True</property>
+					  <property name="label">Destination</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">1</property>
+					  <property name="right_attach">2</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap3">
+					  <property name="visible">True</property>
+					  <property name="label">Date (jj/mm/aaaa)</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">2</property>
+					  <property name="right_attach">3</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkComboBox" id="MMcomboRechDepart">
+					  <property name="visible">True</property>
+					  <property name="items">Tunis
 Djerba
 Monastir
 Paris
 Rome
 Lyon</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkComboBox" id="MMcomboRechDest">
-                    <property name="visible">True</property>
-                    <property name="items">Tunis
+					  <property name="add_tearoffs">False</property>
+					  <property name="focus_on_click">True</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">0</property>
+					  <property name="right_attach">1</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkComboBox" id="MMcomboRechDest">
+					  <property name="visible">True</property>
+					  <property name="items">Tunis
 Djerba
 Monastir
 Paris
 Rome
 Lyon</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryRechDate">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                    <property name="max_length">10</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkHBox" id="MMhboxRechBtn">
-                    <property name="visible">True</property>
-                    <property name="homogeneous">False</property>
-                    <property name="spacing">8</property>
-                    <child>
-                      <widget class="GtkButton" id="MMbtnRechercher">
-                        <property name="visible">True</property>
-                        <property name="can_focus">True</property>
-                        <property name="label">Rechercher</property>
-                        <property name="use_underline">True</property>
-                        <property name="relief">GTK_RELIEF_NORMAL</property>
-                        <property name="focus_on_click">True</property>
-                        <signal name="clicked" handler="on_MMbtnRechercher_clicked" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT" />
-                      </widget>
-                      <packing>
-                        <property name="padding">0</property>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <widget class="GtkButton" id="MMbtnRechReset">
-                        <property name="visible">True</property>
-                        <property name="can_focus">True</property>
-                        <property name="label">Réinitialiser</property>
-                        <property name="use_underline">True</property>
-                        <property name="relief">GTK_RELIEF_NORMAL</property>
-                        <property name="focus_on_click">True</property>
-                        <signal name="clicked" handler="on_MMbtnRechReset_clicked" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT" />
-                      </widget>
-                      <packing>
-                        <property name="padding">0</property>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                      </packing>
-                    </child>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-              </widget>
-            </child>
-          </widget>
-        </child>
-        <child>
-          <widget class="GtkLabel" id="MMframeRechCritTitre">
-            <property name="visible">True</property>
-            <property name="label">&lt;b&gt;Critères de recherche&lt;/b&gt;</property>
-            <property name="use_markup">True</property>
-          </widget>
-          <packing>
-            <property name="type">label_item</property>
-          </packing>
-        </child>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-      </packing>
-    </child>
-    <child>
-      <widget class="GtkLabel" id="MMlabelRechNb">
-        <property name="visible">True</property>
-        <property name="label">Aucune recherche lancée</property>
-        <property name="xalign">0</property>
-        <property name="yalign">0.5</property>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-      </packing>
-    </child>
-    <child>
-      <widget class="GtkScrolledWindow" id="MMscrollRechVols">
-        <property name="visible">True</property>
-        <property name="can_focus">True</property>
-        <property name="height_request">100</property>
-        <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
-        <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
-        <property name="shadow_type">GTK_SHADOW_IN</property>
-        <child>
-          <widget class="GtkTreeView" id="MMtreeRechVols">
-            <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="headers_visible">True</property>
-            <signal name="cursor_changed" handler="on_MMtreeRechVols_cursor_changed" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT" />
-          </widget>
-        </child>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">True</property>
-        <property name="fill">True</property>
-      </packing>
-    </child>
-    <child>
-      <widget class="GtkFrame" id="MMframeRechDet">
-        <property name="visible">True</property>
-        <property name="label_xalign">0</property>
-        <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
-        <child>
-          <widget class="GtkAlignment" id="MMframeRechDetAlign">
-            <property name="visible">True</property>
-            <property name="xalign">0.5</property>
-            <property name="yalign">0.5</property>
-            <property name="xscale">1</property>
-            <property name="yscale">1</property>
-            <property name="top_padding">2</property>
-            <property name="bottom_padding">4</property>
-            <property name="left_padding">12</property>
-            <property name="right_padding">12</property>
-            <child>
-              <widget class="GtkTable" id="MMtableRechDet">
-                <property name="visible">True</property>
-                <property name="n_rows">3</property>
-                <property name="n_columns">6</property>
-                <property name="homogeneous">False</property>
-                <property name="row_spacing">4</property>
-                <property name="column_spacing">10</property>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap4">
-                    <property name="visible">True</property>
-                    <property name="label">Vol :</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabelDetVol">
-                    <property name="visible">True</property>
-                    <property name="label">-</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                    <property name="selectable">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap5">
-                    <property name="visible">True</property>
-                    <property name="label">Trajet :</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabelDetTrajet">
-                    <property name="visible">True</property>
-                    <property name="label">-</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                    <property name="selectable">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap6">
-                    <property name="visible">True</property>
-                    <property name="label">Durée :</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">4</property>
-                    <property name="right_attach">5</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabelDetDuree">
-                    <property name="visible">True</property>
-                    <property name="label">-</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                    <property name="selectable">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">5</property>
-                    <property name="right_attach">6</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap7">
-                    <property name="visible">True</property>
-                    <property name="label">Départ :</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabelDetDepart">
-                    <property name="visible">True</property>
-                    <property name="label">-</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                    <property name="selectable">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap8">
-                    <property name="visible">True</property>
-                    <property name="label">Arrivée :</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabelDetArrivee">
-                    <property name="visible">True</property>
-                    <property name="label">-</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                    <property name="selectable">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMrechCap9">
-                    <property name="visible">True</property>
-                    <property name="label">Prix de base :</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">4</property>
-                    <property name="right_attach">5</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabelDetPrix">
-                    <property name="visible">True</property>
-                    <property name="label">-</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                    <property name="selectable">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">5</property>
-                    <property name="right_attach">6</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkButton" id="MMbtnReserverVol">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                    <property name="label">Réserver ce vol</property>
-                    <property name="use_underline">True</property>
-                    <property name="relief">GTK_RELIEF_NORMAL</property>
-                    <property name="focus_on_click">True</property>
-                    <signal name="clicked" handler="on_MMbtnReserverVol_clicked" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT" />
-                  </widget>
-                  <packing>
-                    <property name="left_attach">4</property>
-                    <property name="right_attach">6</property>
-                    <property name="top_attach">2</property>
-                    <property name="bottom_attach">3</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-              </widget>
-            </child>
-          </widget>
-        </child>
-        <child>
-          <widget class="GtkLabel" id="MMframeRechDetTitre">
-            <property name="visible">True</property>
-            <property name="label">&lt;b&gt;Détails du vol sélectionné&lt;/b&gt;</property>
-            <property name="use_markup">True</property>
-          </widget>
-          <packing>
-            <property name="type">label_item</property>
-          </packing>
-        </child>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-      </packing>
-    </child>
-  </widget>
-  <packing>
-    <property name="padding">0</property>
-    <property name="expand">True</property>
-    <property name="fill">True</property>
-  </packing>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
+					  <property name="add_tearoffs">False</property>
+					  <property name="focus_on_click">True</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">1</property>
+					  <property name="right_attach">2</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkEntry" id="MMentryRechDate">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="editable">True</property>
+					  <property name="visibility">True</property>
+					  <property name="max_length">10</property>
+					  <property name="text" translatable="yes"></property>
+					  <property name="has_frame">True</property>
+					  <property name="invisible_char">●</property>
+					  <property name="activates_default">False</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">2</property>
+					  <property name="right_attach">3</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkHBox" id="MMhboxRechBtn">
+					  <property name="visible">True</property>
+					  <property name="homogeneous">False</property>
+					  <property name="spacing">8</property>
+
+					  <child>
+					    <widget class="GtkButton" id="MMbtnRechercher">
+					      <property name="visible">True</property>
+					      <property name="can_focus">True</property>
+					      <property name="label">Rechercher</property>
+					      <property name="use_underline">True</property>
+					      <property name="relief">GTK_RELIEF_NORMAL</property>
+					      <property name="focus_on_click">True</property>
+					      <signal name="clicked" handler="on_MMbtnRechercher_clicked" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT"/>
+					    </widget>
+					    <packing>
+					      <property name="padding">0</property>
+					      <property name="expand">False</property>
+					      <property name="fill">False</property>
+					    </packing>
+					  </child>
+
+					  <child>
+					    <widget class="GtkButton" id="MMbtnRechReset">
+					      <property name="visible">True</property>
+					      <property name="can_focus">True</property>
+					      <property name="label">Réinitialiser</property>
+					      <property name="use_underline">True</property>
+					      <property name="relief">GTK_RELIEF_NORMAL</property>
+					      <property name="focus_on_click">True</property>
+					      <signal name="clicked" handler="on_MMbtnRechReset_clicked" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT"/>
+					    </widget>
+					    <packing>
+					      <property name="padding">0</property>
+					      <property name="expand">False</property>
+					      <property name="fill">False</property>
+					    </packing>
+					  </child>
+					</widget>
+					<packing>
+					  <property name="left_attach">3</property>
+					  <property name="right_attach">4</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+				    </widget>
+				  </child>
+				</widget>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMframeRechCritTitre">
+				  <property name="visible">True</property>
+				  <property name="label">&lt;b&gt;Critères de recherche&lt;/b&gt;</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">True</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0.5</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="type">label_item</property>
+				</packing>
+			      </child>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkLabel" id="MMlabelRechNb">
+			      <property name="visible">True</property>
+			      <property name="label">Aucune recherche lancée</property>
+			      <property name="use_underline">False</property>
+			      <property name="use_markup">False</property>
+			      <property name="justify">GTK_JUSTIFY_LEFT</property>
+			      <property name="wrap">False</property>
+			      <property name="selectable">False</property>
+			      <property name="xalign">0</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+			      <property name="width_chars">-1</property>
+			      <property name="single_line_mode">False</property>
+			      <property name="angle">0</property>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkScrolledWindow" id="MMscrollRechVols">
+			      <property name="height_request">100</property>
+			      <property name="visible">True</property>
+			      <property name="can_focus">True</property>
+			      <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+			      <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+			      <property name="shadow_type">GTK_SHADOW_IN</property>
+			      <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
+
+			      <child>
+				<widget class="GtkTreeView" id="MMtreeRechVols">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="headers_visible">True</property>
+				  <property name="rules_hint">False</property>
+				  <property name="reorderable">False</property>
+				  <property name="enable_search">True</property>
+				  <property name="fixed_height_mode">False</property>
+				  <property name="hover_selection">False</property>
+				  <property name="hover_expand">False</property>
+				  <signal name="cursor_changed" handler="on_MMtreeRechVols_cursor_changed" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT"/>
+				</widget>
+			      </child>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">True</property>
+			      <property name="fill">True</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkFrame" id="MMframeRechDet">
+			      <property name="visible">True</property>
+			      <property name="label_xalign">0</property>
+			      <property name="label_yalign">0.5</property>
+			      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+			      <child>
+				<widget class="GtkAlignment" id="MMframeRechDetAlign">
+				  <property name="visible">True</property>
+				  <property name="xalign">0.5</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xscale">1</property>
+				  <property name="yscale">1</property>
+				  <property name="top_padding">2</property>
+				  <property name="bottom_padding">4</property>
+				  <property name="left_padding">12</property>
+				  <property name="right_padding">12</property>
+
+				  <child>
+				    <widget class="GtkTable" id="MMtableRechDet">
+				      <property name="visible">True</property>
+				      <property name="n_rows">3</property>
+				      <property name="n_columns">6</property>
+				      <property name="homogeneous">False</property>
+				      <property name="row_spacing">4</property>
+				      <property name="column_spacing">10</property>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap4">
+					  <property name="visible">True</property>
+					  <property name="label">Vol :</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">0</property>
+					  <property name="right_attach">1</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMlabelDetVol">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label">-</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">True</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">1</property>
+					  <property name="right_attach">2</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap5">
+					  <property name="visible">True</property>
+					  <property name="label">Trajet :</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">2</property>
+					  <property name="right_attach">3</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMlabelDetTrajet">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label">-</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">True</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">3</property>
+					  <property name="right_attach">4</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap6">
+					  <property name="visible">True</property>
+					  <property name="label">Durée :</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">4</property>
+					  <property name="right_attach">5</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMlabelDetDuree">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label">-</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">True</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">5</property>
+					  <property name="right_attach">6</property>
+					  <property name="top_attach">0</property>
+					  <property name="bottom_attach">1</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap7">
+					  <property name="visible">True</property>
+					  <property name="label">Départ :</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">0</property>
+					  <property name="right_attach">1</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMlabelDetDepart">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label">-</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">True</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">1</property>
+					  <property name="right_attach">2</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap8">
+					  <property name="visible">True</property>
+					  <property name="label">Arrivée :</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">2</property>
+					  <property name="right_attach">3</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMlabelDetArrivee">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label">-</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">True</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">3</property>
+					  <property name="right_attach">4</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMrechCap9">
+					  <property name="visible">True</property>
+					  <property name="label">Prix de base :</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">4</property>
+					  <property name="right_attach">5</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkLabel" id="MMlabelDetPrix">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label">-</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">True</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="left_attach">5</property>
+					  <property name="right_attach">6</property>
+					  <property name="top_attach">1</property>
+					  <property name="bottom_attach">2</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkButton" id="MMbtnReserverVol">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label">Réserver ce vol</property>
+					  <property name="use_underline">True</property>
+					  <property name="relief">GTK_RELIEF_NORMAL</property>
+					  <property name="focus_on_click">True</property>
+					  <signal name="clicked" handler="on_MMbtnReserverVol_clicked" last_modification_time="Sun, 15 Nov 2026 12:00:00 GMT"/>
+					</widget>
+					<packing>
+					  <property name="left_attach">4</property>
+					  <property name="right_attach">6</property>
+					  <property name="top_attach">2</property>
+					  <property name="bottom_attach">3</property>
+					  <property name="x_options">fill</property>
+					  <property name="y_options"></property>
+					</packing>
+				      </child>
+				    </widget>
+				  </child>
+				</widget>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMframeRechDetTitre">
+				  <property name="visible">True</property>
+				  <property name="label">&lt;b&gt;Détails du vol sélectionné&lt;/b&gt;</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">True</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0.5</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="type">label_item</property>
+				</packing>
+			      </child>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+			</widget>
+			<packing>
+			  <property name="padding">0</property>
+			  <property name="expand">True</property>
+			  <property name="fill">True</property>
+			</packing>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPassagerVols">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Rechercher un vol</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPassagerReserver">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
 		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPassagerVols">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Rechercher un vol</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
+			<placeholder/>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPassagerReserver">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Réserver un vol</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPassagerReservations">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
 		      <child>
-		        <widget class="GtkVBox" id="COMvboxPassagerReserver">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
-
-		          <child>
-		    	<placeholder/>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
+			<placeholder/>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPassagerReservations">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Mes réservations</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPassagerAeroports">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
 		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPassagerReserver">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Réserver un vol</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
+			<placeholder/>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
 
-		      <child>
-		        <widget class="GtkVBox" id="COMvboxPassagerReservations">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
-
-		          <child>
-		    	<placeholder/>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
-		      </child>
-
-		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPassagerReservations">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Mes réservations</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
-		      </child>
-
-		      <child>
-		        <widget class="GtkVBox" id="COMvboxPassagerAeroports">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
-
-		          <child>
-		    	<placeholder/>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
-		      </child>
-
-		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPassagerAeroports">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Aéroports</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
-		      </child>
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPassagerAeroports">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Aéroports</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
 		</widget>
 		<packing>
 		  <property name="padding">0</property>
@@ -1567,7 +1817,6 @@ Lyon</property>
 	    </packing>
 	  </child>
 
-
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxPersonnel">
 	      <property name="border_width">8</property>
@@ -1582,71 +1831,71 @@ Lyon</property>
 		  <property name="spacing">14</property>
 
 		  <child>
-			<widget class="GtkLabel" id="COMlabelTitrePersonnel">
-			  <property name="visible">True</property>
-			  <property name="label" translatable="yes">Espace personnel navigant</property>
-			  <property name="use_underline">False</property>
-			  <property name="use_markup">False</property>
-			  <property name="justify">GTK_JUSTIFY_CENTER</property>
-			  <property name="wrap">False</property>
-			  <property name="selectable">False</property>
-			  <property name="xalign">0</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-			  <property name="width_chars">-1</property>
-			  <property name="single_line_mode">False</property>
-			  <property name="angle">0</property>
-			</widget>
-			<packing>
-			  <property name="padding">0</property>
-			  <property name="expand">True</property>
-			  <property name="fill">True</property>
-			</packing>
+		    <widget class="GtkLabel" id="COMlabelTitrePersonnel">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Espace personnel navigant</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">True</property>
+		      <property name="fill">True</property>
+		    </packing>
 		  </child>
 
 		  <child>
-			<widget class="GtkLabel" id="COMlabelConnectePersonnel">
-			  <property name="visible">True</property>
-			  <property name="label" translatable="yes"></property>
-			  <property name="use_underline">False</property>
-			  <property name="use_markup">False</property>
-			  <property name="justify">GTK_JUSTIFY_CENTER</property>
-			  <property name="wrap">False</property>
-			  <property name="selectable">False</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-			  <property name="width_chars">-1</property>
-			  <property name="single_line_mode">False</property>
-			  <property name="angle">0</property>
-			</widget>
-			<packing>
-			  <property name="padding">0</property>
-			  <property name="expand">False</property>
-			  <property name="fill">False</property>
-			</packing>
+		    <widget class="GtkLabel" id="COMlabelConnectePersonnel">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes"></property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
 		  </child>
 
 		  <child>
-			<widget class="GtkButton" id="COMboutonSecDeconnexionPersonnel">
-			  <property name="visible">True</property>
-			  <property name="can_default">True</property>
-			  <property name="can_focus">True</property>
-			  <property name="label" translatable="yes">Déconnexion</property>
-			  <property name="use_underline">True</property>
-			  <property name="relief">GTK_RELIEF_NORMAL</property>
-			  <property name="focus_on_click">True</property>
-			  <signal name="clicked" handler="on_COMboutonSecDeconnexion_clicked" last_modification_time="Tue, 10 Nov 2026 20:00:00 GMT"/>
-			</widget>
-			<packing>
-			  <property name="padding">0</property>
-			  <property name="expand">False</property>
-			  <property name="fill">False</property>
-			</packing>
+		    <widget class="GtkButton" id="COMboutonSecDeconnexionPersonnel">
+		      <property name="visible">True</property>
+		      <property name="can_default">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="label" translatable="yes">Déconnexion</property>
+		      <property name="use_underline">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">True</property>
+		      <signal name="clicked" handler="on_COMboutonSecDeconnexion_clicked" last_modification_time="Tue, 10 Nov 2026 20:00:00 GMT"/>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
 		  </child>
 		</widget>
 		<packing>
@@ -1666,125 +1915,125 @@ Lyon</property>
 		  <property name="scrollable">False</property>
 		  <property name="enable_popup">False</property>
 
-		      <child>
-		        <widget class="GtkVBox" id="COMvboxPersonnelInfos">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
-
-		          <child>
-		    	<placeholder/>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
-		      </child>
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPersonnelInfos">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
 		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPersonnelInfos">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Mes infos</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
+			<placeholder/>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPersonnelInfos">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Mes infos</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPersonnelPlanning">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
 		      <child>
-		        <widget class="GtkVBox" id="COMvboxPersonnelPlanning">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
-
-		          <child>
-		    	<placeholder/>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
+			<placeholder/>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPersonnelPlanning">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Planning et affectations</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkVBox" id="COMvboxPersonnelAvions">
+		      <property name="border_width">8</property>
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">6</property>
 
 		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPersonnelPlanning">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Planning et affectations</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
+			<placeholder/>
 		      </child>
+		    </widget>
+		    <packing>
+		      <property name="tab_expand">False</property>
+		      <property name="tab_fill">True</property>
+		    </packing>
+		  </child>
 
-		      <child>
-		        <widget class="GtkVBox" id="COMvboxPersonnelAvions">
-		          <property name="border_width">8</property>
-		          <property name="visible">True</property>
-		          <property name="homogeneous">False</property>
-		          <property name="spacing">6</property>
-
-		          <child>
-		    	<placeholder/>
-		          </child>
-		        </widget>
-		        <packing>
-		          <property name="tab_expand">False</property>
-		          <property name="tab_fill">True</property>
-		        </packing>
-		      </child>
-
-		      <child>
-		        <widget class="GtkLabel" id="COMlabelOngletPersonnelAvions">
-		          <property name="visible">True</property>
-		          <property name="label" translatable="yes">Avions</property>
-		          <property name="use_underline">False</property>
-		          <property name="use_markup">False</property>
-		          <property name="justify">GTK_JUSTIFY_CENTER</property>
-		          <property name="wrap">False</property>
-		          <property name="selectable">False</property>
-		          <property name="xalign">0.5</property>
-		          <property name="yalign">0.5</property>
-		          <property name="xpad">0</property>
-		          <property name="ypad">0</property>
-		          <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-		          <property name="width_chars">-1</property>
-		          <property name="single_line_mode">False</property>
-		          <property name="angle">0</property>
-		        </widget>
-		        <packing>
-		          <property name="type">tab</property>
-		        </packing>
-		      </child>
+		  <child>
+		    <widget class="GtkLabel" id="COMlabelOngletPersonnelAvions">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Avions</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">tab</property>
+		    </packing>
+		  </child>
 		</widget>
 		<packing>
 		  <property name="padding">0</property>
@@ -1821,7 +2070,6 @@ Lyon</property>
 	      <property name="type">tab</property>
 	    </packing>
 	  </child>
-
 
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxGestionPassagers">
@@ -1920,7 +2168,6 @@ Lyon</property>
 	    </packing>
 	  </child>
 
-
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxGestionVols">
 	      <property name="border_width">8</property>
@@ -1952,806 +2199,1160 @@ Lyon</property>
 		  <property name="fill">False</property>
 		</packing>
 	      </child>
-<child>
-  <widget class="GtkVBox" id="MMvboxVols">
-    <property name="visible">True</property>
-    <property name="homogeneous">False</property>
-    <property name="spacing">6</property>
-    <child>
-      <widget class="GtkFrame" id="MMframeInfos">
-        <property name="visible">True</property>
-        <property name="label_xalign">0</property>
-        <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
-        <child>
-          <widget class="GtkAlignment" id="MMframeInfosAlign">
-            <property name="visible">True</property>
-            <property name="xalign">0.5</property>
-            <property name="yalign">0.5</property>
-            <property name="xscale">1</property>
-            <property name="yscale">1</property>
-            <property name="top_padding">4</property>
-            <property name="bottom_padding">4</property>
-            <property name="left_padding">12</property>
-            <property name="right_padding">12</property>
-            <child>
-              <widget class="GtkTable" id="MMtableInfos">
-                <property name="visible">True</property>
-                <property name="n_rows">8</property>
-                <property name="n_columns">4</property>
-                <property name="homogeneous">False</property>
-                <property name="row_spacing">4</property>
-                <property name="column_spacing">12</property>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_0_0_984">
-                    <property name="visible">True</property>
-                    <property name="label">Numéro du vol</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_0_1_984">
-                    <property name="visible">True</property>
-                    <property name="label">Ville de départ</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_0_2_984">
-                    <property name="visible">True</property>
-                    <property name="label">Destination</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_0_3_984">
-                    <property name="visible">True</property>
-                    <property name="label">Date</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryNumVol">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkComboBox" id="MMcomboVilleDep">
-                    <property name="visible">True</property>
-                    <property name="items">Tunis
+
+	      <child>
+		<widget class="GtkVBox" id="MMvboxVols">
+		  <property name="visible">True</property>
+		  <property name="homogeneous">False</property>
+		  <property name="spacing">6</property>
+
+		  <child>
+		    <widget class="GtkFrame" id="MMframeInfos">
+		      <property name="visible">True</property>
+		      <property name="label_xalign">0</property>
+		      <property name="label_yalign">0.5</property>
+		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		      <child>
+			<widget class="GtkAlignment" id="MMframeInfosAlign">
+			  <property name="visible">True</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xscale">1</property>
+			  <property name="yscale">1</property>
+			  <property name="top_padding">4</property>
+			  <property name="bottom_padding">4</property>
+			  <property name="left_padding">12</property>
+			  <property name="right_padding">12</property>
+
+			  <child>
+			    <widget class="GtkTable" id="MMtableInfos">
+			      <property name="visible">True</property>
+			      <property name="n_rows">8</property>
+			      <property name="n_columns">4</property>
+			      <property name="homogeneous">False</property>
+			      <property name="row_spacing">4</property>
+			      <property name="column_spacing">12</property>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_0_0_984">
+				  <property name="visible">True</property>
+				  <property name="label">Numéro du vol</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_0_1_984">
+				  <property name="visible">True</property>
+				  <property name="label">Ville de départ</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_0_2_984">
+				  <property name="visible">True</property>
+				  <property name="label">Destination</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_0_3_984">
+				  <property name="visible">True</property>
+				  <property name="label">Date</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryNumVol">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkComboBox" id="MMcomboVilleDep">
+				  <property name="visible">True</property>
+				  <property name="items">Tunis
 Djerba
 Monastir
 Paris
 Rome
 Lyon</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkComboBox" id="MMcomboDest">
-                    <property name="visible">True</property>
-                    <property name="items">Tunis
+				  <property name="add_tearoffs">False</property>
+				  <property name="focus_on_click">True</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkComboBox" id="MMcomboDest">
+				  <property name="visible">True</property>
+				  <property name="items">Tunis
 Djerba
 Monastir
 Paris
 Rome
 Lyon</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryDate">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_2_0_984">
-                    <property name="visible">True</property>
-                    <property name="label">Aéroport départ</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">2</property>
-                    <property name="bottom_attach">3</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_2_1_984">
-                    <property name="visible">True</property>
-                    <property name="label">Aéroport arrivée</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">2</property>
-                    <property name="bottom_attach">3</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_2_2_984">
-                    <property name="visible">True</property>
-                    <property name="label">Heure départ</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">2</property>
-                    <property name="bottom_attach">3</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_2_3_984">
-                    <property name="visible">True</property>
-                    <property name="label">Heure arrivée</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">2</property>
-                    <property name="bottom_attach">3</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkComboBox" id="MMcomboAeroDep">
-                    <property name="visible">True</property>
-                    <property name="items">TUN
+				  <property name="add_tearoffs">False</property>
+				  <property name="focus_on_click">True</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryDate">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_2_0_984">
+				  <property name="visible">True</property>
+				  <property name="label">Aéroport départ</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_2_1_984">
+				  <property name="visible">True</property>
+				  <property name="label">Aéroport arrivée</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_2_2_984">
+				  <property name="visible">True</property>
+				  <property name="label">Heure départ</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_2_3_984">
+				  <property name="visible">True</property>
+				  <property name="label">Heure arrivée</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkComboBox" id="MMcomboAeroDep">
+				  <property name="visible">True</property>
+				  <property name="items">TUN
 DJE
 MIR
 CDG
 FCO
 LYS</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">3</property>
-                    <property name="bottom_attach">4</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkComboBox" id="MMcomboAeroArr">
-                    <property name="visible">True</property>
-                    <property name="items">TUN
+				  <property name="add_tearoffs">False</property>
+				  <property name="focus_on_click">True</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">3</property>
+				  <property name="bottom_attach">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkComboBox" id="MMcomboAeroArr">
+				  <property name="visible">True</property>
+				  <property name="items">TUN
 DJE
 MIR
 CDG
 FCO
 LYS</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">3</property>
-                    <property name="bottom_attach">4</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryHeureDep">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">3</property>
-                    <property name="bottom_attach">4</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryHeureArr">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">3</property>
-                    <property name="bottom_attach">4</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_4_0_984">
-                    <property name="visible">True</property>
-                    <property name="label">Durée (auto)</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">4</property>
-                    <property name="bottom_attach">5</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_4_1_984">
-                    <property name="visible">True</property>
-                    <property name="label">Avion affecté</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">4</property>
-                    <property name="bottom_attach">5</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_4_2_984">
-                    <property name="visible">True</property>
-                    <property name="label">Passagers prévus</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">4</property>
-                    <property name="bottom_attach">5</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_4_3_984">
-                    <property name="visible">True</property>
-                    <property name="label">Prix de base (DT)</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">4</property>
-                    <property name="bottom_attach">5</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryDuree">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                    <property name="editable">False</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">5</property>
-                    <property name="bottom_attach">6</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkComboBox" id="MMcomboAvion">
-                    <property name="visible">True</property>
-                    <property name="items">A320-TS01
+				  <property name="add_tearoffs">False</property>
+				  <property name="focus_on_click">True</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">3</property>
+				  <property name="bottom_attach">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryHeureDep">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">3</property>
+				  <property name="bottom_attach">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryHeureArr">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">3</property>
+				  <property name="bottom_attach">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_4_0_984">
+				  <property name="visible">True</property>
+				  <property name="label">Durée (auto)</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">4</property>
+				  <property name="bottom_attach">5</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_4_1_984">
+				  <property name="visible">True</property>
+				  <property name="label">Avion affecté</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">4</property>
+				  <property name="bottom_attach">5</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_4_2_984">
+				  <property name="visible">True</property>
+				  <property name="label">Passagers prévus</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">4</property>
+				  <property name="bottom_attach">5</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_4_3_984">
+				  <property name="visible">True</property>
+				  <property name="label">Prix de base (DT)</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">4</property>
+				  <property name="bottom_attach">5</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryDuree">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">False</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">5</property>
+				  <property name="bottom_attach">6</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkComboBox" id="MMcomboAvion">
+				  <property name="visible">True</property>
+				  <property name="items">A320-TS01
 A319-TS02</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">5</property>
-                    <property name="bottom_attach">6</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkSpinButton" id="MMspinNbPass">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                    <property name="adjustment">0 0 500 1 10 0</property>
-                    <property name="numeric">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">5</property>
-                    <property name="bottom_attach">6</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryPrix">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">5</property>
-                    <property name="bottom_attach">6</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_6_0_984">
-                    <property name="visible">True</property>
-                    <property name="label">Statut</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">6</property>
-                    <property name="bottom_attach">7</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkHBox" id="MMhboxStatut">
-                    <property name="visible">True</property>
-                    <property name="homogeneous">False</property>
-                    <property name="spacing">12</property>
-                    <child>
-                      <widget class="GtkRadioButton" id="MMradioProgramme">
-                        <property name="visible">True</property>
-                        <property name="can_focus">True</property>
-                        <property name="label">Programmé</property>
-                        <property name="active">True</property>
-                        <property name="draw_indicator">True</property>
-                      </widget>
-                      <packing>
-                        <property name="padding">0</property>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <widget class="GtkRadioButton" id="MMradioAnnule">
-                        <property name="visible">True</property>
-                        <property name="can_focus">True</property>
-                        <property name="label">Annulé</property>
-                        <property name="active">False</property>
-                        <property name="draw_indicator">True</property>
-                        <property name="group">MMradioProgramme</property>
-                      </widget>
-                      <packing>
-                        <property name="padding">0</property>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                      </packing>
-                    </child>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">7</property>
-                    <property name="bottom_attach">8</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkCheckButton" id="MMcheckInternational">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                    <property name="label">Vol international</property>
-                    <property name="draw_indicator">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">7</property>
-                    <property name="bottom_attach">8</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-              </widget>
-            </child>
-          </widget>
-        </child>
-        <child>
-          <widget class="GtkLabel" id="MMframeInfosTitre">
-            <property name="visible">True</property>
-            <property name="label">&lt;b&gt;Informations du vol&lt;/b&gt;</property>
-            <property name="use_markup">True</property>
-          </widget>
-          <packing>
-            <property name="type">label_item</property>
-          </packing>
-        </child>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-      </packing>
-    </child>
-    <child>
-      <widget class="GtkHBox" id="MMhboxBoutons">
-        <property name="visible">True</property>
-        <property name="homogeneous">False</property>
-        <property name="spacing">8</property>
-        <child>
-          <widget class="GtkButton" id="MMbtnAjouter">
-            <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="label">Ajouter</property>
-            <property name="use_underline">True</property>
-            <property name="relief">GTK_RELIEF_NORMAL</property>
-            <property name="focus_on_click">True</property>
-            <signal name="clicked" handler="on_MMbtnAjouter_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-          </widget>
-          <packing>
-            <property name="padding">0</property>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-          </packing>
-        </child>
-        <child>
-          <widget class="GtkButton" id="MMbtnModifier">
-            <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="label">Modifier</property>
-            <property name="use_underline">True</property>
-            <property name="relief">GTK_RELIEF_NORMAL</property>
-            <property name="focus_on_click">True</property>
-            <signal name="clicked" handler="on_MMbtnModifier_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-          </widget>
-          <packing>
-            <property name="padding">0</property>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-          </packing>
-        </child>
-        <child>
-          <widget class="GtkButton" id="MMbtnSupprimer">
-            <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="label">Supprimer</property>
-            <property name="use_underline">True</property>
-            <property name="relief">GTK_RELIEF_NORMAL</property>
-            <property name="focus_on_click">True</property>
-            <signal name="clicked" handler="on_MMbtnSupprimer_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-          </widget>
-          <packing>
-            <property name="padding">0</property>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-          </packing>
-        </child>
-        <child>
-          <widget class="GtkButton" id="MMbtnAffecterAvion">
-            <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="label">Affecter avion</property>
-            <property name="use_underline">True</property>
-            <property name="relief">GTK_RELIEF_NORMAL</property>
-            <property name="focus_on_click">True</property>
-            <signal name="clicked" handler="on_MMbtnAffecterAvion_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-          </widget>
-          <packing>
-            <property name="padding">0</property>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-          </packing>
-        </child>
-        <child>
-          <widget class="GtkButton" id="MMbtnVider">
-            <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="label">Vider</property>
-            <property name="use_underline">True</property>
-            <property name="relief">GTK_RELIEF_NORMAL</property>
-            <property name="focus_on_click">True</property>
-            <signal name="clicked" handler="on_MMbtnVider_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-          </widget>
-          <packing>
-            <property name="padding">0</property>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-          </packing>
-        </child>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-      </packing>
-    </child>
-    <child>
-      <widget class="GtkFrame" id="MMframeRecherche">
-        <property name="visible">True</property>
-        <property name="label_xalign">0</property>
-        <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
-        <child>
-          <widget class="GtkAlignment" id="MMframeRechercheAlign">
-            <property name="visible">True</property>
-            <property name="xalign">0.5</property>
-            <property name="yalign">0.5</property>
-            <property name="xscale">1</property>
-            <property name="yscale">1</property>
-            <property name="top_padding">4</property>
-            <property name="bottom_padding">4</property>
-            <property name="left_padding">12</property>
-            <property name="right_padding">12</property>
-            <child>
-              <widget class="GtkTable" id="MMtableRecherche">
-                <property name="visible">True</property>
-                <property name="n_rows">2</property>
-                <property name="n_columns">4</property>
-                <property name="homogeneous">False</property>
-                <property name="row_spacing">4</property>
-                <property name="column_spacing">12</property>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_0_0_800">
-                    <property name="visible">True</property>
-                    <property name="label">Départ</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_0_1_800">
-                    <property name="visible">True</property>
-                    <property name="label">Destination</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkLabel" id="MMlabel_0_2_800">
-                    <property name="visible">True</property>
-                    <property name="label">Date</property>
-                    <property name="xalign">0</property>
-                    <property name="yalign">0.5</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">0</property>
-                    <property name="bottom_attach">1</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryFiltreDep">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="right_attach">1</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryFiltreDest">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="right_attach">2</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkEntry" id="MMentryFiltreDate">
-                    <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">2</property>
-                    <property name="right_attach">3</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-                <child>
-                  <widget class="GtkHBox" id="MMhboxFiltre">
-                    <property name="visible">True</property>
-                    <property name="homogeneous">False</property>
-                    <property name="spacing">8</property>
-                    <child>
-                      <widget class="GtkButton" id="MMbtnFiltrer">
-                        <property name="visible">True</property>
-                        <property name="can_focus">True</property>
-                        <property name="label">Filtrer</property>
-                        <property name="use_underline">True</property>
-                        <property name="relief">GTK_RELIEF_NORMAL</property>
-                        <property name="focus_on_click">True</property>
-                        <signal name="clicked" handler="on_MMbtnFiltrer_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-                      </widget>
-                      <packing>
-                        <property name="padding">0</property>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <widget class="GtkButton" id="MMbtnReset">
-                        <property name="visible">True</property>
-                        <property name="can_focus">True</property>
-                        <property name="label">Reset</property>
-                        <property name="use_underline">True</property>
-                        <property name="relief">GTK_RELIEF_NORMAL</property>
-                        <property name="focus_on_click">True</property>
-                        <signal name="clicked" handler="on_MMbtnReset_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-                      </widget>
-                      <packing>
-                        <property name="padding">0</property>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                      </packing>
-                    </child>
-                  </widget>
-                  <packing>
-                    <property name="left_attach">3</property>
-                    <property name="right_attach">4</property>
-                    <property name="top_attach">1</property>
-                    <property name="bottom_attach">2</property>
-                    <property name="x_options">fill</property>
-                    <property name="y_options" />
-                  </packing>
-                </child>
-              </widget>
-            </child>
-          </widget>
-        </child>
-        <child>
-          <widget class="GtkLabel" id="MMframeRechercheTitre">
-            <property name="visible">True</property>
-            <property name="label">&lt;b&gt;Recherche / Filtrage&lt;/b&gt;</property>
-            <property name="use_markup">True</property>
-          </widget>
-          <packing>
-            <property name="type">label_item</property>
-          </packing>
-        </child>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-      </packing>
-    </child>
-    <child>
-      <widget class="GtkScrolledWindow" id="MMscrollVols">
-        <property name="visible">True</property>
-        <property name="can_focus">True</property>
-        <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
-        <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
-        <property name="shadow_type">GTK_SHADOW_IN</property>
-        <child>
-          <widget class="GtkTreeView" id="MMtreeVols">
-            <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="headers_visible">True</property>
-            <signal name="row_activated" handler="on_MMtreeVols_row_activated" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT" />
-          </widget>
-        </child>
-      </widget>
-      <packing>
-        <property name="padding">0</property>
-        <property name="expand">True</property>
-        <property name="fill">True</property>
-      </packing>
-    </child>
-  </widget>
-  <packing>
-    <property name="padding">0</property>
-    <property name="expand">True</property>
-    <property name="fill">True</property>
-  </packing>
-</child>
-	    
-		<child>
+				  <property name="add_tearoffs">False</property>
+				  <property name="focus_on_click">True</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">5</property>
+				  <property name="bottom_attach">6</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkSpinButton" id="MMspinNbPass">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">True</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">0 0 500 1 10 0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">5</property>
+				  <property name="bottom_attach">6</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryPrix">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">5</property>
+				  <property name="bottom_attach">6</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_6_0_984">
+				  <property name="visible">True</property>
+				  <property name="label">Statut</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">6</property>
+				  <property name="bottom_attach">7</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkHBox" id="MMhboxStatut">
+				  <property name="visible">True</property>
+				  <property name="homogeneous">False</property>
+				  <property name="spacing">12</property>
+
+				  <child>
+				    <widget class="GtkRadioButton" id="MMradioProgramme">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="label">Programmé</property>
+				      <property name="use_underline">True</property>
+				      <property name="relief">GTK_RELIEF_NORMAL</property>
+				      <property name="focus_on_click">True</property>
+				      <property name="active">True</property>
+				      <property name="inconsistent">False</property>
+				      <property name="draw_indicator">True</property>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">False</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkRadioButton" id="MMradioAnnule">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="label">Annulé</property>
+				      <property name="use_underline">True</property>
+				      <property name="relief">GTK_RELIEF_NORMAL</property>
+				      <property name="focus_on_click">True</property>
+				      <property name="active">False</property>
+				      <property name="inconsistent">False</property>
+				      <property name="draw_indicator">True</property>
+				      <property name="group">MMradioProgramme</property>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">False</property>
+				    </packing>
+				  </child>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">7</property>
+				  <property name="bottom_attach">8</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkCheckButton" id="MMcheckInternational">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="label">Vol international</property>
+				  <property name="use_underline">True</property>
+				  <property name="relief">GTK_RELIEF_NORMAL</property>
+				  <property name="focus_on_click">True</property>
+				  <property name="active">False</property>
+				  <property name="inconsistent">False</property>
+				  <property name="draw_indicator">True</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">7</property>
+				  <property name="bottom_attach">8</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+			    </widget>
+			  </child>
+			</widget>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="MMframeInfosTitre">
+			  <property name="visible">True</property>
+			  <property name="label">&lt;b&gt;Informations du vol&lt;/b&gt;</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">True</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+			  <property name="width_chars">-1</property>
+			  <property name="single_line_mode">False</property>
+			  <property name="angle">0</property>
+			</widget>
+			<packing>
+			  <property name="type">label_item</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkHBox" id="MMhboxBoutons">
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">8</property>
+
+		      <child>
+			<widget class="GtkButton" id="MMbtnAjouter">
+			  <property name="visible">True</property>
+			  <property name="can_focus">True</property>
+			  <property name="label">Ajouter</property>
+			  <property name="use_underline">True</property>
+			  <property name="relief">GTK_RELIEF_NORMAL</property>
+			  <property name="focus_on_click">True</property>
+			  <signal name="clicked" handler="on_MMbtnAjouter_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+			</widget>
+			<packing>
+			  <property name="padding">0</property>
+			  <property name="expand">False</property>
+			  <property name="fill">False</property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkButton" id="MMbtnModifier">
+			  <property name="visible">True</property>
+			  <property name="can_focus">True</property>
+			  <property name="label">Modifier</property>
+			  <property name="use_underline">True</property>
+			  <property name="relief">GTK_RELIEF_NORMAL</property>
+			  <property name="focus_on_click">True</property>
+			  <signal name="clicked" handler="on_MMbtnModifier_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+			</widget>
+			<packing>
+			  <property name="padding">0</property>
+			  <property name="expand">False</property>
+			  <property name="fill">False</property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkButton" id="MMbtnSupprimer">
+			  <property name="visible">True</property>
+			  <property name="can_focus">True</property>
+			  <property name="label">Supprimer</property>
+			  <property name="use_underline">True</property>
+			  <property name="relief">GTK_RELIEF_NORMAL</property>
+			  <property name="focus_on_click">True</property>
+			  <signal name="clicked" handler="on_MMbtnSupprimer_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+			</widget>
+			<packing>
+			  <property name="padding">0</property>
+			  <property name="expand">False</property>
+			  <property name="fill">False</property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkButton" id="MMbtnAffecterAvion">
+			  <property name="visible">True</property>
+			  <property name="can_focus">True</property>
+			  <property name="label">Affecter avion</property>
+			  <property name="use_underline">True</property>
+			  <property name="relief">GTK_RELIEF_NORMAL</property>
+			  <property name="focus_on_click">True</property>
+			  <signal name="clicked" handler="on_MMbtnAffecterAvion_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+			</widget>
+			<packing>
+			  <property name="padding">0</property>
+			  <property name="expand">False</property>
+			  <property name="fill">False</property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkButton" id="MMbtnVider">
+			  <property name="visible">True</property>
+			  <property name="can_focus">True</property>
+			  <property name="label">Vider</property>
+			  <property name="use_underline">True</property>
+			  <property name="relief">GTK_RELIEF_NORMAL</property>
+			  <property name="focus_on_click">True</property>
+			  <signal name="clicked" handler="on_MMbtnVider_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+			</widget>
+			<packing>
+			  <property name="padding">0</property>
+			  <property name="expand">False</property>
+			  <property name="fill">False</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkFrame" id="MMframeRecherche">
+		      <property name="visible">True</property>
+		      <property name="label_xalign">0</property>
+		      <property name="label_yalign">0.5</property>
+		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		      <child>
+			<widget class="GtkAlignment" id="MMframeRechercheAlign">
+			  <property name="visible">True</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xscale">1</property>
+			  <property name="yscale">1</property>
+			  <property name="top_padding">4</property>
+			  <property name="bottom_padding">4</property>
+			  <property name="left_padding">12</property>
+			  <property name="right_padding">12</property>
+
+			  <child>
+			    <widget class="GtkTable" id="MMtableRecherche">
+			      <property name="visible">True</property>
+			      <property name="n_rows">2</property>
+			      <property name="n_columns">4</property>
+			      <property name="homogeneous">False</property>
+			      <property name="row_spacing">4</property>
+			      <property name="column_spacing">12</property>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_0_0_800">
+				  <property name="visible">True</property>
+				  <property name="label">Départ</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_0_1_800">
+				  <property name="visible">True</property>
+				  <property name="label">Destination</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="MMlabel_0_2_800">
+				  <property name="visible">True</property>
+				  <property name="label">Date</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				  <property name="width_chars">-1</property>
+				  <property name="single_line_mode">False</property>
+				  <property name="angle">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryFiltreDep">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryFiltreDest">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkEntry" id="MMentryFiltreDate">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="editable">True</property>
+				  <property name="visibility">True</property>
+				  <property name="max_length">0</property>
+				  <property name="text" translatable="yes"></property>
+				  <property name="has_frame">True</property>
+				  <property name="invisible_char">●</property>
+				  <property name="activates_default">False</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkHBox" id="MMhboxFiltre">
+				  <property name="visible">True</property>
+				  <property name="homogeneous">False</property>
+				  <property name="spacing">8</property>
+
+				  <child>
+				    <widget class="GtkButton" id="MMbtnFiltrer">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="label">Filtrer</property>
+				      <property name="use_underline">True</property>
+				      <property name="relief">GTK_RELIEF_NORMAL</property>
+				      <property name="focus_on_click">True</property>
+				      <signal name="clicked" handler="on_MMbtnFiltrer_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">False</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkButton" id="MMbtnReset">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="label">Reset</property>
+				      <property name="use_underline">True</property>
+				      <property name="relief">GTK_RELIEF_NORMAL</property>
+				      <property name="focus_on_click">True</property>
+				      <signal name="clicked" handler="on_MMbtnReset_clicked" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">False</property>
+				    </packing>
+				  </child>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+			    </widget>
+			  </child>
+			</widget>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="MMframeRechercheTitre">
+			  <property name="visible">True</property>
+			  <property name="label">&lt;b&gt;Recherche / Filtrage&lt;/b&gt;</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">True</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+			  <property name="width_chars">-1</property>
+			  <property name="single_line_mode">False</property>
+			  <property name="angle">0</property>
+			</widget>
+			<packing>
+			  <property name="type">label_item</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkScrolledWindow" id="MMscrollVols">
+		      <property name="visible">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+		      <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+		      <property name="shadow_type">GTK_SHADOW_IN</property>
+		      <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
+
+		      <child>
+			<widget class="GtkTreeView" id="MMtreeVols">
+			  <property name="visible">True</property>
+			  <property name="can_focus">True</property>
+			  <property name="headers_visible">True</property>
+			  <property name="rules_hint">False</property>
+			  <property name="reorderable">False</property>
+			  <property name="enable_search">True</property>
+			  <property name="fixed_height_mode">False</property>
+			  <property name="hover_selection">False</property>
+			  <property name="hover_expand">False</property>
+			  <signal name="row_activated" handler="on_MMtreeVols_row_activated" last_modification_time="Sat, 14 Nov 2026 12:00:00 GMT"/>
+			</widget>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">True</property>
+		      <property name="fill">True</property>
+		    </packing>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
 		<widget class="GtkAlignment" id="COMalignmentRetourVols">
 		  <property name="visible">True</property>
 		  <property name="xalign">0.5</property>
@@ -2811,7 +3412,6 @@ A319-TS02</property>
 	      <property name="type">tab</property>
 	    </packing>
 	  </child>
-
 
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxGestionReservations">
@@ -2910,7 +3510,6 @@ A319-TS02</property>
 	    </packing>
 	  </child>
 
-
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxGestionPersonnel">
 	      <property name="border_width">8</property>
@@ -3008,7 +3607,6 @@ A319-TS02</property>
 	    </packing>
 	  </child>
 
-
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxGestionAvions">
 	      <property name="border_width">8</property>
@@ -3105,7 +3703,6 @@ A319-TS02</property>
 	      <property name="type">tab</property>
 	    </packing>
 	  </child>
-
 
 	  <child>
 	    <widget class="GtkVBox" id="COMvboxGestionAeroports">
