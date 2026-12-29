@@ -9,11 +9,11 @@
 #include "callbacks.h"
 #include "interface.h"
 #include "support.h"
-#include "reservation.h"
 
 #include "ecrans.h"
 #include "outils.h"
 #include "auth.h"
+#include "reservation.h"
 /* Ajoutez ici le .h de votre module (ex. #include "avion.h") */
 
 
@@ -96,6 +96,7 @@ on_COMboutonAccValiderConnexion_clicked
         {
           afficher_connecte (w, "COMlabelConnectePassager", login);
           changer_onglet (w, "COMnotebookPassager", ONGLET_PASSAGER_INFOS);
+          ouvrir_reservations (w);                  /* module reservations (AL) */
           changer_page (w, PAGE_PASSAGER);
         }
       else if (strcmp (role, "personnel") == 0)
@@ -143,6 +144,7 @@ on_COMboutonAdminReservations_clicked  (GtkButton       *button,
                                         gpointer         user_data)
 {
   changer_page (GTK_WIDGET (button), PAGE_GESTION_RESERVATIONS);
+  afficher_reservations (lookup_widget (GTK_WIDGET (button), "ALtreeviewAdminRes"), FICHIER_RESERVATIONS, "", "", "", "");
 }
 
 
