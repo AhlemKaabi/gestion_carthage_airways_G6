@@ -94,8 +94,60 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMboutonSecDeconnexionPersonnel;
   GtkWidget *COMnotebookPersonnel;
   GtkWidget *COMvboxPersonnelInfos;
+  GtkWidget *CKVBoxPNMesInfos;
+  GtkWidget *CKLblPNConnecte;
+  GtkWidget *CKFramePNProfil;
+  GtkWidget *alignment7;
+  GtkWidget *vbox8;
+  GtkWidget *CKTablePNProfil;
+  GtkWidget *CKLabelPNCoorID;
+  GtkWidget *CKLabelPNCoorNom;
+  GtkWidget *CKLabelPNCoorPrenom;
+  GtkWidget *CKLabelPNCoorPosteFonc;
+  GtkWidget *CKLabelPNCoorBase;
+  GtkWidget *CKLabelPNCoorTel;
+  GtkWidget *CKLabelPNCoorEmail;
+  GtkWidget *CKLabelPNCoorAdresse;
+  GtkWidget *CKEntryPNProfilID;
+  GtkWidget *CKEntryPNProfilNom;
+  GtkWidget *CKEntryPNProfilPrenom;
+  GtkWidget *CKEntryPNProfilPosteFonc;
+  GtkWidget *CKEntryPNProfilBase;
+  GtkWidget *CKEntryPNProfilTel;
+  GtkWidget *CKEntryPNProfilEmail;
+  GtkWidget *CKEntryPNProfilAdresse;
+  GtkWidget *CKHBoxPNProfilBtns;
+  GtkWidget *CKBtnPNProfilCharger;
+  GtkWidget *CKBtnPNProfilMaj;
+  GtkWidget *CKLblPNProfulMsg;
+  GtkWidget *CKPNProfilTitre;
   GtkWidget *COMlabelOngletPersonnelInfos;
   GtkWidget *COMvboxPersonnelPlanning;
+  GtkWidget *CKVBoxPNPlanning;
+  GtkWidget *CKFramePNVolsDispos;
+  GtkWidget *alignment8;
+  GtkWidget *CKVBoxPNVolsDispos;
+  GtkWidget *CKBoxPNVolsDispos;
+  GtkWidget *CKLblPNPosteActif;
+  GtkWidget *CKEntryPNVolRech;
+  GtkWidget *CKEntryVolDate;
+  GtkWidget *CKBtnPNRechercherVol;
+  GtkWidget *CKBtnPNTousVols;
+  GtkWidget *CKScrolledPNVolsDispos;
+  GtkWidget *CKTreeViewVolsDispos;
+  GtkWidget *CKHBoxPNAffectBtn;
+  GtkWidget *CKBtnAutoaffecter;
+  GtkWidget *CKLblPNAffectMsg;
+  GtkWidget *CKLblPNPlanningTitre;
+  GtkWidget *CKFramePNMonPlanning;
+  GtkWidget *alignment9;
+  GtkWidget *CKVBoxPNMonPlanning;
+  GtkWidget *CKScrolledPNMonPlanning;
+  GtkWidget *CKTreeViewPNMonPlanning;
+  GtkWidget *CKHBoxPNPlanningBas;
+  GtkWidget *CKBtnActualiserplanning;
+  GtkWidget *CKLblPNTotalVols;
+  GtkWidget *CKLblPNMonPlanningIndivTitre;
   GtkWidget *COMlabelOngletPersonnelPlanning;
   GtkWidget *COMvboxPersonnelAvions;
   GtkWidget *COMlabelOngletPersonnelAvions;
@@ -117,6 +169,105 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMlabelOngletGestionReservations;
   GtkWidget *COMvboxGestionPersonnel;
   GtkWidget *COMlabelTitreGestionPersonnel;
+  GtkWidget *CKNoteBookPNAdmin;
+  GtkWidget *CKHboxPNAdminMain;
+  GtkWidget *CKFramePNAdminForm;
+  GtkWidget *alignment1;
+  GtkWidget *CKVBoxPNAdminForm;
+  GtkWidget *CKTablePNAdminForm;
+  GtkWidget *CKLabelPNId;
+  GtkWidget *CKLabelPNNom;
+  GtkWidget *CKLabelPNPrenom;
+  GtkWidget *CKLabelPNTel;
+  GtkWidget *CKLabelPNMail;
+  GtkWidget *CKLabelPNFonction;
+  GtkWidget *CKLabelPNBasa;
+  GtkWidget *CKLabelPNHeureVol;
+  GtkWidget *CKLabelPNDispo;
+  GtkWidget *CKEntryPNAdminId;
+  GtkWidget *CKEntryPNAdminNom;
+  GtkWidget *CKEntryPNAdminPrenom;
+  GtkWidget *CKEntryPNAdminTel;
+  GtkWidget *CKEntryPNAdminEmail;
+  GtkWidget *CKComboPNAdminFonction;
+  GtkWidget *CKComboPNAdminBase;
+  GtkObject *CKSpinPNAdminHeures_adj;
+  GtkWidget *CKSpinPNAdminHeures;
+  GtkWidget *CKHboxPNAdminDispo;
+  GtkWidget *CKRadioPNAdminDispoOui;
+  GSList *CKRadioPNAdminDispoOui_group = NULL;
+  GtkWidget *CKRadioPNAdminDispoNon;
+  GtkWidget *CKHBoxPNAdminBtns;
+  GtkWidget *CKBtnPNAjdminAouter;
+  GtkWidget *CKBtnPNAdminModifier;
+  GtkWidget *CKBtnPNAdminSupprimer;
+  GtkWidget *CKBtnPNAdminReset;
+  GtkWidget *CKLabelPNAdminMsg;
+  GtkWidget *CKLabelPNAdmin;
+  GtkWidget *CKVBoxPNAdminListe;
+  GtkWidget *CKFramePNAdminRech;
+  GtkWidget *alignment2;
+  GtkWidget *CKVboxPNAdminRech;
+  GtkWidget *CKHBoxPNAdminRech1;
+  GtkWidget *CKEntryPNAdminRech;
+  GtkWidget *CKComboPNAdminFiltreFonc;
+  GtkWidget *CKComboPNAdminFiltreBase;
+  GtkWidget *CKCheckPNAdminDispoOnly;
+  GtkWidget *CKHBoxPNAdminRech2;
+  GtkWidget *CKBtnPNAdminRechercher;
+  GtkWidget *CKBtnPNAdminToutAfficher;
+  GtkWidget *CKLabelPNAdminRech;
+  GtkWidget *CKScrolledPNAdminListe;
+  GtkWidget *CKTreeViewPNAdmin;
+  GtkWidget *CKTabPNAdminGestion;
+  GtkWidget *CKVBoxPNAdminStats;
+  GtkWidget *CKFramePNAdminStatsKPI;
+  GtkWidget *alignment3;
+  GtkWidget *CKHBoxPNAdminStatsKPI;
+  GtkWidget *CKLblStatTotalMem;
+  GtkWidget *CKLblStatTotalHeures;
+  GtkWidget *CKLblStatTauxDispo;
+  GtkWidget *CKBtnStatActualiser;
+  GtkWidget *CKLabelPNAdminStatsTitreEnfant;
+  GtkWidget *CKHBoxPNAdminStatTables;
+  GtkWidget *CKFrameGauche;
+  GtkWidget *alignment4;
+  GtkWidget *CKScrolledStatMembres;
+  GtkWidget *CKTreeViewStatMembresList;
+  GtkWidget *CKFrameStatMembres;
+  GtkWidget *CKFrameDroite;
+  GtkWidget *alignment5;
+  GtkWidget *CKScrolledStatRepart;
+  GtkWidget *CKTreeViewStatRepartList;
+  GtkWidget *CKFrameStatRepart;
+  GtkWidget *CKTabPNAdminStats;
+  GtkWidget *CKVBoxPNAdminLicences;
+  GtkWidget *CKHBoxLicFiltre;
+  GtkWidget *CKEntryLicRech;
+  GtkWidget *CKComboLicstatut;
+  GtkWidget *CKBtnLicFiltrer;
+  GtkWidget *CKBtnLicActualiser;
+  GtkWidget *CKScrolledLicences;
+  GtkWidget *CKTreeViewLicences;
+  GtkWidget *CKFrameLicMaj;
+  GtkWidget *alignment6;
+  GtkWidget *CKVBoxLicMaj;
+  GtkWidget *CKHBoxLicMaj;
+  GtkWidget *CKLabelLicID;
+  GtkWidget *CKEntryLicID;
+  GtkWidget *CKComboLicType;
+  GtkWidget *CKLabelLicExpiration;
+  GtkObject *CKSpinLicJour_adj;
+  GtkWidget *CKSpinLicJour;
+  GtkObject *CKSpinLicMois_adj;
+  GtkWidget *CKSpinLicMois;
+  GtkObject *CKSpinLicAnnee_adj;
+  GtkWidget *CKSpinLicAnnee;
+  GtkWidget *CKHBoxLicMajBas;
+  GtkWidget *CKBtnLicEnregistrer;
+  GtkWidget *CKLblMsg;
+  GtkWidget *CKFrameLicTitre;
+  GtkWidget *CKTabPNAdminLicences;
   GtkWidget *COMalignmentRetourPersonnel;
   GtkWidget *COMboutonSecRetourPersonnel;
   GtkWidget *COMlabelOngletGestionPersonnel;
@@ -158,8 +309,6 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMnotebookPrincipal, "COMnotebookPrincipal");
   gtk_widget_show (COMnotebookPrincipal);
   gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMnotebookPrincipal, TRUE, TRUE, 0);
-  GTK_WIDGET_UNSET_FLAGS (COMnotebookPrincipal, GTK_CAN_FOCUS);
-  gtk_notebook_set_show_tabs (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
   gtk_notebook_set_show_border (GTK_NOTEBOOK (COMnotebookPrincipal), FALSE);
   gtk_notebook_set_scrollable (GTK_NOTEBOOK (COMnotebookPrincipal), TRUE);
 
@@ -399,6 +548,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletAdmin, "COMlabelOngletAdmin");
   gtk_widget_show (COMlabelOngletAdmin);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 2), COMlabelOngletAdmin);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletAdmin), GTK_JUSTIFY_CENTER);
 
   COMvboxPassager = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxPassager, "COMvboxPassager");
@@ -499,6 +649,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletPassager, "COMlabelOngletPassager");
   gtk_widget_show (COMlabelOngletPassager);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 3), COMlabelOngletPassager);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPassager), GTK_JUSTIFY_CENTER);
 
   COMvboxPersonnel = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxPersonnel, "COMvboxPersonnel");
@@ -541,6 +692,199 @@ create_COMwindowPrincipale (void)
   gtk_container_add (GTK_CONTAINER (COMnotebookPersonnel), COMvboxPersonnelInfos);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPersonnelInfos), 8);
 
+  CKVBoxPNMesInfos = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (CKVBoxPNMesInfos, "CKVBoxPNMesInfos");
+  gtk_widget_show (CKVBoxPNMesInfos);
+  gtk_box_pack_start (GTK_BOX (COMvboxPersonnelInfos), CKVBoxPNMesInfos, TRUE, TRUE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (CKVBoxPNMesInfos), 6);
+
+  CKLblPNConnecte = gtk_label_new ("Membre connecte : [en attente]");
+  gtk_widget_set_name (CKLblPNConnecte, "CKLblPNConnecte");
+  gtk_widget_show (CKLblPNConnecte);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNMesInfos), CKLblPNConnecte, FALSE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLblPNConnecte), 0, 0.5);
+
+  CKFramePNProfil = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFramePNProfil, "CKFramePNProfil");
+  gtk_widget_show (CKFramePNProfil);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNMesInfos), CKFramePNProfil, TRUE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFramePNProfil), GTK_SHADOW_NONE);
+
+  alignment7 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment7, "alignment7");
+  gtk_widget_show (alignment7);
+  gtk_container_add (GTK_CONTAINER (CKFramePNProfil), alignment7);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment7), 0, 0, 12, 0);
+
+  vbox8 = gtk_vbox_new (FALSE, 10);
+  gtk_widget_set_name (vbox8, "vbox8");
+  gtk_widget_show (vbox8);
+  gtk_container_add (GTK_CONTAINER (alignment7), vbox8);
+  gtk_container_set_border_width (GTK_CONTAINER (vbox8), 10);
+
+  CKTablePNProfil = gtk_table_new (8, 2, FALSE);
+  gtk_widget_set_name (CKTablePNProfil, "CKTablePNProfil");
+  gtk_widget_show (CKTablePNProfil);
+  gtk_box_pack_start (GTK_BOX (vbox8), CKTablePNProfil, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (CKTablePNProfil), 6);
+  gtk_table_set_col_spacings (GTK_TABLE (CKTablePNProfil), 12);
+
+  CKLabelPNCoorID = gtk_label_new ("ID Membre :");
+  gtk_widget_set_name (CKLabelPNCoorID, "CKLabelPNCoorID");
+  gtk_widget_show (CKLabelPNCoorID);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorID, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorID), 0, 0.5);
+
+  CKLabelPNCoorNom = gtk_label_new ("Nom :");
+  gtk_widget_set_name (CKLabelPNCoorNom, "CKLabelPNCoorNom");
+  gtk_widget_show (CKLabelPNCoorNom);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorNom, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorNom), 0, 0.5);
+
+  CKLabelPNCoorPrenom = gtk_label_new ("Prenom :");
+  gtk_widget_set_name (CKLabelPNCoorPrenom, "CKLabelPNCoorPrenom");
+  gtk_widget_show (CKLabelPNCoorPrenom);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorPrenom, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorPrenom), 0, 0.5);
+
+  CKLabelPNCoorPosteFonc = gtk_label_new ("Poste/Fonction :");
+  gtk_widget_set_name (CKLabelPNCoorPosteFonc, "CKLabelPNCoorPosteFonc");
+  gtk_widget_show (CKLabelPNCoorPosteFonc);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorPosteFonc, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorPosteFonc), 0, 0.5);
+
+  CKLabelPNCoorBase = gtk_label_new ("Base d'attache :");
+  gtk_widget_set_name (CKLabelPNCoorBase, "CKLabelPNCoorBase");
+  gtk_widget_show (CKLabelPNCoorBase);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorBase, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorBase), 0, 0.5);
+
+  CKLabelPNCoorTel = gtk_label_new ("Telephone :");
+  gtk_widget_set_name (CKLabelPNCoorTel, "CKLabelPNCoorTel");
+  gtk_widget_show (CKLabelPNCoorTel);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorTel, 0, 1, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorTel), 0, 0.5);
+
+  CKLabelPNCoorEmail = gtk_label_new ("Email :");
+  gtk_widget_set_name (CKLabelPNCoorEmail, "CKLabelPNCoorEmail");
+  gtk_widget_show (CKLabelPNCoorEmail);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorEmail, 0, 1, 6, 7,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorEmail), 0, 0.5);
+
+  CKLabelPNCoorAdresse = gtk_label_new ("Adresse :");
+  gtk_widget_set_name (CKLabelPNCoorAdresse, "CKLabelPNCoorAdresse");
+  gtk_widget_show (CKLabelPNCoorAdresse);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKLabelPNCoorAdresse, 0, 1, 7, 8,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNCoorAdresse), 0, 0.5);
+
+  CKEntryPNProfilID = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilID, "CKEntryPNProfilID");
+  gtk_widget_show (CKEntryPNProfilID);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilID, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_editable_set_editable (GTK_EDITABLE (CKEntryPNProfilID), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilID), 9679);
+
+  CKEntryPNProfilNom = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilNom, "CKEntryPNProfilNom");
+  gtk_widget_show (CKEntryPNProfilNom);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilNom, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilNom), 9679);
+
+  CKEntryPNProfilPrenom = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilPrenom, "CKEntryPNProfilPrenom");
+  gtk_widget_show (CKEntryPNProfilPrenom);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilPrenom, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilPrenom), 9679);
+
+  CKEntryPNProfilPosteFonc = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilPosteFonc, "CKEntryPNProfilPosteFonc");
+  gtk_widget_show (CKEntryPNProfilPosteFonc);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilPosteFonc, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_editable_set_editable (GTK_EDITABLE (CKEntryPNProfilPosteFonc), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilPosteFonc), 9679);
+
+  CKEntryPNProfilBase = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilBase, "CKEntryPNProfilBase");
+  gtk_widget_show (CKEntryPNProfilBase);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilBase, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilBase), 9679);
+
+  CKEntryPNProfilTel = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilTel, "CKEntryPNProfilTel");
+  gtk_widget_show (CKEntryPNProfilTel);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilTel, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilTel), 9679);
+
+  CKEntryPNProfilEmail = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilEmail, "CKEntryPNProfilEmail");
+  gtk_widget_show (CKEntryPNProfilEmail);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilEmail, 1, 2, 6, 7,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilEmail), 9679);
+
+  CKEntryPNProfilAdresse = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNProfilAdresse, "CKEntryPNProfilAdresse");
+  gtk_widget_show (CKEntryPNProfilAdresse);
+  gtk_table_attach (GTK_TABLE (CKTablePNProfil), CKEntryPNProfilAdresse, 1, 2, 7, 8,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNProfilAdresse), 9679);
+
+  CKHBoxPNProfilBtns = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (CKHBoxPNProfilBtns, "CKHBoxPNProfilBtns");
+  gtk_widget_show (CKHBoxPNProfilBtns);
+  gtk_box_pack_start (GTK_BOX (vbox8), CKHBoxPNProfilBtns, TRUE, TRUE, 0);
+
+  CKBtnPNProfilCharger = gtk_button_new_with_mnemonic ("Actualiser mes infos");
+  gtk_widget_set_name (CKBtnPNProfilCharger, "CKBtnPNProfilCharger");
+  gtk_widget_show (CKBtnPNProfilCharger);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNProfilBtns), CKBtnPNProfilCharger, FALSE, FALSE, 0);
+
+  CKBtnPNProfilMaj = gtk_button_new_with_mnemonic ("Mettre a jour mes coordonnees");
+  gtk_widget_set_name (CKBtnPNProfilMaj, "CKBtnPNProfilMaj");
+  gtk_widget_show (CKBtnPNProfilMaj);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNProfilBtns), CKBtnPNProfilMaj, FALSE, FALSE, 0);
+
+  CKLblPNProfulMsg = gtk_label_new ("");
+  gtk_widget_set_name (CKLblPNProfulMsg, "CKLblPNProfulMsg");
+  gtk_widget_show (CKLblPNProfulMsg);
+  gtk_box_pack_start (GTK_BOX (vbox8), CKLblPNProfulMsg, FALSE, FALSE, 0);
+
+  CKPNProfilTitre = gtk_label_new ("<b>Mes cordonnees personnelles</b>");
+  gtk_widget_set_name (CKPNProfilTitre, "CKPNProfilTitre");
+  gtk_widget_show (CKPNProfilTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFramePNProfil), CKPNProfilTitre);
+  gtk_label_set_use_markup (GTK_LABEL (CKPNProfilTitre), TRUE);
+
   COMlabelOngletPersonnelInfos = gtk_label_new ("Mes infos");
   gtk_widget_set_name (COMlabelOngletPersonnelInfos, "COMlabelOngletPersonnelInfos");
   gtk_widget_show (COMlabelOngletPersonnelInfos);
@@ -552,6 +896,144 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (COMvboxPersonnelPlanning);
   gtk_container_add (GTK_CONTAINER (COMnotebookPersonnel), COMvboxPersonnelPlanning);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPersonnelPlanning), 8);
+
+  CKVBoxPNPlanning = gtk_vbox_new (TRUE, 8);
+  gtk_widget_set_name (CKVBoxPNPlanning, "CKVBoxPNPlanning");
+  gtk_widget_show (CKVBoxPNPlanning);
+  gtk_box_pack_start (GTK_BOX (COMvboxPersonnelPlanning), CKVBoxPNPlanning, TRUE, TRUE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (CKVBoxPNPlanning), 6);
+
+  CKFramePNVolsDispos = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFramePNVolsDispos, "CKFramePNVolsDispos");
+  gtk_widget_show (CKFramePNVolsDispos);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNPlanning), CKFramePNVolsDispos, TRUE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFramePNVolsDispos), GTK_SHADOW_NONE);
+
+  alignment8 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment8, "alignment8");
+  gtk_widget_show (alignment8);
+  gtk_container_add (GTK_CONTAINER (CKFramePNVolsDispos), alignment8);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment8), 0, 0, 12, 0);
+
+  CKVBoxPNVolsDispos = gtk_vbox_new (FALSE, 10);
+  gtk_widget_set_name (CKVBoxPNVolsDispos, "CKVBoxPNVolsDispos");
+  gtk_widget_show (CKVBoxPNVolsDispos);
+  gtk_container_add (GTK_CONTAINER (alignment8), CKVBoxPNVolsDispos);
+
+  CKBoxPNVolsDispos = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (CKBoxPNVolsDispos, "CKBoxPNVolsDispos");
+  gtk_widget_show (CKBoxPNVolsDispos);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNVolsDispos), CKBoxPNVolsDispos, FALSE, TRUE, 0);
+
+  CKLblPNPosteActif = gtk_label_new ("Poste : -");
+  gtk_widget_set_name (CKLblPNPosteActif, "CKLblPNPosteActif");
+  gtk_widget_show (CKLblPNPosteActif);
+  gtk_box_pack_start (GTK_BOX (CKBoxPNVolsDispos), CKLblPNPosteActif, FALSE, FALSE, 0);
+
+  CKEntryPNVolRech = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNVolRech, "CKEntryPNVolRech");
+  gtk_widget_show (CKEntryPNVolRech);
+  gtk_box_pack_start (GTK_BOX (CKBoxPNVolsDispos), CKEntryPNVolRech, TRUE, TRUE, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNVolRech), 9679);
+
+  CKEntryVolDate = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryVolDate, "CKEntryVolDate");
+  gtk_widget_show (CKEntryVolDate);
+  gtk_box_pack_start (GTK_BOX (CKBoxPNVolsDispos), CKEntryVolDate, TRUE, TRUE, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryVolDate), 9679);
+
+  CKBtnPNRechercherVol = gtk_button_new_with_mnemonic ("Rechercher Vols");
+  gtk_widget_set_name (CKBtnPNRechercherVol, "CKBtnPNRechercherVol");
+  gtk_widget_show (CKBtnPNRechercherVol);
+  gtk_box_pack_start (GTK_BOX (CKBoxPNVolsDispos), CKBtnPNRechercherVol, FALSE, FALSE, 0);
+
+  CKBtnPNTousVols = gtk_button_new_with_mnemonic ("Tous Compactibles");
+  gtk_widget_set_name (CKBtnPNTousVols, "CKBtnPNTousVols");
+  gtk_widget_show (CKBtnPNTousVols);
+  gtk_box_pack_start (GTK_BOX (CKBoxPNVolsDispos), CKBtnPNTousVols, FALSE, FALSE, 0);
+
+  CKScrolledPNVolsDispos = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (CKScrolledPNVolsDispos, "CKScrolledPNVolsDispos");
+  gtk_widget_show (CKScrolledPNVolsDispos);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNVolsDispos), CKScrolledPNVolsDispos, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (CKScrolledPNVolsDispos), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  CKTreeViewVolsDispos = gtk_tree_view_new ();
+  gtk_widget_set_name (CKTreeViewVolsDispos, "CKTreeViewVolsDispos");
+  gtk_widget_show (CKTreeViewVolsDispos);
+  gtk_container_add (GTK_CONTAINER (CKScrolledPNVolsDispos), CKTreeViewVolsDispos);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (CKTreeViewVolsDispos), TRUE);
+
+  CKHBoxPNAffectBtn = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (CKHBoxPNAffectBtn, "CKHBoxPNAffectBtn");
+  gtk_widget_show (CKHBoxPNAffectBtn);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNVolsDispos), CKHBoxPNAffectBtn, FALSE, TRUE, 0);
+
+  CKBtnAutoaffecter = gtk_button_new_with_mnemonic ("M'affecter au vol selectionne");
+  gtk_widget_set_name (CKBtnAutoaffecter, "CKBtnAutoaffecter");
+  gtk_widget_show (CKBtnAutoaffecter);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAffectBtn), CKBtnAutoaffecter, FALSE, FALSE, 0);
+
+  CKLblPNAffectMsg = gtk_label_new ("");
+  gtk_widget_set_name (CKLblPNAffectMsg, "CKLblPNAffectMsg");
+  gtk_widget_show (CKLblPNAffectMsg);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAffectBtn), CKLblPNAffectMsg, FALSE, FALSE, 0);
+
+  CKLblPNPlanningTitre = gtk_label_new ("<b>Vols diponibles selon votre poste</b>");
+  gtk_widget_set_name (CKLblPNPlanningTitre, "CKLblPNPlanningTitre");
+  gtk_widget_show (CKLblPNPlanningTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFramePNVolsDispos), CKLblPNPlanningTitre);
+  gtk_label_set_use_markup (GTK_LABEL (CKLblPNPlanningTitre), TRUE);
+
+  CKFramePNMonPlanning = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFramePNMonPlanning, "CKFramePNMonPlanning");
+  gtk_widget_show (CKFramePNMonPlanning);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNPlanning), CKFramePNMonPlanning, TRUE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFramePNMonPlanning), GTK_SHADOW_NONE);
+
+  alignment9 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment9, "alignment9");
+  gtk_widget_show (alignment9);
+  gtk_container_add (GTK_CONTAINER (CKFramePNMonPlanning), alignment9);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment9), 0, 0, 12, 0);
+
+  CKVBoxPNMonPlanning = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (CKVBoxPNMonPlanning, "CKVBoxPNMonPlanning");
+  gtk_widget_show (CKVBoxPNMonPlanning);
+  gtk_container_add (GTK_CONTAINER (alignment9), CKVBoxPNMonPlanning);
+
+  CKScrolledPNMonPlanning = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (CKScrolledPNMonPlanning, "CKScrolledPNMonPlanning");
+  gtk_widget_show (CKScrolledPNMonPlanning);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNMonPlanning), CKScrolledPNMonPlanning, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (CKScrolledPNMonPlanning), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  CKTreeViewPNMonPlanning = gtk_tree_view_new ();
+  gtk_widget_set_name (CKTreeViewPNMonPlanning, "CKTreeViewPNMonPlanning");
+  gtk_widget_show (CKTreeViewPNMonPlanning);
+  gtk_container_add (GTK_CONTAINER (CKScrolledPNMonPlanning), CKTreeViewPNMonPlanning);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (CKTreeViewPNMonPlanning), TRUE);
+
+  CKHBoxPNPlanningBas = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (CKHBoxPNPlanningBas, "CKHBoxPNPlanningBas");
+  gtk_widget_show (CKHBoxPNPlanningBas);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNMonPlanning), CKHBoxPNPlanningBas, TRUE, TRUE, 0);
+
+  CKBtnActualiserplanning = gtk_button_new_with_mnemonic ("Actualiser mon planning");
+  gtk_widget_set_name (CKBtnActualiserplanning, "CKBtnActualiserplanning");
+  gtk_widget_show (CKBtnActualiserplanning);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNPlanningBas), CKBtnActualiserplanning, FALSE, FALSE, 0);
+
+  CKLblPNTotalVols = gtk_label_new ("Vols confirmes : 0");
+  gtk_widget_set_name (CKLblPNTotalVols, "CKLblPNTotalVols");
+  gtk_widget_show (CKLblPNTotalVols);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNPlanningBas), CKLblPNTotalVols, FALSE, FALSE, 0);
+
+  CKLblPNMonPlanningIndivTitre = gtk_label_new ("<b>Mon planning individuel</b>");
+  gtk_widget_set_name (CKLblPNMonPlanningIndivTitre, "CKLblPNMonPlanningIndivTitre");
+  gtk_widget_show (CKLblPNMonPlanningIndivTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFramePNMonPlanning), CKLblPNMonPlanningIndivTitre);
+  gtk_label_set_use_markup (GTK_LABEL (CKLblPNMonPlanningIndivTitre), TRUE);
 
   COMlabelOngletPersonnelPlanning = gtk_label_new ("Planning et affectations");
   gtk_widget_set_name (COMlabelOngletPersonnelPlanning, "COMlabelOngletPersonnelPlanning");
@@ -575,6 +1057,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletPersonnel, "COMlabelOngletPersonnel");
   gtk_widget_show (COMlabelOngletPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 4), COMlabelOngletPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPassagers = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionPassagers, "COMvboxGestionPassagers");
@@ -603,6 +1086,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionPassagers, "COMlabelOngletGestionPassagers");
   gtk_widget_show (COMlabelOngletGestionPassagers);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 5), COMlabelOngletGestionPassagers);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPassagers), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionVols = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionVols, "COMvboxGestionVols");
@@ -631,6 +1115,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionVols, "COMlabelOngletGestionVols");
   gtk_widget_show (COMlabelOngletGestionVols);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 6), COMlabelOngletGestionVols);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionVols), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionReservations = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionReservations, "COMvboxGestionReservations");
@@ -659,6 +1144,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionReservations, "COMlabelOngletGestionReservations");
   gtk_widget_show (COMlabelOngletGestionReservations);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 7), COMlabelOngletGestionReservations);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionReservations), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionPersonnel = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionPersonnel, "COMvboxGestionPersonnel");
@@ -671,6 +1157,603 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (COMlabelTitreGestionPersonnel);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionPersonnel), COMlabelTitreGestionPersonnel, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionPersonnel), GTK_JUSTIFY_CENTER);
+
+  CKNoteBookPNAdmin = gtk_notebook_new ();
+  gtk_widget_set_name (CKNoteBookPNAdmin, "CKNoteBookPNAdmin");
+  gtk_widget_show (CKNoteBookPNAdmin);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionPersonnel), CKNoteBookPNAdmin, TRUE, TRUE, 0);
+
+  CKHboxPNAdminMain = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (CKHboxPNAdminMain, "CKHboxPNAdminMain");
+  gtk_widget_show (CKHboxPNAdminMain);
+  gtk_container_add (GTK_CONTAINER (CKNoteBookPNAdmin), CKHboxPNAdminMain);
+  gtk_notebook_set_tab_label_packing (GTK_NOTEBOOK (CKNoteBookPNAdmin), CKHboxPNAdminMain,
+                                      TRUE, TRUE, GTK_PACK_START);
+  gtk_container_set_border_width (GTK_CONTAINER (CKHboxPNAdminMain), 6);
+
+  CKFramePNAdminForm = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFramePNAdminForm, "CKFramePNAdminForm");
+  gtk_widget_show (CKFramePNAdminForm);
+  gtk_box_pack_start (GTK_BOX (CKHboxPNAdminMain), CKFramePNAdminForm, TRUE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFramePNAdminForm), GTK_SHADOW_NONE);
+
+  alignment1 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment1, "alignment1");
+  gtk_widget_show (alignment1);
+  gtk_container_add (GTK_CONTAINER (CKFramePNAdminForm), alignment1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment1), 0, 0, 12, 0);
+
+  CKVBoxPNAdminForm = gtk_vbox_new (FALSE, 8);
+  gtk_widget_set_name (CKVBoxPNAdminForm, "CKVBoxPNAdminForm");
+  gtk_widget_show (CKVBoxPNAdminForm);
+  gtk_container_add (GTK_CONTAINER (alignment1), CKVBoxPNAdminForm);
+
+  CKTablePNAdminForm = gtk_table_new (9, 2, FALSE);
+  gtk_widget_set_name (CKTablePNAdminForm, "CKTablePNAdminForm");
+  gtk_widget_show (CKTablePNAdminForm);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminForm), CKTablePNAdminForm, TRUE, TRUE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (CKTablePNAdminForm), 5);
+  gtk_table_set_col_spacings (GTK_TABLE (CKTablePNAdminForm), 8);
+
+  CKLabelPNId = gtk_label_new ("ID Membre :");
+  gtk_widget_set_name (CKLabelPNId, "CKLabelPNId");
+  gtk_widget_show (CKLabelPNId);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNId, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNId), 0, 0.5);
+
+  CKLabelPNNom = gtk_label_new ("Nom :");
+  gtk_widget_set_name (CKLabelPNNom, "CKLabelPNNom");
+  gtk_widget_show (CKLabelPNNom);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNNom, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNNom), 0, 0.5);
+
+  CKLabelPNPrenom = gtk_label_new ("Prenom :");
+  gtk_widget_set_name (CKLabelPNPrenom, "CKLabelPNPrenom");
+  gtk_widget_show (CKLabelPNPrenom);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNPrenom, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNPrenom), 0, 0.5);
+
+  CKLabelPNTel = gtk_label_new ("Telephone :");
+  gtk_widget_set_name (CKLabelPNTel, "CKLabelPNTel");
+  gtk_widget_show (CKLabelPNTel);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNTel, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNTel), 0, 0.5);
+
+  CKLabelPNMail = gtk_label_new ("Email :");
+  gtk_widget_set_name (CKLabelPNMail, "CKLabelPNMail");
+  gtk_widget_show (CKLabelPNMail);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNMail, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNMail), 0, 0.5);
+
+  CKLabelPNFonction = gtk_label_new ("Fonction :");
+  gtk_widget_set_name (CKLabelPNFonction, "CKLabelPNFonction");
+  gtk_widget_show (CKLabelPNFonction);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNFonction, 0, 1, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNFonction), 0, 0.5);
+
+  CKLabelPNBasa = gtk_label_new ("Base d'attache :");
+  gtk_widget_set_name (CKLabelPNBasa, "CKLabelPNBasa");
+  gtk_widget_show (CKLabelPNBasa);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNBasa, 0, 1, 6, 7,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNBasa), 0, 0.5);
+
+  CKLabelPNHeureVol = gtk_label_new ("Heures de vol :");
+  gtk_widget_set_name (CKLabelPNHeureVol, "CKLabelPNHeureVol");
+  gtk_widget_show (CKLabelPNHeureVol);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNHeureVol, 0, 1, 7, 8,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNHeureVol), 0, 0.5);
+
+  CKLabelPNDispo = gtk_label_new ("Disponibilite :");
+  gtk_widget_set_name (CKLabelPNDispo, "CKLabelPNDispo");
+  gtk_widget_show (CKLabelPNDispo);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKLabelPNDispo, 0, 1, 8, 9,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (CKLabelPNDispo), 0, 0.5);
+
+  CKEntryPNAdminId = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNAdminId, "CKEntryPNAdminId");
+  gtk_widget_show (CKEntryPNAdminId);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKEntryPNAdminId, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (CKEntryPNAdminId), 15);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNAdminId), 9679);
+
+  CKEntryPNAdminNom = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNAdminNom, "CKEntryPNAdminNom");
+  gtk_widget_show (CKEntryPNAdminNom);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKEntryPNAdminNom, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (CKEntryPNAdminNom), 40);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNAdminNom), 9679);
+
+  CKEntryPNAdminPrenom = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNAdminPrenom, "CKEntryPNAdminPrenom");
+  gtk_widget_show (CKEntryPNAdminPrenom);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKEntryPNAdminPrenom, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (CKEntryPNAdminPrenom), 40);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNAdminPrenom), 9679);
+
+  CKEntryPNAdminTel = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNAdminTel, "CKEntryPNAdminTel");
+  gtk_widget_show (CKEntryPNAdminTel);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKEntryPNAdminTel, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (CKEntryPNAdminTel), 20);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNAdminTel), 9679);
+
+  CKEntryPNAdminEmail = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNAdminEmail, "CKEntryPNAdminEmail");
+  gtk_widget_show (CKEntryPNAdminEmail);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKEntryPNAdminEmail, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (CKEntryPNAdminEmail), 60);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNAdminEmail), 9679);
+
+  CKComboPNAdminFonction = gtk_combo_box_new_text ();
+  gtk_widget_set_name (CKComboPNAdminFonction, "CKComboPNAdminFonction");
+  gtk_widget_show (CKComboPNAdminFonction);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKComboPNAdminFonction, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFonction), "Pilote");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFonction), "Copilote");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFonction), "Chef de Cabine");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFonction), "Hotesse / Steward");
+
+  CKComboPNAdminBase = gtk_combo_box_new_text ();
+  gtk_widget_set_name (CKComboPNAdminBase, "CKComboPNAdminBase");
+  gtk_widget_show (CKComboPNAdminBase);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKComboPNAdminBase, 1, 2, 6, 7,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminBase), "Tunis (TUN)");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminBase), "Monastir (MIR)");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminBase), "Djerba (DJE)");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminBase), "Sfax (SFA)");
+
+  CKSpinPNAdminHeures_adj = gtk_adjustment_new (7, 0, 25000, 1, 10, 10);
+  CKSpinPNAdminHeures = gtk_spin_button_new (GTK_ADJUSTMENT (CKSpinPNAdminHeures_adj), 1, 0);
+  gtk_widget_set_name (CKSpinPNAdminHeures, "CKSpinPNAdminHeures");
+  gtk_widget_show (CKSpinPNAdminHeures);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKSpinPNAdminHeures, 1, 2, 7, 8,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (CKSpinPNAdminHeures), TRUE);
+
+  CKHboxPNAdminDispo = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (CKHboxPNAdminDispo, "CKHboxPNAdminDispo");
+  gtk_widget_show (CKHboxPNAdminDispo);
+  gtk_table_attach (GTK_TABLE (CKTablePNAdminForm), CKHboxPNAdminDispo, 1, 2, 8, 9,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  CKRadioPNAdminDispoOui = gtk_radio_button_new_with_mnemonic (NULL, "Disponible");
+  gtk_widget_set_name (CKRadioPNAdminDispoOui, "CKRadioPNAdminDispoOui");
+  gtk_widget_show (CKRadioPNAdminDispoOui);
+  gtk_box_pack_start (GTK_BOX (CKHboxPNAdminDispo), CKRadioPNAdminDispoOui, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (CKRadioPNAdminDispoOui), CKRadioPNAdminDispoOui_group);
+  CKRadioPNAdminDispoOui_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (CKRadioPNAdminDispoOui));
+
+  CKRadioPNAdminDispoNon = gtk_radio_button_new_with_mnemonic (NULL, "Indisponible");
+  gtk_widget_set_name (CKRadioPNAdminDispoNon, "CKRadioPNAdminDispoNon");
+  gtk_widget_show (CKRadioPNAdminDispoNon);
+  gtk_box_pack_start (GTK_BOX (CKHboxPNAdminDispo), CKRadioPNAdminDispoNon, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (CKRadioPNAdminDispoNon), CKRadioPNAdminDispoOui_group);
+  CKRadioPNAdminDispoOui_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (CKRadioPNAdminDispoNon));
+
+  CKHBoxPNAdminBtns = gtk_hbox_new (TRUE, 4);
+  gtk_widget_set_name (CKHBoxPNAdminBtns, "CKHBoxPNAdminBtns");
+  gtk_widget_show (CKHBoxPNAdminBtns);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminForm), CKHBoxPNAdminBtns, FALSE, TRUE, 0);
+
+  CKBtnPNAjdminAouter = gtk_button_new_with_mnemonic ("Ajouter");
+  gtk_widget_set_name (CKBtnPNAjdminAouter, "CKBtnPNAjdminAouter");
+  gtk_widget_show (CKBtnPNAjdminAouter);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminBtns), CKBtnPNAjdminAouter, FALSE, FALSE, 0);
+
+  CKBtnPNAdminModifier = gtk_button_new_with_mnemonic ("Modifier");
+  gtk_widget_set_name (CKBtnPNAdminModifier, "CKBtnPNAdminModifier");
+  gtk_widget_show (CKBtnPNAdminModifier);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminBtns), CKBtnPNAdminModifier, FALSE, FALSE, 0);
+
+  CKBtnPNAdminSupprimer = gtk_button_new_with_mnemonic ("Supprimer");
+  gtk_widget_set_name (CKBtnPNAdminSupprimer, "CKBtnPNAdminSupprimer");
+  gtk_widget_show (CKBtnPNAdminSupprimer);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminBtns), CKBtnPNAdminSupprimer, FALSE, FALSE, 0);
+
+  CKBtnPNAdminReset = gtk_button_new_with_mnemonic ("Reinisialiser");
+  gtk_widget_set_name (CKBtnPNAdminReset, "CKBtnPNAdminReset");
+  gtk_widget_show (CKBtnPNAdminReset);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminBtns), CKBtnPNAdminReset, FALSE, FALSE, 0);
+
+  CKLabelPNAdminMsg = gtk_label_new ("");
+  gtk_widget_set_name (CKLabelPNAdminMsg, "CKLabelPNAdminMsg");
+  gtk_widget_show (CKLabelPNAdminMsg);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminForm), CKLabelPNAdminMsg, FALSE, FALSE, 0);
+
+  CKLabelPNAdmin = gtk_label_new ("<b>Fiche Personel Naviguant</b>");
+  gtk_widget_set_name (CKLabelPNAdmin, "CKLabelPNAdmin");
+  gtk_widget_show (CKLabelPNAdmin);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFramePNAdminForm), CKLabelPNAdmin);
+  gtk_label_set_use_markup (GTK_LABEL (CKLabelPNAdmin), TRUE);
+
+  CKVBoxPNAdminListe = gtk_vbox_new (FALSE, 4);
+  gtk_widget_set_name (CKVBoxPNAdminListe, "CKVBoxPNAdminListe");
+  gtk_widget_show (CKVBoxPNAdminListe);
+  gtk_box_pack_start (GTK_BOX (CKHboxPNAdminMain), CKVBoxPNAdminListe, FALSE, TRUE, 0);
+
+  CKFramePNAdminRech = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFramePNAdminRech, "CKFramePNAdminRech");
+  gtk_widget_show (CKFramePNAdminRech);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminListe), CKFramePNAdminRech, FALSE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFramePNAdminRech), GTK_SHADOW_NONE);
+
+  alignment2 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment2, "alignment2");
+  gtk_widget_show (alignment2);
+  gtk_container_add (GTK_CONTAINER (CKFramePNAdminRech), alignment2);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment2), 0, 0, 12, 0);
+
+  CKVboxPNAdminRech = gtk_vbox_new (FALSE, 4);
+  gtk_widget_set_name (CKVboxPNAdminRech, "CKVboxPNAdminRech");
+  gtk_widget_show (CKVboxPNAdminRech);
+  gtk_container_add (GTK_CONTAINER (alignment2), CKVboxPNAdminRech);
+
+  CKHBoxPNAdminRech1 = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (CKHBoxPNAdminRech1, "CKHBoxPNAdminRech1");
+  gtk_widget_show (CKHBoxPNAdminRech1);
+  gtk_box_pack_start (GTK_BOX (CKVboxPNAdminRech), CKHBoxPNAdminRech1, TRUE, TRUE, 0);
+
+  CKEntryPNAdminRech = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryPNAdminRech, "CKEntryPNAdminRech");
+  gtk_widget_show (CKEntryPNAdminRech);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminRech1), CKEntryPNAdminRech, TRUE, TRUE, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryPNAdminRech), 9679);
+
+  CKComboPNAdminFiltreFonc = gtk_combo_box_new_text ();
+  gtk_widget_set_name (CKComboPNAdminFiltreFonc, "CKComboPNAdminFiltreFonc");
+  gtk_widget_show (CKComboPNAdminFiltreFonc);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminRech1), CKComboPNAdminFiltreFonc, TRUE, TRUE, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreFonc), "Toutes fonctions");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreFonc), "Pilote");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreFonc), "Copilote");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreFonc), "Chef de Cabine");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreFonc), "Hotesse / Steward");
+
+  CKComboPNAdminFiltreBase = gtk_combo_box_new_text ();
+  gtk_widget_set_name (CKComboPNAdminFiltreBase, "CKComboPNAdminFiltreBase");
+  gtk_widget_show (CKComboPNAdminFiltreBase);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminRech1), CKComboPNAdminFiltreBase, TRUE, TRUE, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreBase), "Toutes Bases");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreBase), "Tunis (TUN)");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreBase), "Monastir (MIR)");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreBase), "Djerba (DJE)");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboPNAdminFiltreBase), "Sfax (SFA)");
+
+  CKCheckPNAdminDispoOnly = gtk_check_button_new_with_mnemonic ("Dispos seulement");
+  gtk_widget_set_name (CKCheckPNAdminDispoOnly, "CKCheckPNAdminDispoOnly");
+  gtk_widget_show (CKCheckPNAdminDispoOnly);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminRech1), CKCheckPNAdminDispoOnly, FALSE, FALSE, 0);
+
+  CKHBoxPNAdminRech2 = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (CKHBoxPNAdminRech2, "CKHBoxPNAdminRech2");
+  gtk_widget_show (CKHBoxPNAdminRech2);
+  gtk_box_pack_start (GTK_BOX (CKVboxPNAdminRech), CKHBoxPNAdminRech2, TRUE, TRUE, 0);
+
+  CKBtnPNAdminRechercher = gtk_button_new_with_mnemonic ("Filtrer");
+  gtk_widget_set_name (CKBtnPNAdminRechercher, "CKBtnPNAdminRechercher");
+  gtk_widget_show (CKBtnPNAdminRechercher);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminRech2), CKBtnPNAdminRechercher, FALSE, FALSE, 0);
+
+  CKBtnPNAdminToutAfficher = gtk_button_new_with_mnemonic ("Afficher tout");
+  gtk_widget_set_name (CKBtnPNAdminToutAfficher, "CKBtnPNAdminToutAfficher");
+  gtk_widget_show (CKBtnPNAdminToutAfficher);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminRech2), CKBtnPNAdminToutAfficher, FALSE, FALSE, 0);
+
+  CKLabelPNAdminRech = gtk_label_new ("                             <b>Recherche et filtrage multicriteres</b>");
+  gtk_widget_set_name (CKLabelPNAdminRech, "CKLabelPNAdminRech");
+  gtk_widget_show (CKLabelPNAdminRech);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFramePNAdminRech), CKLabelPNAdminRech);
+  gtk_label_set_use_markup (GTK_LABEL (CKLabelPNAdminRech), TRUE);
+
+  CKScrolledPNAdminListe = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (CKScrolledPNAdminListe, "CKScrolledPNAdminListe");
+  gtk_widget_show (CKScrolledPNAdminListe);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminListe), CKScrolledPNAdminListe, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (CKScrolledPNAdminListe), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  CKTreeViewPNAdmin = gtk_tree_view_new ();
+  gtk_widget_set_name (CKTreeViewPNAdmin, "CKTreeViewPNAdmin");
+  gtk_widget_show (CKTreeViewPNAdmin);
+  gtk_container_add (GTK_CONTAINER (CKScrolledPNAdminListe), CKTreeViewPNAdmin);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (CKTreeViewPNAdmin), TRUE);
+
+  CKTabPNAdminGestion = gtk_label_new ("Gestion & Recherche");
+  gtk_widget_set_name (CKTabPNAdminGestion, "CKTabPNAdminGestion");
+  gtk_widget_show (CKTabPNAdminGestion);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (CKNoteBookPNAdmin), gtk_notebook_get_nth_page (GTK_NOTEBOOK (CKNoteBookPNAdmin), 0), CKTabPNAdminGestion);
+
+  CKVBoxPNAdminStats = gtk_vbox_new (FALSE, 8);
+  gtk_widget_set_name (CKVBoxPNAdminStats, "CKVBoxPNAdminStats");
+  gtk_widget_show (CKVBoxPNAdminStats);
+  gtk_container_add (GTK_CONTAINER (CKNoteBookPNAdmin), CKVBoxPNAdminStats);
+  gtk_container_set_border_width (GTK_CONTAINER (CKVBoxPNAdminStats), 6);
+
+  CKFramePNAdminStatsKPI = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFramePNAdminStatsKPI, "CKFramePNAdminStatsKPI");
+  gtk_widget_show (CKFramePNAdminStatsKPI);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminStats), CKFramePNAdminStatsKPI, FALSE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFramePNAdminStatsKPI), GTK_SHADOW_NONE);
+
+  alignment3 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment3, "alignment3");
+  gtk_widget_show (alignment3);
+  gtk_container_add (GTK_CONTAINER (CKFramePNAdminStatsKPI), alignment3);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment3), 0, 0, 12, 0);
+
+  CKHBoxPNAdminStatsKPI = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (CKHBoxPNAdminStatsKPI, "CKHBoxPNAdminStatsKPI");
+  gtk_widget_show (CKHBoxPNAdminStatsKPI);
+  gtk_container_add (GTK_CONTAINER (alignment3), CKHBoxPNAdminStatsKPI);
+
+  CKLblStatTotalMem = gtk_label_new ("Total membres : 0");
+  gtk_widget_set_name (CKLblStatTotalMem, "CKLblStatTotalMem");
+  gtk_widget_show (CKLblStatTotalMem);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminStatsKPI), CKLblStatTotalMem, FALSE, FALSE, 0);
+
+  CKLblStatTotalHeures = gtk_label_new ("Total Heures de vol : 0h");
+  gtk_widget_set_name (CKLblStatTotalHeures, "CKLblStatTotalHeures");
+  gtk_widget_show (CKLblStatTotalHeures);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminStatsKPI), CKLblStatTotalHeures, FALSE, FALSE, 0);
+
+  CKLblStatTauxDispo = gtk_label_new ("Disponibilite globale : 0%");
+  gtk_widget_set_name (CKLblStatTauxDispo, "CKLblStatTauxDispo");
+  gtk_widget_show (CKLblStatTauxDispo);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminStatsKPI), CKLblStatTauxDispo, FALSE, FALSE, 0);
+
+  CKBtnStatActualiser = gtk_button_new_with_mnemonic ("Actualiser");
+  gtk_widget_set_name (CKBtnStatActualiser, "CKBtnStatActualiser");
+  gtk_widget_show (CKBtnStatActualiser);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminStatsKPI), CKBtnStatActualiser, FALSE, FALSE, 0);
+
+  CKLabelPNAdminStatsTitreEnfant = gtk_label_new ("<b>Indicateurs generaux</b>");
+  gtk_widget_set_name (CKLabelPNAdminStatsTitreEnfant, "CKLabelPNAdminStatsTitreEnfant");
+  gtk_widget_show (CKLabelPNAdminStatsTitreEnfant);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFramePNAdminStatsKPI), CKLabelPNAdminStatsTitreEnfant);
+  gtk_label_set_use_markup (GTK_LABEL (CKLabelPNAdminStatsTitreEnfant), TRUE);
+
+  CKHBoxPNAdminStatTables = gtk_hbox_new (TRUE, 8);
+  gtk_widget_set_name (CKHBoxPNAdminStatTables, "CKHBoxPNAdminStatTables");
+  gtk_widget_show (CKHBoxPNAdminStatTables);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminStats), CKHBoxPNAdminStatTables, TRUE, TRUE, 0);
+
+  CKFrameGauche = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFrameGauche, "CKFrameGauche");
+  gtk_widget_show (CKFrameGauche);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminStatTables), CKFrameGauche, TRUE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFrameGauche), GTK_SHADOW_NONE);
+
+  alignment4 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment4, "alignment4");
+  gtk_widget_show (alignment4);
+  gtk_container_add (GTK_CONTAINER (CKFrameGauche), alignment4);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment4), 0, 0, 12, 0);
+
+  CKScrolledStatMembres = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (CKScrolledStatMembres, "CKScrolledStatMembres");
+  gtk_widget_show (CKScrolledStatMembres);
+  gtk_container_add (GTK_CONTAINER (alignment4), CKScrolledStatMembres);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (CKScrolledStatMembres), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  CKTreeViewStatMembresList = gtk_tree_view_new ();
+  gtk_widget_set_name (CKTreeViewStatMembresList, "CKTreeViewStatMembresList");
+  gtk_widget_show (CKTreeViewStatMembresList);
+  gtk_container_add (GTK_CONTAINER (CKScrolledStatMembres), CKTreeViewStatMembresList);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (CKTreeViewStatMembresList), TRUE);
+
+  CKFrameStatMembres = gtk_label_new ("<b>Heure de vol et disponibilite par membre</b>");
+  gtk_widget_set_name (CKFrameStatMembres, "CKFrameStatMembres");
+  gtk_widget_show (CKFrameStatMembres);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFrameGauche), CKFrameStatMembres);
+  gtk_label_set_use_markup (GTK_LABEL (CKFrameStatMembres), TRUE);
+
+  CKFrameDroite = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFrameDroite, "CKFrameDroite");
+  gtk_widget_show (CKFrameDroite);
+  gtk_box_pack_start (GTK_BOX (CKHBoxPNAdminStatTables), CKFrameDroite, TRUE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFrameDroite), GTK_SHADOW_NONE);
+
+  alignment5 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment5, "alignment5");
+  gtk_widget_show (alignment5);
+  gtk_container_add (GTK_CONTAINER (CKFrameDroite), alignment5);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment5), 0, 0, 12, 0);
+
+  CKScrolledStatRepart = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (CKScrolledStatRepart, "CKScrolledStatRepart");
+  gtk_widget_show (CKScrolledStatRepart);
+  gtk_container_add (GTK_CONTAINER (alignment5), CKScrolledStatRepart);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (CKScrolledStatRepart), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  CKTreeViewStatRepartList = gtk_tree_view_new ();
+  gtk_widget_set_name (CKTreeViewStatRepartList, "CKTreeViewStatRepartList");
+  gtk_widget_show (CKTreeViewStatRepartList);
+  gtk_container_add (GTK_CONTAINER (CKScrolledStatRepart), CKTreeViewStatRepartList);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (CKTreeViewStatRepartList), TRUE);
+
+  CKFrameStatRepart = gtk_label_new ("<b>Repartition par fonction et base</b>");
+  gtk_widget_set_name (CKFrameStatRepart, "CKFrameStatRepart");
+  gtk_widget_show (CKFrameStatRepart);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFrameDroite), CKFrameStatRepart);
+  gtk_label_set_use_markup (GTK_LABEL (CKFrameStatRepart), TRUE);
+
+  CKTabPNAdminStats = gtk_label_new ("Statistiques");
+  gtk_widget_set_name (CKTabPNAdminStats, "CKTabPNAdminStats");
+  gtk_widget_show (CKTabPNAdminStats);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (CKNoteBookPNAdmin), gtk_notebook_get_nth_page (GTK_NOTEBOOK (CKNoteBookPNAdmin), 1), CKTabPNAdminStats);
+
+  CKVBoxPNAdminLicences = gtk_vbox_new (FALSE, 8);
+  gtk_widget_set_name (CKVBoxPNAdminLicences, "CKVBoxPNAdminLicences");
+  gtk_widget_show (CKVBoxPNAdminLicences);
+  gtk_container_add (GTK_CONTAINER (CKNoteBookPNAdmin), CKVBoxPNAdminLicences);
+  gtk_container_set_border_width (GTK_CONTAINER (CKVBoxPNAdminLicences), 6);
+
+  CKHBoxLicFiltre = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (CKHBoxLicFiltre, "CKHBoxLicFiltre");
+  gtk_widget_show (CKHBoxLicFiltre);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminLicences), CKHBoxLicFiltre, FALSE, TRUE, 0);
+
+  CKEntryLicRech = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryLicRech, "CKEntryLicRech");
+  gtk_widget_show (CKEntryLicRech);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicFiltre), CKEntryLicRech, TRUE, TRUE, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryLicRech), 9679);
+
+  CKComboLicstatut = gtk_combo_box_new_text ();
+  gtk_widget_set_name (CKComboLicstatut, "CKComboLicstatut");
+  gtk_widget_show (CKComboLicstatut);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicFiltre), CKComboLicstatut, TRUE, TRUE, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicstatut), "Tous les status");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicstatut), "Valide");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicstatut), "Expire Bientot");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicstatut), "Expiree");
+
+  CKBtnLicFiltrer = gtk_button_new_with_mnemonic ("Filtrer");
+  gtk_widget_set_name (CKBtnLicFiltrer, "CKBtnLicFiltrer");
+  gtk_widget_show (CKBtnLicFiltrer);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicFiltre), CKBtnLicFiltrer, FALSE, FALSE, 0);
+
+  CKBtnLicActualiser = gtk_button_new_with_mnemonic ("Actualiser");
+  gtk_widget_set_name (CKBtnLicActualiser, "CKBtnLicActualiser");
+  gtk_widget_show (CKBtnLicActualiser);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicFiltre), CKBtnLicActualiser, FALSE, FALSE, 0);
+
+  CKScrolledLicences = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (CKScrolledLicences, "CKScrolledLicences");
+  gtk_widget_show (CKScrolledLicences);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminLicences), CKScrolledLicences, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (CKScrolledLicences), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  CKTreeViewLicences = gtk_tree_view_new ();
+  gtk_widget_set_name (CKTreeViewLicences, "CKTreeViewLicences");
+  gtk_widget_show (CKTreeViewLicences);
+  gtk_container_add (GTK_CONTAINER (CKScrolledLicences), CKTreeViewLicences);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (CKTreeViewLicences), TRUE);
+
+  CKFrameLicMaj = gtk_frame_new (NULL);
+  gtk_widget_set_name (CKFrameLicMaj, "CKFrameLicMaj");
+  gtk_widget_show (CKFrameLicMaj);
+  gtk_box_pack_start (GTK_BOX (CKVBoxPNAdminLicences), CKFrameLicMaj, TRUE, TRUE, 0);
+  gtk_frame_set_shadow_type (GTK_FRAME (CKFrameLicMaj), GTK_SHADOW_NONE);
+
+  alignment6 = gtk_alignment_new (0.5, 0.5, 1, 1);
+  gtk_widget_set_name (alignment6, "alignment6");
+  gtk_widget_show (alignment6);
+  gtk_container_add (GTK_CONTAINER (CKFrameLicMaj), alignment6);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (alignment6), 0, 0, 12, 0);
+
+  CKVBoxLicMaj = gtk_vbox_new (FALSE, 4);
+  gtk_widget_set_name (CKVBoxLicMaj, "CKVBoxLicMaj");
+  gtk_widget_show (CKVBoxLicMaj);
+  gtk_container_add (GTK_CONTAINER (alignment6), CKVBoxLicMaj);
+
+  CKHBoxLicMaj = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (CKHBoxLicMaj, "CKHBoxLicMaj");
+  gtk_widget_show (CKHBoxLicMaj);
+  gtk_box_pack_start (GTK_BOX (CKVBoxLicMaj), CKHBoxLicMaj, TRUE, TRUE, 0);
+
+  CKLabelLicID = gtk_label_new ("ID :");
+  gtk_widget_set_name (CKLabelLicID, "CKLabelLicID");
+  gtk_widget_show (CKLabelLicID);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMaj), CKLabelLicID, FALSE, FALSE, 0);
+
+  CKEntryLicID = gtk_entry_new ();
+  gtk_widget_set_name (CKEntryLicID, "CKEntryLicID");
+  gtk_widget_show (CKEntryLicID);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMaj), CKEntryLicID, TRUE, TRUE, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (CKEntryLicID), 9679);
+
+  CKComboLicType = gtk_combo_box_new_text ();
+  gtk_widget_set_name (CKComboLicType, "CKComboLicType");
+  gtk_widget_show (CKComboLicType);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMaj), CKComboLicType, TRUE, TRUE, 0);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicType), "ATPL");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicType), "CPL");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicType), "IR/ME");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicType), "QT A320");
+  gtk_combo_box_append_text (GTK_COMBO_BOX (CKComboLicType), "CCA / PNC");
+
+  CKLabelLicExpiration = gtk_label_new ("         Exp. :");
+  gtk_widget_set_name (CKLabelLicExpiration, "CKLabelLicExpiration");
+  gtk_widget_show (CKLabelLicExpiration);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMaj), CKLabelLicExpiration, FALSE, FALSE, 0);
+
+  CKSpinLicJour_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 10);
+  CKSpinLicJour = gtk_spin_button_new (GTK_ADJUSTMENT (CKSpinLicJour_adj), 1, 0);
+  gtk_widget_set_name (CKSpinLicJour, "CKSpinLicJour");
+  gtk_widget_show (CKSpinLicJour);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMaj), CKSpinLicJour, TRUE, TRUE, 0);
+
+  CKSpinLicMois_adj = gtk_adjustment_new (1, 1, 12, 1, 10, 10);
+  CKSpinLicMois = gtk_spin_button_new (GTK_ADJUSTMENT (CKSpinLicMois_adj), 1, 0);
+  gtk_widget_set_name (CKSpinLicMois, "CKSpinLicMois");
+  gtk_widget_show (CKSpinLicMois);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMaj), CKSpinLicMois, TRUE, TRUE, 0);
+
+  CKSpinLicAnnee_adj = gtk_adjustment_new (2026, 2026, 2040, 1, 10, 10);
+  CKSpinLicAnnee = gtk_spin_button_new (GTK_ADJUSTMENT (CKSpinLicAnnee_adj), 1, 0);
+  gtk_widget_set_name (CKSpinLicAnnee, "CKSpinLicAnnee");
+  gtk_widget_show (CKSpinLicAnnee);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMaj), CKSpinLicAnnee, TRUE, TRUE, 0);
+
+  CKHBoxLicMajBas = gtk_hbox_new (FALSE, 8);
+  gtk_widget_set_name (CKHBoxLicMajBas, "CKHBoxLicMajBas");
+  gtk_widget_show (CKHBoxLicMajBas);
+  gtk_box_pack_start (GTK_BOX (CKVBoxLicMaj), CKHBoxLicMajBas, TRUE, TRUE, 0);
+
+  CKBtnLicEnregistrer = gtk_button_new_with_mnemonic ("Enregistrer licence");
+  gtk_widget_set_name (CKBtnLicEnregistrer, "CKBtnLicEnregistrer");
+  gtk_widget_show (CKBtnLicEnregistrer);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMajBas), CKBtnLicEnregistrer, FALSE, FALSE, 0);
+
+  CKLblMsg = gtk_label_new ("");
+  gtk_widget_set_name (CKLblMsg, "CKLblMsg");
+  gtk_widget_show (CKLblMsg);
+  gtk_box_pack_start (GTK_BOX (CKHBoxLicMajBas), CKLblMsg, FALSE, FALSE, 0);
+
+  CKFrameLicTitre = gtk_label_new ("<b>Ajouter / Mettre a jour une licence</b>");
+  gtk_widget_set_name (CKFrameLicTitre, "CKFrameLicTitre");
+  gtk_widget_show (CKFrameLicTitre);
+  gtk_frame_set_label_widget (GTK_FRAME (CKFrameLicMaj), CKFrameLicTitre);
+  gtk_label_set_use_markup (GTK_LABEL (CKFrameLicTitre), TRUE);
+
+  CKTabPNAdminLicences = gtk_label_new ("Licences");
+  gtk_widget_set_name (CKTabPNAdminLicences, "CKTabPNAdminLicences");
+  gtk_widget_show (CKTabPNAdminLicences);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (CKNoteBookPNAdmin), gtk_notebook_get_nth_page (GTK_NOTEBOOK (CKNoteBookPNAdmin), 2), CKTabPNAdminLicences);
 
   COMalignmentRetourPersonnel = gtk_alignment_new (0.5, 0.5, 0, 1);
   gtk_widget_set_name (COMalignmentRetourPersonnel, "COMalignmentRetourPersonnel");
@@ -687,6 +1770,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionPersonnel, "COMlabelOngletGestionPersonnel");
   gtk_widget_show (COMlabelOngletGestionPersonnel);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 8), COMlabelOngletGestionPersonnel);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionPersonnel), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAvions = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionAvions, "COMvboxGestionAvions");
@@ -715,6 +1799,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionAvions, "COMlabelOngletGestionAvions");
   gtk_widget_show (COMlabelOngletGestionAvions);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 9), COMlabelOngletGestionAvions);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAvions), GTK_JUSTIFY_CENTER);
 
   COMvboxGestionAeroports = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (COMvboxGestionAeroports, "COMvboxGestionAeroports");
@@ -743,6 +1828,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (COMlabelOngletGestionAeroports, "COMlabelOngletGestionAeroports");
   gtk_widget_show (COMlabelOngletGestionAeroports);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPrincipal), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPrincipal), 10), COMlabelOngletGestionAeroports);
+  gtk_label_set_justify (GTK_LABEL (COMlabelOngletGestionAeroports), GTK_JUSTIFY_CENTER);
 
   g_signal_connect ((gpointer) COMwindowPrincipale, "destroy",
                     G_CALLBACK (on_COMwindowPrincipale_destroy),
@@ -786,6 +1872,24 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
+  g_signal_connect ((gpointer) CKBtnPNProfilCharger, "clicked",
+                    G_CALLBACK (on_CKBtnPNProfilCharger_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNProfilMaj, "clicked",
+                    G_CALLBACK (on_CKBtnPNProfilMaj_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNRechercherVol, "clicked",
+                    G_CALLBACK (on_CKBtnPNRechercherVol_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNTousVols, "clicked",
+                    G_CALLBACK (on_CKBtnPNTousVols_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnAutoaffecter, "clicked",
+                    G_CALLBACK (on_CKBtnAutoaffecter_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnActualiserplanning, "clicked",
+                    G_CALLBACK (on_CKBtnActualiserplanning_clicked),
+                    NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourPassagers, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
                     NULL);
@@ -794,6 +1898,39 @@ create_COMwindowPrincipale (void)
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourReservations, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNAjdminAouter, "clicked",
+                    G_CALLBACK (on_CKBtnPNAjdminAjouter_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNAdminModifier, "clicked",
+                    G_CALLBACK (on_CKBtnPNAdminModifier_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNAdminSupprimer, "clicked",
+                    G_CALLBACK (on_CKBtnPNAdminSupprimer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNAdminReset, "clicked",
+                    G_CALLBACK (on_CKBtnPNAdminReset_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNAdminRechercher, "clicked",
+                    G_CALLBACK (on_CKBtnPNAdminRechercher_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnPNAdminToutAfficher, "clicked",
+                    G_CALLBACK (on_CKBtnPNAdminToutAfficher_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKTreeViewPNAdmin, "row_activated",
+                    G_CALLBACK (on_CKTreeViewPNAdmin_row_activated),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnStatActualiser, "clicked",
+                    G_CALLBACK (on_CKBtnStatActualiser_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnLicFiltrer, "clicked",
+                    G_CALLBACK (on_CKBtnLicFiltrer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnLicActualiser, "clicked",
+                    G_CALLBACK (on_CKBtnLicActualiser_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) CKBtnLicEnregistrer, "clicked",
+                    G_CALLBACK (on_CKBtnLicEnregistrer_clicked),
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
@@ -870,8 +2007,60 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecDeconnexionPersonnel, "COMboutonSecDeconnexionPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMnotebookPersonnel, "COMnotebookPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPersonnelInfos, "COMvboxPersonnelInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNMesInfos, "CKVBoxPNMesInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblPNConnecte, "CKLblPNConnecte");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFramePNProfil, "CKFramePNProfil");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment7, "alignment7");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, vbox8, "vbox8");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTablePNProfil, "CKTablePNProfil");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorID, "CKLabelPNCoorID");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorNom, "CKLabelPNCoorNom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorPrenom, "CKLabelPNCoorPrenom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorPosteFonc, "CKLabelPNCoorPosteFonc");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorBase, "CKLabelPNCoorBase");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorTel, "CKLabelPNCoorTel");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorEmail, "CKLabelPNCoorEmail");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNCoorAdresse, "CKLabelPNCoorAdresse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilID, "CKEntryPNProfilID");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilNom, "CKEntryPNProfilNom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilPrenom, "CKEntryPNProfilPrenom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilPosteFonc, "CKEntryPNProfilPosteFonc");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilBase, "CKEntryPNProfilBase");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilTel, "CKEntryPNProfilTel");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilEmail, "CKEntryPNProfilEmail");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNProfilAdresse, "CKEntryPNProfilAdresse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNProfilBtns, "CKHBoxPNProfilBtns");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNProfilCharger, "CKBtnPNProfilCharger");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNProfilMaj, "CKBtnPNProfilMaj");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblPNProfulMsg, "CKLblPNProfulMsg");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKPNProfilTitre, "CKPNProfilTitre");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPersonnelInfos, "COMlabelOngletPersonnelInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPersonnelPlanning, "COMvboxPersonnelPlanning");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNPlanning, "CKVBoxPNPlanning");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFramePNVolsDispos, "CKFramePNVolsDispos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment8, "alignment8");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNVolsDispos, "CKVBoxPNVolsDispos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBoxPNVolsDispos, "CKBoxPNVolsDispos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblPNPosteActif, "CKLblPNPosteActif");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNVolRech, "CKEntryPNVolRech");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryVolDate, "CKEntryVolDate");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNRechercherVol, "CKBtnPNRechercherVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNTousVols, "CKBtnPNTousVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKScrolledPNVolsDispos, "CKScrolledPNVolsDispos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTreeViewVolsDispos, "CKTreeViewVolsDispos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNAffectBtn, "CKHBoxPNAffectBtn");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnAutoaffecter, "CKBtnAutoaffecter");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblPNAffectMsg, "CKLblPNAffectMsg");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblPNPlanningTitre, "CKLblPNPlanningTitre");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFramePNMonPlanning, "CKFramePNMonPlanning");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment9, "alignment9");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNMonPlanning, "CKVBoxPNMonPlanning");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKScrolledPNMonPlanning, "CKScrolledPNMonPlanning");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTreeViewPNMonPlanning, "CKTreeViewPNMonPlanning");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNPlanningBas, "CKHBoxPNPlanningBas");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnActualiserplanning, "CKBtnActualiserplanning");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblPNTotalVols, "CKLblPNTotalVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblPNMonPlanningIndivTitre, "CKLblPNMonPlanningIndivTitre");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPersonnelPlanning, "COMlabelOngletPersonnelPlanning");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPersonnelAvions, "COMvboxPersonnelAvions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPersonnelAvions, "COMlabelOngletPersonnelAvions");
@@ -893,6 +2082,100 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionReservations, "COMlabelOngletGestionReservations");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionPersonnel, "COMvboxGestionPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionPersonnel, "COMlabelTitreGestionPersonnel");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKNoteBookPNAdmin, "CKNoteBookPNAdmin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHboxPNAdminMain, "CKHboxPNAdminMain");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFramePNAdminForm, "CKFramePNAdminForm");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment1, "alignment1");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNAdminForm, "CKVBoxPNAdminForm");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTablePNAdminForm, "CKTablePNAdminForm");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNId, "CKLabelPNId");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNNom, "CKLabelPNNom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNPrenom, "CKLabelPNPrenom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNTel, "CKLabelPNTel");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNMail, "CKLabelPNMail");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNFonction, "CKLabelPNFonction");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNBasa, "CKLabelPNBasa");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNHeureVol, "CKLabelPNHeureVol");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNDispo, "CKLabelPNDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNAdminId, "CKEntryPNAdminId");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNAdminNom, "CKEntryPNAdminNom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNAdminPrenom, "CKEntryPNAdminPrenom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNAdminTel, "CKEntryPNAdminTel");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNAdminEmail, "CKEntryPNAdminEmail");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKComboPNAdminFonction, "CKComboPNAdminFonction");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKComboPNAdminBase, "CKComboPNAdminBase");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKSpinPNAdminHeures, "CKSpinPNAdminHeures");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHboxPNAdminDispo, "CKHboxPNAdminDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKRadioPNAdminDispoOui, "CKRadioPNAdminDispoOui");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKRadioPNAdminDispoNon, "CKRadioPNAdminDispoNon");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNAdminBtns, "CKHBoxPNAdminBtns");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNAjdminAouter, "CKBtnPNAjdminAouter");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNAdminModifier, "CKBtnPNAdminModifier");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNAdminSupprimer, "CKBtnPNAdminSupprimer");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNAdminReset, "CKBtnPNAdminReset");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNAdminMsg, "CKLabelPNAdminMsg");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNAdmin, "CKLabelPNAdmin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNAdminListe, "CKVBoxPNAdminListe");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFramePNAdminRech, "CKFramePNAdminRech");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment2, "alignment2");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVboxPNAdminRech, "CKVboxPNAdminRech");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNAdminRech1, "CKHBoxPNAdminRech1");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryPNAdminRech, "CKEntryPNAdminRech");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKComboPNAdminFiltreFonc, "CKComboPNAdminFiltreFonc");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKComboPNAdminFiltreBase, "CKComboPNAdminFiltreBase");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKCheckPNAdminDispoOnly, "CKCheckPNAdminDispoOnly");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNAdminRech2, "CKHBoxPNAdminRech2");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNAdminRechercher, "CKBtnPNAdminRechercher");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnPNAdminToutAfficher, "CKBtnPNAdminToutAfficher");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNAdminRech, "CKLabelPNAdminRech");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKScrolledPNAdminListe, "CKScrolledPNAdminListe");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTreeViewPNAdmin, "CKTreeViewPNAdmin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTabPNAdminGestion, "CKTabPNAdminGestion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNAdminStats, "CKVBoxPNAdminStats");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFramePNAdminStatsKPI, "CKFramePNAdminStatsKPI");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment3, "alignment3");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNAdminStatsKPI, "CKHBoxPNAdminStatsKPI");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblStatTotalMem, "CKLblStatTotalMem");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblStatTotalHeures, "CKLblStatTotalHeures");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblStatTauxDispo, "CKLblStatTauxDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnStatActualiser, "CKBtnStatActualiser");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelPNAdminStatsTitreEnfant, "CKLabelPNAdminStatsTitreEnfant");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxPNAdminStatTables, "CKHBoxPNAdminStatTables");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFrameGauche, "CKFrameGauche");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment4, "alignment4");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKScrolledStatMembres, "CKScrolledStatMembres");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTreeViewStatMembresList, "CKTreeViewStatMembresList");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFrameStatMembres, "CKFrameStatMembres");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFrameDroite, "CKFrameDroite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment5, "alignment5");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKScrolledStatRepart, "CKScrolledStatRepart");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTreeViewStatRepartList, "CKTreeViewStatRepartList");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFrameStatRepart, "CKFrameStatRepart");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTabPNAdminStats, "CKTabPNAdminStats");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxPNAdminLicences, "CKVBoxPNAdminLicences");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxLicFiltre, "CKHBoxLicFiltre");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryLicRech, "CKEntryLicRech");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKComboLicstatut, "CKComboLicstatut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnLicFiltrer, "CKBtnLicFiltrer");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnLicActualiser, "CKBtnLicActualiser");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKScrolledLicences, "CKScrolledLicences");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTreeViewLicences, "CKTreeViewLicences");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFrameLicMaj, "CKFrameLicMaj");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, alignment6, "alignment6");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKVBoxLicMaj, "CKVBoxLicMaj");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxLicMaj, "CKHBoxLicMaj");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelLicID, "CKLabelLicID");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKEntryLicID, "CKEntryLicID");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKComboLicType, "CKComboLicType");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLabelLicExpiration, "CKLabelLicExpiration");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKSpinLicJour, "CKSpinLicJour");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKSpinLicMois, "CKSpinLicMois");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKSpinLicAnnee, "CKSpinLicAnnee");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKHBoxLicMajBas, "CKHBoxLicMajBas");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKBtnLicEnregistrer, "CKBtnLicEnregistrer");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKLblMsg, "CKLblMsg");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKFrameLicTitre, "CKFrameLicTitre");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, CKTabPNAdminLicences, "CKTabPNAdminLicences");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourPersonnel, "COMalignmentRetourPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourPersonnel, "COMboutonSecRetourPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionPersonnel, "COMlabelOngletGestionPersonnel");
@@ -909,3 +2192,4 @@ create_COMwindowPrincipale (void)
 
   return COMwindowPrincipale;
 }
+

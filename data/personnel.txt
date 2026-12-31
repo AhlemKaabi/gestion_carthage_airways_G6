@@ -1,0 +1,4 @@
+N0001 Trabelsi Sami Pilote TUN 22123456 sami.trabelsi@mail.com 1200 1 Bizerte
+N0002 Ben_Salah Ines Hotesse_/_Steward MIR 55987654 ines.bensalah@mail.com 430 1 Monastir
+N0003 Gharbi Karim Copilote TUN 98456123 karim.gharbi@mail.com 780 0 La_Marsa
+N0004 Khelifi Amine Chef_de_Cabine SFA 21654789 amine.khelifi@mail.com 2150 1 Sfax

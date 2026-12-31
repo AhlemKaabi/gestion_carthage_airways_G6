@@ -19,7 +19,7 @@ MOD_VOLS =
 
 MOD_RESERVATIONS =
 
-MOD_PERSONNEL =
+MOD_PERSONNEL = personnel.o ck_personnel.o
 
 MOD_AVIONS =
 
@@ -62,8 +62,11 @@ auth.o: auth.c auth.h
 # reservation.o: reservation.c reservation.h commun.h
 #	$(CC) $(CFLAGS) -c reservation.c
 
-# personnel.o: personnel.c personnel.h commun.h
-#	$(CC) $(CFLAGS) -c personnel.c
+personnel.o: personnel.c personnel.h commun.h
+	$(CC) $(CFLAGS) -c personnel.c
+
+ck_personnel.o: ck_personnel.c ck_personnel.h personnel.h outils.h auth.h support.h
+	$(CC) $(CFLAGS) -c ck_personnel.c
 
 # avion.o: avion.c avion.h commun.h
 #	$(CC) $(CFLAGS) -c avion.c

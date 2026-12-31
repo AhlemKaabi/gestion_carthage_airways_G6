@@ -9,7 +9,7 @@
 #include "callbacks.h"
 #include "interface.h"
 #include "support.h"
-
+#include "ck_personnel.h"
 #include "ecrans.h"
 #include "outils.h"
 #include "auth.h"
@@ -149,6 +149,7 @@ void
 on_COMboutonAdminPersonnel_clicked     (GtkButton       *button,
                                         gpointer         user_data)
 {
+  ck_afficher_tous_membres (GTK_WIDGET (button));
   changer_page (GTK_WIDGET (button), PAGE_GESTION_PERSONNEL);
 }
 
@@ -201,3 +202,140 @@ on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
    fichier. Ecrivez le code de votre module dans VOS fichiers .c/.h
    et appelez-le depuis ces callbacks.
    =================================================================== */
+
+void
+on_CKBtnPNProfilCharger_clicked        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_charger_profil(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNProfilMaj_clicked            (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_modifier_profil(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNRechercherVol_clicked        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_rechercher_vols(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNTousVols_clicked             (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_afficher_tous_vols(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnAutoaffecter_clicked           (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_affecter_vol(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnActualiserplanning_clicked     (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_actualiser_planning(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNAjdminAjouter_clicked        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_ajouter_membre(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNAdminModifier_clicked        (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_modifier_membre(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNAdminSupprimer_clicked       (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_supprimer_membre(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNAdminReset_clicked           (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_vider_champs(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnPNAdminRechercher_clicked      (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_filtrer_membres(GTK_WIDGET(button)); 
+}
+
+
+void
+on_CKBtnPNAdminToutAfficher_clicked    (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_afficher_tous_membres(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnStatActualiser_clicked         (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_actualiser_statistiques(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnLicFiltrer_clicked             (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_filtrer_licences(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnLicActualiser_clicked          (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_actualiser_licences(GTK_WIDGET(button));
+}
+
+
+void
+on_CKBtnLicEnregistrer_clicked         (GtkButton       *button,
+                                        gpointer         user_data)
+{
+ck_enregistrer_licence(GTK_WIDGET(button)); 
+}
+
+
+void
+on_CKTreeViewPNAdmin_row_activated     (GtkTreeView     *treeview,
+                                        GtkTreePath     *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer         user_data)
+{
+ck_selectionner_membre(treeview, path);
+}
