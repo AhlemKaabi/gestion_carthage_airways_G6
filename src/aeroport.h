@@ -33,4 +33,19 @@ int rechercher_aeroports(const char *fichier,
                         const char *critere,
                         const char *resultats);
 
+
+typedef enum
+{
+    RECHERCHE_TOUS,
+    RECHERCHE_IATA,
+    RECHERCHE_VILLE
+} ModeRechercheAeroport;
+
+int rechercher_aeroports_filtres(
+    const char *fichier,
+    const char *critere,
+    const char *resultats,
+    ModeRechercheAeroport mode,
+    int ouverts_uniquement);
+
 #endif

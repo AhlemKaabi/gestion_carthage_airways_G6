@@ -246,9 +246,12 @@ static int contient(const char *texte, const char *critere)
 }
 
 /* Recherche multicritere avec fichier de resultats */
-int rechercher_aeroports(const char *fichier,
-                        const char *critere,
-                        const char *resultats)
+int rechercher_aeroports_filtres(
+    const char *fichier,
+    const char *critere,
+    const char *resultats,
+    ModeRechercheAeroport mode,
+    int ouverts_uniquement)
 {
     FILE *f, *res;
     Aeroport a;
@@ -275,11 +278,19 @@ int rechercher_aeroports(const char *fichier,
     {
         while ((r = lire_aeroport(f, &a)) == 1)
         {
-            if (contient(a.code_iata, critere) ||
-                contient(a.nom, critere) ||
-                contient(a.ville, critere) ||
-                strcasecmp(a.pays, critere) == 0 ||
-                contient(a.statut, critere))
+            if ((!ouverts_uniquement ||
+                 strcmp(a.statut, "Ouvert") == 0) &&
+                (critere[0] == '\0' ||
+                 (mode == RECHERCHE_IATA &&
+                  contient(a.code_iata, critere)) ||
+                 (mode == RECHERCHE_VILLE &&
+                  contient(a.ville, critere)) ||
+                 (mode == RECHERCHE_TOUS &&
+                  (contient(a.code_iata, critere) ||
+                   contient(a.nom, critere) ||
+                   contient(a.ville, critere) ||
+                   strcasecmp(a.pays, critere) == 0 ||
+                   contient(a.statut, critere)))))
             {
                 if (!ecrire_aeroport(res, a))
                     ok = 0;
@@ -295,4 +306,14 @@ int rechercher_aeroports(const char *fichier,
         ok = 0;
 
     return r < 0 || !ok ? -1 : compteur;
+}
+
+
+int rechercher_aeroports(const char *fichier,
+                        const char *critere,
+                        const char *resultats)
+{
+    return rechercher_aeroports_filtres(
+        fichier, critere, resultats,
+        RECHERCHE_TOUS, 0);
 }

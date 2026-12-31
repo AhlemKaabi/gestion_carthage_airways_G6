@@ -358,7 +358,35 @@ void sb_rechercher(GtkWidget *w)
     const char *critere =
         gtk_entry_get_text(GTK_ENTRY(champ));
 
-    int r = rechercher_aeroports(FICHIER, critere, RESULTATS);
+    GtkWidget *check =
+        lookup_widget(w, "SB_check_ouverts");
+
+    GtkWidget *radio_iata =
+        lookup_widget(w, "SB_radio_iata");
+
+    GtkWidget *radio_ville =
+        lookup_widget(w, "SB_radio_ville");
+
+    if (!GTK_IS_TOGGLE_BUTTON(check) ||
+        !GTK_IS_RADIO_BUTTON(radio_iata) ||
+        !GTK_IS_RADIO_BUTTON(radio_ville))
+    {
+        message(w, "Filtres introuvables.");
+        return;
+    }
+
+    int ouverts_uniquement =
+        gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(check));
+
+    ModeRechercheAeroport mode = RECHERCHE_TOUS;
+
+    if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(radio_iata)))
+        mode = RECHERCHE_IATA;
+    else if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(radio_ville)))
+        mode = RECHERCHE_VILLE;
+
+    int r = rechercher_aeroports_filtres(
+        FICHIER, critere, RESULTATS, mode, ouverts_uniquement);
 
     if (r < 0)
     {

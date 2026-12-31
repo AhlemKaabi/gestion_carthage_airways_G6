@@ -162,6 +162,11 @@ create_COMwindowPrincipale (void)
   GtkWidget *SB_button_affecter;
   GtkWidget *SB_button_statistiques;
   GtkWidget *SB_button_rechercher;
+  GtkWidget *SB_check_ouverts;
+  GtkWidget *SB_radio_ville;
+  GSList *SB_radio_ville_group = NULL;
+  GtkWidget *SB_radio_iata;
+  GtkWidget *SB_radio_tous;
   GtkWidget *COMalignmentRetourAeroports;
   GtkWidget *COMboutonSecRetourAeroports;
   GtkWidget *COMlabelOngletGestionAeroports;
@@ -285,6 +290,7 @@ create_COMwindowPrincipale (void)
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_size_request (COMtextLogin, 260, -1);
   gtk_entry_set_max_length (GTK_ENTRY (COMtextLogin), 19);
+  gtk_entry_set_text (GTK_ENTRY (COMtextLogin), "admin");
   gtk_entry_set_invisible_char (GTK_ENTRY (COMtextLogin), 9679);
 
   COMlabelMdp = gtk_label_new ("Mot de passe :");
@@ -304,6 +310,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_size_request (COMtextMdp, 260, -1);
   gtk_entry_set_max_length (GTK_ENTRY (COMtextMdp), 19);
   gtk_entry_set_visibility (GTK_ENTRY (COMtextMdp), FALSE);
+  gtk_entry_set_text (GTK_ENTRY (COMtextMdp), "admin123");
   gtk_entry_set_invisible_char (GTK_ENTRY (COMtextMdp), 9679);
 
   COMlabelErreurConnexion = gtk_label_new ("");
@@ -977,6 +984,37 @@ create_COMwindowPrincipale (void)
   gtk_fixed_put (GTK_FIXED (fixed1), SB_button_rechercher, 784, 88);
   gtk_widget_set_size_request (SB_button_rechercher, 112, 23);
 
+  SB_check_ouverts = gtk_check_button_new_with_mnemonic ("\tA\303\251roports ouverts uniquement");
+  gtk_widget_set_name (SB_check_ouverts, "SB_check_ouverts");
+  gtk_widget_show (SB_check_ouverts);
+  gtk_fixed_put (GTK_FIXED (fixed1), SB_check_ouverts, 424, 128);
+  gtk_widget_set_size_request (SB_check_ouverts, 344, 16);
+
+  SB_radio_ville = gtk_radio_button_new_with_mnemonic (NULL, "\tVille");
+  gtk_widget_set_name (SB_radio_ville, "SB_radio_ville");
+  gtk_widget_show (SB_radio_ville);
+  gtk_fixed_put (GTK_FIXED (fixed1), SB_radio_ville, 424, 216);
+  gtk_widget_set_size_request (SB_radio_ville, 109, 24);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (SB_radio_ville), SB_radio_ville_group);
+  SB_radio_ville_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (SB_radio_ville));
+
+  SB_radio_iata = gtk_radio_button_new_with_mnemonic (NULL, "Code IATA");
+  gtk_widget_set_name (SB_radio_iata, "SB_radio_iata");
+  gtk_widget_show (SB_radio_iata);
+  gtk_fixed_put (GTK_FIXED (fixed1), SB_radio_iata, 424, 184);
+  gtk_widget_set_size_request (SB_radio_iata, 109, 24);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (SB_radio_iata), SB_radio_ville_group);
+  SB_radio_ville_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (SB_radio_iata));
+
+  SB_radio_tous = gtk_radio_button_new_with_mnemonic (NULL, "Tous les crit\303\250res");
+  gtk_widget_set_name (SB_radio_tous, "SB_radio_tous");
+  gtk_widget_show (SB_radio_tous);
+  gtk_fixed_put (GTK_FIXED (fixed1), SB_radio_tous, 424, 152);
+  gtk_widget_set_size_request (SB_radio_tous, 152, 32);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (SB_radio_tous), SB_radio_ville_group);
+  SB_radio_ville_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (SB_radio_tous));
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (SB_radio_tous), TRUE);
+
   COMalignmentRetourAeroports = gtk_alignment_new (0.5, 0.5, 0, 1);
   gtk_widget_set_name (COMalignmentRetourAeroports, "COMalignmentRetourAeroports");
   gtk_widget_show (COMalignmentRetourAeroports);
@@ -1213,6 +1251,10 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_affecter, "SB_button_affecter");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_statistiques, "SB_button_statistiques");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_rechercher, "SB_button_rechercher");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_check_ouverts, "SB_check_ouverts");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_radio_ville, "SB_radio_ville");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_radio_iata, "SB_radio_iata");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_radio_tous, "SB_radio_tous");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourAeroports, "COMalignmentRetourAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourAeroports, "COMboutonSecRetourAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionAeroports, "COMlabelOngletGestionAeroports");
