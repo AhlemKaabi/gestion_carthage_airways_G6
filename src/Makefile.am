@@ -12,7 +12,9 @@ carthage_airways_g6_SOURCES = \
 	support.c support.h \
 	interface.c interface.h \
 	callbacks.c callbacks.h \
-	outils.c outils.h auth.c auth.h ecrans.h commun.h couleurs.h
+	outils.c outils.h auth.c auth.h ecrans.h commun.h couleurs.h \
+	aeroport.c aeroport.h aeroport_ui.c aeroport_ui.h \
+	aeroport_vol.c aeroport_vol.h aeroport_vol_ui.c aeroport_vol_ui.h
 
 carthage_airways_g6_LDADD = @PACKAGE_LIBS@
 
