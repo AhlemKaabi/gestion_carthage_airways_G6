@@ -32,7 +32,15 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMwindowPrincipale;
   GdkPixbuf *COMwindowPrincipale_icon_pixbuf;
   GtkWidget *COMvboxPrincipale;
+  GtkWidget *COMhboxEntete;
   GtkWidget *COMimageEntete;
+  GtkWidget *COMvboxReseaux;
+  GtkWidget *COMboutonFacebook;
+  GtkWidget *COMimageFacebook;
+  GtkWidget *COMboutonInstagram;
+  GtkWidget *COMimageInstagram;
+  GtkWidget *COMboutonLinkedin;
+  GtkWidget *COMimageLinkedin;
   GtkWidget *COMnotebookPrincipal;
   GtkWidget *COMvboxAccueil;
   GtkWidget *COMimageAccueil;
@@ -85,13 +93,6 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMvboxPassagerReservations;
   GtkWidget *COMlabelOngletPassagerReservations;
   GtkWidget *COMvboxPassagerAeroports;
-  GtkWidget *AERvboxPassager;
-  GtkWidget *AERhboxRecherchePass;
-  GtkWidget *AERlabelRecherchePass;
-  GtkWidget *AERentryRecherchePass;
-  GtkWidget *AERboutonRecherchePass;
-  GtkWidget *AERscrolledPass;
-  GtkWidget *AERtreeviewPass;
   GtkWidget *COMlabelOngletPassagerAeroports;
   GtkWidget *COMlabelOngletPassager;
   GtkWidget *COMvboxPersonnel;
@@ -134,48 +135,19 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMlabelOngletGestionAvions;
   GtkWidget *COMvboxGestionAeroports;
   GtkWidget *COMlabelTitreGestionAeroports;
-  GtkWidget *fixed1;
-  GtkWidget *SB_nom_aeroport;
-  GtkWidget *SB_ville;
-  GtkWidget *SB_pays;
-  GtkWidget *SB_Nom_Aeroport;
-  GtkWidget *SB_Ville_Aeroport;
-  GtkWidget *SB_Pays_Aeroport;
-  GtkWidget *SB_Nombre_de_pistes;
-  GtkWidget *SB_Statut;
-  GtkWidget *SB_Capacit___Journaliere;
-  GtkWidget *SB_label_iata;
-  GtkWidget *SB_code_iata;
-  GtkObject *SB_nombre_de_pistes_adj;
-  GtkWidget *SB_nombre_de_pistes;
-  GtkObject *SB_capacite_aeroport_adj;
-  GtkWidget *SB_capacite_aeroport;
-  GtkWidget *SB_statut_aeroport;
-  GtkWidget *SB_label_recherche;
-  GtkWidget *SB_entry_recherche;
-  GtkWidget *SB_scrolled_aeroports;
-  GtkWidget *SB_treeview_aeroports;
-  GtkWidget *SB_button_ajouter;
-  GtkWidget *SB_button_modifier;
-  GtkWidget *SB_button_supprimer;
-  GtkWidget *SB_button_afficher;
-  GtkWidget *SB_button_affecter;
-  GtkWidget *SB_button_statistiques;
-  GtkWidget *SB_button_rechercher;
-  GtkWidget *SB_check_ouverts;
-  GtkWidget *SB_radio_ville;
-  GSList *SB_radio_ville_group = NULL;
-  GtkWidget *SB_radio_iata;
-  GtkWidget *SB_radio_tous;
   GtkWidget *COMalignmentRetourAeroports;
   GtkWidget *COMboutonSecRetourAeroports;
   GtkWidget *COMlabelOngletGestionAeroports;
+  GtkTooltips *tooltips;
+
+  tooltips = gtk_tooltips_new ();
 
   COMwindowPrincipale = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_widget_set_name (COMwindowPrincipale, "COMwindowPrincipale");
+  gtk_widget_set_size_request (COMwindowPrincipale, 1200, 720);
   gtk_window_set_title (GTK_WINDOW (COMwindowPrincipale), "Carthage Airways");
   gtk_window_set_position (GTK_WINDOW (COMwindowPrincipale), GTK_WIN_POS_CENTER);
-  gtk_window_set_default_size (GTK_WINDOW (COMwindowPrincipale), 900, 600);
+  gtk_window_set_default_size (GTK_WINDOW (COMwindowPrincipale), 1200, 720);
   gtk_window_set_resizable (GTK_WINDOW (COMwindowPrincipale), FALSE);
   COMwindowPrincipale_icon_pixbuf = create_pixbuf ("icone_application_48.png");
   if (COMwindowPrincipale_icon_pixbuf)
@@ -189,10 +161,59 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (COMvboxPrincipale);
   gtk_container_add (GTK_CONTAINER (COMwindowPrincipale), COMvboxPrincipale);
 
-  COMimageEntete = create_pixmap (COMwindowPrincipale, "bandeau_entete_900x110.png");
+  COMhboxEntete = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (COMhboxEntete, "COMhboxEntete");
+  gtk_widget_show (COMhboxEntete);
+  gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMhboxEntete, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (COMhboxEntete, -1, 110);
+
+  COMimageEntete = create_pixmap (COMwindowPrincipale, "bandeau_entete_1150x110.png");
   gtk_widget_set_name (COMimageEntete, "COMimageEntete");
   gtk_widget_show (COMimageEntete);
-  gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMimageEntete, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (COMhboxEntete), COMimageEntete, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (COMimageEntete), 0, 0.5);
+
+  COMvboxReseaux = gtk_vbox_new (TRUE, 0);
+  gtk_widget_set_name (COMvboxReseaux, "COMvboxReseaux");
+  gtk_widget_show (COMvboxReseaux);
+  gtk_box_pack_start (GTK_BOX (COMhboxEntete), COMvboxReseaux, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (COMvboxReseaux, 50, -1);
+
+  COMboutonFacebook = gtk_button_new ();
+  gtk_widget_set_name (COMboutonFacebook, "COMboutonFacebook");
+  gtk_widget_show (COMboutonFacebook);
+  gtk_box_pack_start (GTK_BOX (COMvboxReseaux), COMboutonFacebook, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, COMboutonFacebook, "Carthage Airways sur Facebook", NULL);
+  gtk_button_set_focus_on_click (GTK_BUTTON (COMboutonFacebook), FALSE);
+
+  COMimageFacebook = create_pixmap (COMwindowPrincipale, "facebook_24.png");
+  gtk_widget_set_name (COMimageFacebook, "COMimageFacebook");
+  gtk_widget_show (COMimageFacebook);
+  gtk_container_add (GTK_CONTAINER (COMboutonFacebook), COMimageFacebook);
+
+  COMboutonInstagram = gtk_button_new ();
+  gtk_widget_set_name (COMboutonInstagram, "COMboutonInstagram");
+  gtk_widget_show (COMboutonInstagram);
+  gtk_box_pack_start (GTK_BOX (COMvboxReseaux), COMboutonInstagram, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, COMboutonInstagram, "Carthage Airways sur Instagram", NULL);
+  gtk_button_set_focus_on_click (GTK_BUTTON (COMboutonInstagram), FALSE);
+
+  COMimageInstagram = create_pixmap (COMwindowPrincipale, "instagram_24.png");
+  gtk_widget_set_name (COMimageInstagram, "COMimageInstagram");
+  gtk_widget_show (COMimageInstagram);
+  gtk_container_add (GTK_CONTAINER (COMboutonInstagram), COMimageInstagram);
+
+  COMboutonLinkedin = gtk_button_new ();
+  gtk_widget_set_name (COMboutonLinkedin, "COMboutonLinkedin");
+  gtk_widget_show (COMboutonLinkedin);
+  gtk_box_pack_start (GTK_BOX (COMvboxReseaux), COMboutonLinkedin, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, COMboutonLinkedin, "Carthage Airways sur LinkedIn", NULL);
+  gtk_button_set_focus_on_click (GTK_BUTTON (COMboutonLinkedin), FALSE);
+
+  COMimageLinkedin = create_pixmap (COMwindowPrincipale, "linkedin_24.png");
+  gtk_widget_set_name (COMimageLinkedin, "COMimageLinkedin");
+  gtk_widget_show (COMimageLinkedin);
+  gtk_container_add (GTK_CONTAINER (COMboutonLinkedin), COMimageLinkedin);
 
   COMnotebookPrincipal = gtk_notebook_new ();
   gtk_widget_set_name (COMnotebookPrincipal, "COMnotebookPrincipal");
@@ -290,7 +311,6 @@ create_COMwindowPrincipale (void)
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_size_request (COMtextLogin, 260, -1);
   gtk_entry_set_max_length (GTK_ENTRY (COMtextLogin), 19);
-  gtk_entry_set_text (GTK_ENTRY (COMtextLogin), "admin");
   gtk_entry_set_invisible_char (GTK_ENTRY (COMtextLogin), 9679);
 
   COMlabelMdp = gtk_label_new ("Mot de passe :");
@@ -310,7 +330,6 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_size_request (COMtextMdp, 260, -1);
   gtk_entry_set_max_length (GTK_ENTRY (COMtextMdp), 19);
   gtk_entry_set_visibility (GTK_ENTRY (COMtextMdp), FALSE);
-  gtk_entry_set_text (GTK_ENTRY (COMtextMdp), "admin123");
   gtk_entry_set_invisible_char (GTK_ENTRY (COMtextMdp), 9679);
 
   COMlabelErreurConnexion = gtk_label_new ("");
@@ -518,7 +537,7 @@ create_COMwindowPrincipale (void)
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerReservations);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerReservations), 8);
 
-  COMlabelOngletPassagerReservations = gtk_label_new ("A\303\251roport\n");
+  COMlabelOngletPassagerReservations = gtk_label_new ("Mes r\303\251servations");
   gtk_widget_set_name (COMlabelOngletPassagerReservations, "COMlabelOngletPassagerReservations");
   gtk_widget_show (COMlabelOngletPassagerReservations);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (COMnotebookPassager), gtk_notebook_get_nth_page (GTK_NOTEBOOK (COMnotebookPassager), 3), COMlabelOngletPassagerReservations);
@@ -529,47 +548,6 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (COMvboxPassagerAeroports);
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerAeroports);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerAeroports), 8);
-
-  AERvboxPassager = gtk_vbox_new (FALSE, 8);
-  gtk_widget_set_name (AERvboxPassager, "AERvboxPassager");
-  gtk_widget_show (AERvboxPassager);
-  gtk_box_pack_start (GTK_BOX (COMvboxPassagerAeroports), AERvboxPassager, TRUE, TRUE, 0);
-  gtk_container_set_border_width (GTK_CONTAINER (AERvboxPassager), 8);
-
-  AERhboxRecherchePass = gtk_hbox_new (FALSE, 8);
-  gtk_widget_set_name (AERhboxRecherchePass, "AERhboxRecherchePass");
-  gtk_widget_show (AERhboxRecherchePass);
-  gtk_box_pack_start (GTK_BOX (AERvboxPassager), AERhboxRecherchePass, FALSE, FALSE, 0);
-
-  AERlabelRecherchePass = gtk_label_new ("Ville ou code IATA :");
-  gtk_widget_set_name (AERlabelRecherchePass, "AERlabelRecherchePass");
-  gtk_widget_show (AERlabelRecherchePass);
-  gtk_box_pack_start (GTK_BOX (AERhboxRecherchePass), AERlabelRecherchePass, FALSE, FALSE, 0);
-  gtk_misc_set_alignment (GTK_MISC (AERlabelRecherchePass), 0, 0.5);
-
-  AERentryRecherchePass = gtk_entry_new ();
-  gtk_widget_set_name (AERentryRecherchePass, "AERentryRecherchePass");
-  gtk_widget_show (AERentryRecherchePass);
-  gtk_box_pack_start (GTK_BOX (AERhboxRecherchePass), AERentryRecherchePass, TRUE, TRUE, 0);
-  gtk_entry_set_max_length (GTK_ENTRY (AERentryRecherchePass), 40);
-  gtk_entry_set_invisible_char (GTK_ENTRY (AERentryRecherchePass), 8226);
-
-  AERboutonRecherchePass = gtk_button_new_with_mnemonic ("Rechercher");
-  gtk_widget_set_name (AERboutonRecherchePass, "AERboutonRecherchePass");
-  gtk_widget_show (AERboutonRecherchePass);
-  gtk_box_pack_start (GTK_BOX (AERhboxRecherchePass), AERboutonRecherchePass, FALSE, FALSE, 0);
-
-  AERscrolledPass = gtk_scrolled_window_new (NULL, NULL);
-  gtk_widget_set_name (AERscrolledPass, "AERscrolledPass");
-  gtk_widget_show (AERscrolledPass);
-  gtk_box_pack_start (GTK_BOX (AERvboxPassager), AERscrolledPass, TRUE, TRUE, 0);
-  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (AERscrolledPass), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (AERscrolledPass), GTK_SHADOW_IN);
-
-  AERtreeviewPass = gtk_tree_view_new ();
-  gtk_widget_set_name (AERtreeviewPass, "AERtreeviewPass");
-  gtk_widget_show (AERtreeviewPass);
-  gtk_container_add (GTK_CONTAINER (AERscrolledPass), AERtreeviewPass);
 
   COMlabelOngletPassagerAeroports = gtk_label_new ("A\303\251roports");
   gtk_widget_set_name (COMlabelOngletPassagerAeroports, "COMlabelOngletPassagerAeroports");
@@ -817,204 +795,6 @@ create_COMwindowPrincipale (void)
   gtk_box_pack_start (GTK_BOX (COMvboxGestionAeroports), COMlabelTitreGestionAeroports, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionAeroports), GTK_JUSTIFY_CENTER);
 
-  fixed1 = gtk_fixed_new ();
-  gtk_widget_set_name (fixed1, "fixed1");
-  gtk_widget_show (fixed1);
-  gtk_box_pack_start (GTK_BOX (COMvboxGestionAeroports), fixed1, TRUE, TRUE, 0);
-
-  SB_nom_aeroport = gtk_entry_new ();
-  gtk_widget_set_name (SB_nom_aeroport, "SB_nom_aeroport");
-  gtk_widget_show (SB_nom_aeroport);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_nom_aeroport, 176, 8);
-  gtk_widget_set_size_request (SB_nom_aeroport, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_nom_aeroport), 8226);
-
-  SB_ville = gtk_entry_new ();
-  gtk_widget_set_name (SB_ville, "SB_ville");
-  gtk_widget_show (SB_ville);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_ville, 176, 56);
-  gtk_widget_set_size_request (SB_ville, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_ville), 8226);
-
-  SB_pays = gtk_entry_new ();
-  gtk_widget_set_name (SB_pays, "SB_pays");
-  gtk_widget_show (SB_pays);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_pays, 176, 96);
-  gtk_widget_set_size_request (SB_pays, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_pays), 8226);
-
-  SB_Nom_Aeroport = gtk_label_new ("Nom_areoport");
-  gtk_widget_set_name (SB_Nom_Aeroport, "SB_Nom_Aeroport");
-  gtk_widget_show (SB_Nom_Aeroport);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_Nom_Aeroport, 32, 16);
-  gtk_widget_set_size_request (SB_Nom_Aeroport, 144, 24);
-
-  SB_Ville_Aeroport = gtk_label_new ("Ville");
-  gtk_widget_set_name (SB_Ville_Aeroport, "SB_Ville_Aeroport");
-  gtk_widget_show (SB_Ville_Aeroport);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_Ville_Aeroport, 64, 64);
-  gtk_widget_set_size_request (SB_Ville_Aeroport, 72, 16);
-
-  SB_Pays_Aeroport = gtk_label_new ("Pays");
-  gtk_widget_set_name (SB_Pays_Aeroport, "SB_Pays_Aeroport");
-  gtk_widget_show (SB_Pays_Aeroport);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_Pays_Aeroport, 80, 104);
-  gtk_widget_set_size_request (SB_Pays_Aeroport, 41, 17);
-
-  SB_Nombre_de_pistes = gtk_label_new ("Nombre_de_pistes");
-  gtk_widget_set_name (SB_Nombre_de_pistes, "SB_Nombre_de_pistes");
-  gtk_widget_show (SB_Nombre_de_pistes);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_Nombre_de_pistes, 32, 152);
-  gtk_widget_set_size_request (SB_Nombre_de_pistes, 144, 16);
-
-  SB_Statut = gtk_label_new ("Statut");
-  gtk_widget_set_name (SB_Statut, "SB_Statut");
-  gtk_widget_show (SB_Statut);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_Statut, 72, 192);
-  gtk_widget_set_size_request (SB_Statut, 41, 17);
-
-  SB_Capacit___Journaliere = gtk_label_new ("Capacite_journali\303\251re");
-  gtk_widget_set_name (SB_Capacit___Journaliere, "SB_Capacit___Journaliere");
-  gtk_widget_show (SB_Capacit___Journaliere);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_Capacit___Journaliere, 8, 232);
-  gtk_widget_set_size_request (SB_Capacit___Journaliere, 168, 32);
-
-  SB_label_iata = gtk_label_new ("Code IATA");
-  gtk_widget_set_name (SB_label_iata, "SB_label_iata");
-  gtk_widget_show (SB_label_iata);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_label_iata, 480, 16);
-  gtk_widget_set_size_request (SB_label_iata, 104, 16);
-
-  SB_code_iata = gtk_entry_new ();
-  gtk_widget_set_name (SB_code_iata, "SB_code_iata");
-  gtk_widget_show (SB_code_iata);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_code_iata, 608, 8);
-  gtk_widget_set_size_request (SB_code_iata, 160, 27);
-  gtk_entry_set_max_length (GTK_ENTRY (SB_code_iata), 3);
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_code_iata), 9679);
-
-  SB_nombre_de_pistes_adj = gtk_adjustment_new (1, 1, 100, 1, 10, 10);
-  SB_nombre_de_pistes = gtk_spin_button_new (GTK_ADJUSTMENT (SB_nombre_de_pistes_adj), 1, 0);
-  gtk_widget_set_name (SB_nombre_de_pistes, "SB_nombre_de_pistes");
-  gtk_widget_show (SB_nombre_de_pistes);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_nombre_de_pistes, 200, 144);
-  gtk_widget_set_size_request (SB_nombre_de_pistes, 60, 27);
-  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_nombre_de_pistes), TRUE);
-
-  SB_capacite_aeroport_adj = gtk_adjustment_new (1, 1, 100000, 1, 10, 10);
-  SB_capacite_aeroport = gtk_spin_button_new (GTK_ADJUSTMENT (SB_capacite_aeroport_adj), 1, 0);
-  gtk_widget_set_name (SB_capacite_aeroport, "SB_capacite_aeroport");
-  gtk_widget_show (SB_capacite_aeroport);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_capacite_aeroport, 216, 232);
-  gtk_widget_set_size_request (SB_capacite_aeroport, 60, 27);
-  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_capacite_aeroport), TRUE);
-
-  SB_statut_aeroport = gtk_combo_box_new_text ();
-  gtk_widget_set_name (SB_statut_aeroport, "SB_statut_aeroport");
-  gtk_widget_show (SB_statut_aeroport);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_statut_aeroport, 208, 192);
-  gtk_widget_set_size_request (SB_statut_aeroport, 33, 31);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (SB_statut_aeroport), "Ouvert");
-  gtk_combo_box_append_text (GTK_COMBO_BOX (SB_statut_aeroport), "Ferm\303\251");
-
-  SB_label_recherche = gtk_label_new ("Rechercher un a\303\251roport");
-  gtk_widget_set_name (SB_label_recherche, "SB_label_recherche");
-  gtk_widget_show (SB_label_recherche);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_label_recherche, 424, 88);
-  gtk_widget_set_size_request (SB_label_recherche, 176, 24);
-
-  SB_entry_recherche = gtk_entry_new ();
-  gtk_widget_set_name (SB_entry_recherche, "SB_entry_recherche");
-  gtk_widget_show (SB_entry_recherche);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_entry_recherche, 608, 88);
-  gtk_widget_set_size_request (SB_entry_recherche, 160, 27);
-  gtk_entry_set_max_length (GTK_ENTRY (SB_entry_recherche), 99);
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_entry_recherche), 9679);
-
-  SB_scrolled_aeroports = gtk_scrolled_window_new (NULL, NULL);
-  gtk_widget_set_name (SB_scrolled_aeroports, "SB_scrolled_aeroports");
-  gtk_widget_show (SB_scrolled_aeroports);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_scrolled_aeroports, 696, 160);
-  gtk_widget_set_size_request (SB_scrolled_aeroports, 380, 180);
-
-  SB_treeview_aeroports = gtk_tree_view_new ();
-  gtk_widget_set_name (SB_treeview_aeroports, "SB_treeview_aeroports");
-  gtk_widget_show (SB_treeview_aeroports);
-  gtk_container_add (GTK_CONTAINER (SB_scrolled_aeroports), SB_treeview_aeroports);
-
-  SB_button_ajouter = gtk_button_new_with_mnemonic ("ajouter");
-  gtk_widget_set_name (SB_button_ajouter, "SB_button_ajouter");
-  gtk_widget_show (SB_button_ajouter);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_button_ajouter, 184, 288);
-  gtk_widget_set_size_request (SB_button_ajouter, 136, 21);
-
-  SB_button_modifier = gtk_button_new_with_mnemonic ("modifier");
-  gtk_widget_set_name (SB_button_modifier, "SB_button_modifier");
-  gtk_widget_show (SB_button_modifier);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_button_modifier, 80, 288);
-  gtk_widget_set_size_request (SB_button_modifier, 96, 24);
-
-  SB_button_supprimer = gtk_button_new_with_mnemonic ("supprimer");
-  gtk_widget_set_name (SB_button_supprimer, "SB_button_supprimer");
-  gtk_widget_show (SB_button_supprimer);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_button_supprimer, 352, 288);
-  gtk_widget_set_size_request (SB_button_supprimer, 112, 24);
-
-  SB_button_afficher = gtk_button_new_with_mnemonic ("Afficher tout");
-  gtk_widget_set_name (SB_button_afficher, "SB_button_afficher");
-  gtk_widget_show (SB_button_afficher);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_button_afficher, 624, 360);
-  gtk_widget_set_size_request (SB_button_afficher, 120, 31);
-
-  SB_button_affecter = gtk_button_new_with_mnemonic ("Affecter \303\240 un vol");
-  gtk_widget_set_name (SB_button_affecter, "SB_button_affecter");
-  gtk_widget_show (SB_button_affecter);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_button_affecter, 768, 360);
-  gtk_widget_set_size_request (SB_button_affecter, 152, 31);
-
-  SB_button_statistiques = gtk_button_new_with_mnemonic ("Statistiques");
-  gtk_widget_set_name (SB_button_statistiques, "SB_button_statistiques");
-  gtk_widget_show (SB_button_statistiques);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_button_statistiques, 944, 360);
-  gtk_widget_set_size_request (SB_button_statistiques, 112, 31);
-
-  SB_button_rechercher = gtk_button_new_with_mnemonic ("Rechercher");
-  gtk_widget_set_name (SB_button_rechercher, "SB_button_rechercher");
-  gtk_widget_show (SB_button_rechercher);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_button_rechercher, 784, 88);
-  gtk_widget_set_size_request (SB_button_rechercher, 112, 23);
-
-  SB_check_ouverts = gtk_check_button_new_with_mnemonic ("\tA\303\251roports ouverts uniquement");
-  gtk_widget_set_name (SB_check_ouverts, "SB_check_ouverts");
-  gtk_widget_show (SB_check_ouverts);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_check_ouverts, 424, 128);
-  gtk_widget_set_size_request (SB_check_ouverts, 344, 16);
-
-  SB_radio_ville = gtk_radio_button_new_with_mnemonic (NULL, "\tVille");
-  gtk_widget_set_name (SB_radio_ville, "SB_radio_ville");
-  gtk_widget_show (SB_radio_ville);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_radio_ville, 424, 216);
-  gtk_widget_set_size_request (SB_radio_ville, 109, 24);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (SB_radio_ville), SB_radio_ville_group);
-  SB_radio_ville_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (SB_radio_ville));
-
-  SB_radio_iata = gtk_radio_button_new_with_mnemonic (NULL, "Code IATA");
-  gtk_widget_set_name (SB_radio_iata, "SB_radio_iata");
-  gtk_widget_show (SB_radio_iata);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_radio_iata, 424, 184);
-  gtk_widget_set_size_request (SB_radio_iata, 109, 24);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (SB_radio_iata), SB_radio_ville_group);
-  SB_radio_ville_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (SB_radio_iata));
-
-  SB_radio_tous = gtk_radio_button_new_with_mnemonic (NULL, "Tous les crit\303\250res");
-  gtk_widget_set_name (SB_radio_tous, "SB_radio_tous");
-  gtk_widget_show (SB_radio_tous);
-  gtk_fixed_put (GTK_FIXED (fixed1), SB_radio_tous, 424, 152);
-  gtk_widget_set_size_request (SB_radio_tous, 152, 32);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (SB_radio_tous), SB_radio_ville_group);
-  SB_radio_ville_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (SB_radio_tous));
-  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (SB_radio_tous), TRUE);
-
   COMalignmentRetourAeroports = gtk_alignment_new (0.5, 0.5, 0, 1);
   gtk_widget_set_name (COMalignmentRetourAeroports, "COMalignmentRetourAeroports");
   gtk_widget_show (COMalignmentRetourAeroports);
@@ -1034,6 +814,15 @@ create_COMwindowPrincipale (void)
 
   g_signal_connect ((gpointer) COMwindowPrincipale, "destroy",
                     G_CALLBACK (on_COMwindowPrincipale_destroy),
+                    NULL);
+  g_signal_connect ((gpointer) COMboutonFacebook, "clicked",
+                    G_CALLBACK (on_COMboutonFacebook_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) COMboutonInstagram, "clicked",
+                    G_CALLBACK (on_COMboutonInstagram_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) COMboutonLinkedin, "clicked",
+                    G_CALLBACK (on_COMboutonLinkedin_clicked),
                     NULL);
   g_signal_connect ((gpointer) COMboutonAccConnexion, "clicked",
                     G_CALLBACK (on_COMboutonAccConnexion_clicked),
@@ -1071,9 +860,6 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPassager, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
-  g_signal_connect ((gpointer) AERboutonRecherchePass, "clicked",
-                    G_CALLBACK (on_AERboutonRecherchePass_clicked),
-                    NULL);
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
@@ -1092,30 +878,6 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecRetourAvions, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
                     NULL);
-  g_signal_connect ((gpointer) SB_treeview_aeroports, "cursor_changed",
-                    G_CALLBACK (on_SB_treeview_aeroports_cursor_changed),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_ajouter, "clicked",
-                    G_CALLBACK (on_SB_button_ajouter_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_modifier, "clicked",
-                    G_CALLBACK (on_SB_button_modifier_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_supprimer, "clicked",
-                    G_CALLBACK (on_SB_button_supprimer_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_afficher, "clicked",
-                    G_CALLBACK (on_SB_button_afficher_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_affecter, "clicked",
-                    G_CALLBACK (on_SB_button_affecter_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_statistiques, "clicked",
-                    G_CALLBACK (on_SB_button_statistiques_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_rechercher, "clicked",
-                    G_CALLBACK (on_SB_button_rechercher_clicked),
-                    NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourAeroports, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
                     NULL);
@@ -1123,7 +885,15 @@ create_COMwindowPrincipale (void)
   /* Store pointers to all widgets, for use by lookup_widget(). */
   GLADE_HOOKUP_OBJECT_NO_REF (COMwindowPrincipale, COMwindowPrincipale, "COMwindowPrincipale");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPrincipale, "COMvboxPrincipale");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMhboxEntete, "COMhboxEntete");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageEntete, "COMimageEntete");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxReseaux, "COMvboxReseaux");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonFacebook, "COMboutonFacebook");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageFacebook, "COMimageFacebook");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonInstagram, "COMboutonInstagram");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageInstagram, "COMimageInstagram");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonLinkedin, "COMboutonLinkedin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageLinkedin, "COMimageLinkedin");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMnotebookPrincipal, "COMnotebookPrincipal");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxAccueil, "COMvboxAccueil");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageAccueil, "COMimageAccueil");
@@ -1176,13 +946,6 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerReservations, "COMvboxPassagerReservations");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerReservations, "COMlabelOngletPassagerReservations");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerAeroports, "COMvboxPassagerAeroports");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AERvboxPassager, "AERvboxPassager");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AERhboxRecherchePass, "AERhboxRecherchePass");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AERlabelRecherchePass, "AERlabelRecherchePass");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AERentryRecherchePass, "AERentryRecherchePass");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AERboutonRecherchePass, "AERboutonRecherchePass");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AERscrolledPass, "AERscrolledPass");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AERtreeviewPass, "AERtreeviewPass");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerAeroports, "COMlabelOngletPassagerAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassager, "COMlabelOngletPassager");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPersonnel, "COMvboxPersonnel");
@@ -1225,269 +988,11 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionAvions, "COMlabelOngletGestionAvions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionAeroports, "COMvboxGestionAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionAeroports, "COMlabelTitreGestionAeroports");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, fixed1, "fixed1");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_nom_aeroport, "SB_nom_aeroport");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_ville, "SB_ville");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_pays, "SB_pays");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_Nom_Aeroport, "SB_Nom_Aeroport");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_Ville_Aeroport, "SB_Ville_Aeroport");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_Pays_Aeroport, "SB_Pays_Aeroport");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_Nombre_de_pistes, "SB_Nombre_de_pistes");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_Statut, "SB_Statut");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_Capacit___Journaliere, "SB_Capacit___Journaliere");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_label_iata, "SB_label_iata");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_code_iata, "SB_code_iata");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_nombre_de_pistes, "SB_nombre_de_pistes");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_capacite_aeroport, "SB_capacite_aeroport");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_statut_aeroport, "SB_statut_aeroport");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_label_recherche, "SB_label_recherche");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_entry_recherche, "SB_entry_recherche");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_scrolled_aeroports, "SB_scrolled_aeroports");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_treeview_aeroports, "SB_treeview_aeroports");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_ajouter, "SB_button_ajouter");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_modifier, "SB_button_modifier");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_supprimer, "SB_button_supprimer");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_afficher, "SB_button_afficher");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_affecter, "SB_button_affecter");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_statistiques, "SB_button_statistiques");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_button_rechercher, "SB_button_rechercher");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_check_ouverts, "SB_check_ouverts");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_radio_ville, "SB_radio_ville");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_radio_iata, "SB_radio_iata");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_radio_tous, "SB_radio_tous");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourAeroports, "COMalignmentRetourAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourAeroports, "COMboutonSecRetourAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionAeroports, "COMlabelOngletGestionAeroports");
+  GLADE_HOOKUP_OBJECT_NO_REF (COMwindowPrincipale, tooltips, "tooltips");
 
   return COMwindowPrincipale;
-}
-
-GtkWidget*
-create_SBwindowAffectation (void)
-{
-  GtkWidget *SBwindowAffectation;
-  GtkWidget *SBfixedAffectation;
-  GtkWidget *fixed3;
-  GtkWidget *SBlabelTitreAffectation;
-  GtkWidget *SBlabelVol;
-  GtkWidget *SBlabelArrivee;
-  GtkWidget *SBlabelDepart;
-  GtkWidget *SB_combo_depart;
-  GtkWidget *SB_combo_arrivee;
-  GtkWidget *SB_combo_vol;
-  GtkWidget *SB_button_confirmer_affectation;
-  GtkWidget *SB_button_annuler_affectation;
-
-  SBwindowAffectation = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-  gtk_widget_set_name (SBwindowAffectation, "SBwindowAffectation");
-  gtk_window_set_title (GTK_WINDOW (SBwindowAffectation), "Affectation des a\303\251roports");
-
-  SBfixedAffectation = gtk_fixed_new ();
-  gtk_widget_set_name (SBfixedAffectation, "SBfixedAffectation");
-  gtk_widget_show (SBfixedAffectation);
-  gtk_container_add (GTK_CONTAINER (SBwindowAffectation), SBfixedAffectation);
-
-  fixed3 = gtk_fixed_new ();
-  gtk_widget_set_name (fixed3, "fixed3");
-  gtk_widget_show (fixed3);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), fixed3, 232, 160);
-  gtk_widget_set_size_request (fixed3, 50, 50);
-
-  SBlabelTitreAffectation = gtk_label_new ("Affectation des a\303\251roports \303\240 un vol");
-  gtk_widget_set_name (SBlabelTitreAffectation, "SBlabelTitreAffectation");
-  gtk_widget_show (SBlabelTitreAffectation);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SBlabelTitreAffectation, 40, 32);
-  gtk_widget_set_size_request (SBlabelTitreAffectation, 496, 24);
-
-  SBlabelVol = gtk_label_new ("Vol");
-  gtk_widget_set_name (SBlabelVol, "SBlabelVol");
-  gtk_widget_show (SBlabelVol);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SBlabelVol, 48, 112);
-  gtk_widget_set_size_request (SBlabelVol, 40, 17);
-
-  SBlabelArrivee = gtk_label_new ("A\303\251roport d'arriv\303\251e");
-  gtk_widget_set_name (SBlabelArrivee, "SBlabelArrivee");
-  gtk_widget_show (SBlabelArrivee);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SBlabelArrivee, 40, 200);
-  gtk_widget_set_size_request (SBlabelArrivee, 144, 16);
-
-  SBlabelDepart = gtk_label_new ("A\303\251roport de d\303\251part");
-  gtk_widget_set_name (SBlabelDepart, "SBlabelDepart");
-  gtk_widget_show (SBlabelDepart);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SBlabelDepart, 40, 152);
-  gtk_widget_set_size_request (SBlabelDepart, 152, 16);
-
-  SB_combo_depart = gtk_combo_box_new_text ();
-  gtk_widget_set_name (SB_combo_depart, "SB_combo_depart");
-  gtk_widget_show (SB_combo_depart);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SB_combo_depart, 304, 144);
-  gtk_widget_set_size_request (SB_combo_depart, 200, 30);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (SB_combo_depart), "S\303\251lectionner un d\303\251part");
-
-  SB_combo_arrivee = gtk_combo_box_new_text ();
-  gtk_widget_set_name (SB_combo_arrivee, "SB_combo_arrivee");
-  gtk_widget_show (SB_combo_arrivee);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SB_combo_arrivee, 296, 200);
-  gtk_widget_set_size_request (SB_combo_arrivee, 200, 30);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (SB_combo_arrivee), "S\303\251lectionner une arriv\303\251e");
-
-  SB_combo_vol = gtk_combo_box_new_text ();
-  gtk_widget_set_name (SB_combo_vol, "SB_combo_vol");
-  gtk_widget_show (SB_combo_vol);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SB_combo_vol, 296, 96);
-  gtk_widget_set_size_request (SB_combo_vol, 200, 30);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (SB_combo_vol), "S\303\251lectionner un vol");
-
-  SB_button_confirmer_affectation = gtk_button_new_with_mnemonic ("Confirmer");
-  gtk_widget_set_name (SB_button_confirmer_affectation, "SB_button_confirmer_affectation");
-  gtk_widget_show (SB_button_confirmer_affectation);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SB_button_confirmer_affectation, 352, 296);
-  gtk_widget_set_size_request (SB_button_confirmer_affectation, 130, 35);
-
-  SB_button_annuler_affectation = gtk_button_new_with_mnemonic ("Annuler");
-  gtk_widget_set_name (SB_button_annuler_affectation, "SB_button_annuler_affectation");
-  gtk_widget_show (SB_button_annuler_affectation);
-  gtk_fixed_put (GTK_FIXED (SBfixedAffectation), SB_button_annuler_affectation, 136, 296);
-  gtk_widget_set_size_request (SB_button_annuler_affectation, 130, 35);
-
-  g_signal_connect ((gpointer) SB_button_confirmer_affectation, "clicked",
-                    G_CALLBACK (on_SB_button_confirmer_affectation_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_annuler_affectation, "clicked",
-                    G_CALLBACK (on_SB_button_annuler_affectation_clicked),
-                    NULL);
-
-  /* Store pointers to all widgets, for use by lookup_widget(). */
-  GLADE_HOOKUP_OBJECT_NO_REF (SBwindowAffectation, SBwindowAffectation, "SBwindowAffectation");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SBfixedAffectation, "SBfixedAffectation");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, fixed3, "fixed3");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SBlabelTitreAffectation, "SBlabelTitreAffectation");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SBlabelVol, "SBlabelVol");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SBlabelArrivee, "SBlabelArrivee");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SBlabelDepart, "SBlabelDepart");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SB_combo_depart, "SB_combo_depart");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SB_combo_arrivee, "SB_combo_arrivee");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SB_combo_vol, "SB_combo_vol");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SB_button_confirmer_affectation, "SB_button_confirmer_affectation");
-  GLADE_HOOKUP_OBJECT (SBwindowAffectation, SB_button_annuler_affectation, "SB_button_annuler_affectation");
-
-  return SBwindowAffectation;
-}
-
-GtkWidget*
-create_SBwindowStatistiques (void)
-{
-  GtkWidget *SBwindowStatistiques;
-  GtkWidget *SBfixedStatistiques;
-  GtkWidget *SBlabelTitreStatistiques;
-  GtkWidget *SBlabelDateDebut;
-  GtkWidget *SBlabelDateFin;
-  GtkWidget *SB_entry_date_debut;
-  GtkWidget *SB_entry_date_fin;
-  GtkWidget *SB_button_calculer_statistiques;
-  GtkWidget *SB_scrolled_statistiques;
-  GtkWidget *SB_treeview_statistiques;
-  GtkWidget *SB_label_total_vols;
-  GtkWidget *SB_button_fermer_statistiques;
-
-  SBwindowStatistiques = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-  gtk_widget_set_name (SBwindowStatistiques, "SBwindowStatistiques");
-  gtk_window_set_title (GTK_WINDOW (SBwindowStatistiques), "Statistiques des a\303\251roports");
-  gtk_window_set_modal (GTK_WINDOW (SBwindowStatistiques), TRUE);
-  gtk_window_set_default_size (GTK_WINDOW (SBwindowStatistiques), 700, 450);
-
-  SBfixedStatistiques = gtk_fixed_new ();
-  gtk_widget_set_name (SBfixedStatistiques, "SBfixedStatistiques");
-  gtk_widget_show (SBfixedStatistiques);
-  gtk_container_add (GTK_CONTAINER (SBwindowStatistiques), SBfixedStatistiques);
-
-  SBlabelTitreStatistiques = gtk_label_new ("Statistiques des a\303\251roports");
-  gtk_widget_set_name (SBlabelTitreStatistiques, "SBlabelTitreStatistiques");
-  gtk_widget_show (SBlabelTitreStatistiques);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SBlabelTitreStatistiques, 8, 8);
-  gtk_widget_set_size_request (SBlabelTitreStatistiques, 360, 25);
-
-  SBlabelDateDebut = gtk_label_new ("Date de d\303\251but");
-  gtk_widget_set_name (SBlabelDateDebut, "SBlabelDateDebut");
-  gtk_widget_show (SBlabelDateDebut);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SBlabelDateDebut, 8, 72);
-  gtk_widget_set_size_request (SBlabelDateDebut, 128, 17);
-
-  SBlabelDateFin = gtk_label_new ("Date de fin");
-  gtk_widget_set_name (SBlabelDateFin, "SBlabelDateFin");
-  gtk_widget_show (SBlabelDateFin);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SBlabelDateFin, 304, 73);
-  gtk_widget_set_size_request (SBlabelDateFin, 120, 16);
-
-  SB_entry_date_debut = gtk_entry_new ();
-  gtk_widget_set_name (SB_entry_date_debut, "SB_entry_date_debut");
-  gtk_widget_show (SB_entry_date_debut);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SB_entry_date_debut, 136, 64);
-  gtk_widget_set_size_request (SB_entry_date_debut, 140, 30);
-  gtk_entry_set_max_length (GTK_ENTRY (SB_entry_date_debut), 11);
-  gtk_entry_set_text (GTK_ENTRY (SB_entry_date_debut), "2026-12-01");
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_entry_date_debut), 9679);
-
-  SB_entry_date_fin = gtk_entry_new ();
-  gtk_widget_set_name (SB_entry_date_fin, "SB_entry_date_fin");
-  gtk_widget_show (SB_entry_date_fin);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SB_entry_date_fin, 424, 64);
-  gtk_widget_set_size_request (SB_entry_date_fin, 140, 30);
-  gtk_entry_set_max_length (GTK_ENTRY (SB_entry_date_fin), 11);
-  gtk_entry_set_text (GTK_ENTRY (SB_entry_date_fin), "2026-12-31");
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_entry_date_fin), 9679);
-
-  SB_button_calculer_statistiques = gtk_button_new_with_mnemonic ("Calculer les statistiques");
-  gtk_widget_set_name (SB_button_calculer_statistiques, "SB_button_calculer_statistiques");
-  gtk_widget_show (SB_button_calculer_statistiques);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SB_button_calculer_statistiques, 296, 144);
-  gtk_widget_set_size_request (SB_button_calculer_statistiques, 200, 35);
-
-  SB_scrolled_statistiques = gtk_scrolled_window_new (NULL, NULL);
-  gtk_widget_set_name (SB_scrolled_statistiques, "SB_scrolled_statistiques");
-  gtk_widget_show (SB_scrolled_statistiques);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SB_scrolled_statistiques, 30, 210);
-  gtk_widget_set_size_request (SB_scrolled_statistiques, 626, 182);
-
-  SB_treeview_statistiques = gtk_tree_view_new ();
-  gtk_widget_set_name (SB_treeview_statistiques, "SB_treeview_statistiques");
-  gtk_widget_show (SB_treeview_statistiques);
-  gtk_container_add (GTK_CONTAINER (SB_scrolled_statistiques), SB_treeview_statistiques);
-  gtk_widget_set_size_request (SB_treeview_statistiques, 620, 180);
-
-  SB_label_total_vols = gtk_label_new ("Total des vols affect\303\251s : 0");
-  gtk_widget_set_name (SB_label_total_vols, "SB_label_total_vols");
-  gtk_widget_show (SB_label_total_vols);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SB_label_total_vols, 224, 448);
-  gtk_widget_set_size_request (SB_label_total_vols, 248, 17);
-
-  SB_button_fermer_statistiques = gtk_button_new_with_mnemonic ("Fermer");
-  gtk_widget_set_name (SB_button_fermer_statistiques, "SB_button_fermer_statistiques");
-  gtk_widget_show (SB_button_fermer_statistiques);
-  gtk_fixed_put (GTK_FIXED (SBfixedStatistiques), SB_button_fermer_statistiques, 560, 504);
-  gtk_widget_set_size_request (SB_button_fermer_statistiques, 76, 31);
-
-  g_signal_connect ((gpointer) SB_button_calculer_statistiques, "clicked",
-                    G_CALLBACK (on_SB_button_calculer_statistiques_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) SB_button_fermer_statistiques, "clicked",
-                    G_CALLBACK (on_SB_button_fermer_statistiques_clicked),
-                    NULL);
-
-  /* Store pointers to all widgets, for use by lookup_widget(). */
-  GLADE_HOOKUP_OBJECT_NO_REF (SBwindowStatistiques, SBwindowStatistiques, "SBwindowStatistiques");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SBfixedStatistiques, "SBfixedStatistiques");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SBlabelTitreStatistiques, "SBlabelTitreStatistiques");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SBlabelDateDebut, "SBlabelDateDebut");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SBlabelDateFin, "SBlabelDateFin");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SB_entry_date_debut, "SB_entry_date_debut");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SB_entry_date_fin, "SB_entry_date_fin");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SB_button_calculer_statistiques, "SB_button_calculer_statistiques");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SB_scrolled_statistiques, "SB_scrolled_statistiques");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SB_treeview_statistiques, "SB_treeview_statistiques");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SB_label_total_vols, "SB_label_total_vols");
-  GLADE_HOOKUP_OBJECT (SBwindowStatistiques, SB_button_fermer_statistiques, "SB_button_fermer_statistiques");
-
-  return SBwindowStatistiques;
 }
 

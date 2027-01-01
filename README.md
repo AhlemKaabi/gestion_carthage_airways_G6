@@ -158,3 +158,5 @@ git merge main
 4. Ne pas toucher aux widgets `COM…` ni aux fichiers communs sans en parler au groupe.
 5. Pas d'accents ni d'espaces dans les noms de fichiers et de widgets.
 6. `make` puis `./carthage_app` depuis `src/`, jamais ailleurs.
+
+Icones des reseaux sociaux : Font Awesome Free (CC BY 4.0)
