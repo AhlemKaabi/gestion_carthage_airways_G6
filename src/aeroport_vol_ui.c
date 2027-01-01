@@ -6,6 +6,7 @@
 #include "aeroport.h"
 #include "aeroport_vol.h"
 #include "aeroport_vol_ui.h"
+#include "outils.h"
 
 static void message_vol(GtkWidget *w, const char *texte)
 {
@@ -77,28 +78,19 @@ static gchar *selection_combo(GtkWidget *combo)
 
 void sb_ouvrir_affectation(GtkWidget *w)
 {
-    GtkWidget *fenetre, *vol, *depart, *arrivee;
+    GtkWidget *vol, *depart, *arrivee;
     GtkListStore *sv, *sd, *sa;
     FILE *f;
     Aeroport a;
     char ligne[128], id[20], date[11], texte[150];
 
-    fenetre = create_SBwindowAffectation();
-
-    gtk_window_set_transient_for(
-        GTK_WINDOW(fenetre),
-        GTK_WINDOW(gtk_widget_get_toplevel(w)));
-
-    gtk_window_set_modal(GTK_WINDOW(fenetre), TRUE);
-
-    vol = lookup_widget(fenetre, "SB_combo_vol");
-    depart = lookup_widget(fenetre, "SB_combo_depart");
-    arrivee = lookup_widget(fenetre, "SB_combo_arrivee");
+    vol = lookup_widget(w, "SB_combo_vol");
+    depart = lookup_widget(w, "SB_combo_depart");
+    arrivee = lookup_widget(w, "SB_combo_arrivee");
 
     if (!vol || !depart || !arrivee)
     {
         message_vol(w, "ComboBox introuvable.");
-        gtk_widget_destroy(fenetre);
         return;
     }
 
@@ -147,7 +139,7 @@ void sb_ouvrir_affectation(GtkWidget *w)
     g_object_unref(sd);
     g_object_unref(sa);
 
-    gtk_widget_show(fenetre);
+    changer_onglet(w, "SBnotebookAeroports", 1);
 }
 
 void sb_confirmer_affectation(GtkWidget *w)
@@ -196,7 +188,7 @@ void sb_confirmer_affectation(GtkWidget *w)
 
 void sb_fermer_fenetre(GtkWidget *w)
 {
-    gtk_widget_destroy(gtk_widget_get_toplevel(w));
+    changer_onglet(w, "SBnotebookAeroports", 0);
 }
 
 /* Verifier le format et la validite d'une date */
@@ -233,30 +225,18 @@ static int date_valide(const char *date)
 /* Ouvrir la fenetre des statistiques */
 void sb_ouvrir_statistiques(GtkWidget *w)
 {
-    GtkWidget *fenetre, *tree;
+    GtkWidget *tree;
     GList *colonnes, *p;
     const char *titres[] = {
         "IATA", "Aeroport", "Departs", "Arrivees"
     };
     int i;
 
-    fenetre = create_SBwindowStatistiques();
-
-    gtk_window_set_transient_for(
-        GTK_WINDOW(fenetre),
-        GTK_WINDOW(gtk_widget_get_toplevel(w)));
-
-    gtk_window_set_modal(GTK_WINDOW(fenetre), TRUE);
-
-    gtk_window_set_position(GTK_WINDOW(fenetre),
-                            GTK_WIN_POS_CENTER_ON_PARENT);
-
-    tree = lookup_widget(fenetre, "SB_treeview_statistiques");
+    tree = lookup_widget(w, "SB_treeview_statistiques");
 
     if (!GTK_IS_TREE_VIEW(tree))
     {
         message_vol(w, "Tableau statistique introuvable.");
-        gtk_widget_destroy(fenetre);
         return;
     }
 
@@ -278,8 +258,8 @@ void sb_ouvrir_statistiques(GtkWidget *w)
 
     gtk_tree_view_set_headers_visible(GTK_TREE_VIEW(tree), TRUE);
 
-    gtk_widget_show(fenetre);
-    sb_calculer_statistiques(fenetre);
+    changer_onglet(w, "SBnotebookAeroports", 2);
+    sb_calculer_statistiques(w);
 }
 
 /* Calculer et afficher les statistiques */

@@ -3,5 +3,3 @@
  */
 
 GtkWidget* create_COMwindowPrincipale (void);
-GtkWidget* create_SBwindowAffectation (void);
-GtkWidget* create_SBwindowStatistiques (void);

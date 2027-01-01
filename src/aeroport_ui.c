@@ -315,8 +315,12 @@ void sb_supprimer(GtkWidget *w)
         GTK_WINDOW(fenetre),
         GTK_DIALOG_MODAL,
         GTK_MESSAGE_QUESTION,
-        GTK_BUTTONS_YES_NO,
+        GTK_BUTTONS_NONE,
         "Supprimer l'aeroport %s ?", code);
+
+    gtk_dialog_add_buttons(GTK_DIALOG(dialogue),
+        "Non", GTK_RESPONSE_NO,
+        "Oui", GTK_RESPONSE_YES, NULL);
 
     int choix = gtk_dialog_run(GTK_DIALOG(dialogue));
     gtk_widget_destroy(dialogue);
