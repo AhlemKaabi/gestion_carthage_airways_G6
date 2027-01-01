@@ -9,8 +9,10 @@
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
   <property name="window_position">GTK_WIN_POS_CENTER</property>
   <property name="modal">False</property>
-  <property name="default_width">900</property>
-  <property name="default_height">600</property>
+  <property name="width_request">1200</property>
+  <property name="height_request">720</property>
+  <property name="default_width">1200</property>
+  <property name="default_height">720</property>
   <property name="resizable">False</property>
   <property name="destroy_with_parent">False</property>
   <property name="icon">icone_application_48.png</property>
@@ -30,13 +32,122 @@
       <property name="spacing">0</property>
 
       <child>
-	<widget class="GtkImage" id="COMimageEntete">
+	<widget class="GtkHBox" id="COMhboxEntete">
 	  <property name="visible">True</property>
-	  <property name="pixbuf">bandeau_entete_900x110.png</property>
-	  <property name="xalign">0.5</property>
-	  <property name="yalign">0.5</property>
-	  <property name="xpad">0</property>
-	  <property name="ypad">0</property>
+	  <property name="height_request">110</property>
+	  <property name="homogeneous">False</property>
+	  <property name="spacing">0</property>
+
+	  <child>
+	    <widget class="GtkImage" id="COMimageEntete">
+	      <property name="visible">True</property>
+	      <property name="pixbuf">bandeau_entete_1150x110.png</property>
+	      <property name="xalign">0</property>
+	      <property name="yalign">0.5</property>
+	      <property name="xpad">0</property>
+	      <property name="ypad">0</property>
+	    </widget>
+	    <packing>
+	      <property name="padding">0</property>
+	      <property name="expand">True</property>
+	      <property name="fill">True</property>
+	    </packing>
+	  </child>
+
+	  <child>
+	    <widget class="GtkVBox" id="COMvboxReseaux">
+	      <property name="visible">True</property>
+	      <property name="width_request">50</property>
+	      <property name="homogeneous">True</property>
+	      <property name="spacing">0</property>
+
+		  <child>
+		    <widget class="GtkButton" id="COMboutonFacebook">
+		      <property name="visible">True</property>
+		      <property name="tooltip" translatable="yes">Carthage Airways sur Facebook</property>
+		      <property name="can_focus">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">False</property>
+		      <signal name="clicked" handler="on_COMboutonFacebook_clicked" last_modification_time="Fri, 01 Jan 2027 12:00:00 GMT"/>
+
+		      <child>
+			<widget class="GtkImage" id="COMimageFacebook">
+			  <property name="visible">True</property>
+			  <property name="pixbuf">facebook_24.png</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">True</property>
+		      <property name="fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkButton" id="COMboutonInstagram">
+		      <property name="visible">True</property>
+		      <property name="tooltip" translatable="yes">Carthage Airways sur Instagram</property>
+		      <property name="can_focus">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">False</property>
+		      <signal name="clicked" handler="on_COMboutonInstagram_clicked" last_modification_time="Fri, 01 Jan 2027 12:00:00 GMT"/>
+
+		      <child>
+			<widget class="GtkImage" id="COMimageInstagram">
+			  <property name="visible">True</property>
+			  <property name="pixbuf">instagram_24.png</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">True</property>
+		      <property name="fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkButton" id="COMboutonLinkedin">
+		      <property name="visible">True</property>
+		      <property name="tooltip" translatable="yes">Carthage Airways sur LinkedIn</property>
+		      <property name="can_focus">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">False</property>
+		      <signal name="clicked" handler="on_COMboutonLinkedin_clicked" last_modification_time="Fri, 01 Jan 2027 12:00:00 GMT"/>
+
+		      <child>
+			<widget class="GtkImage" id="COMimageLinkedin">
+			  <property name="visible">True</property>
+			  <property name="pixbuf">linkedin_24.png</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">True</property>
+		      <property name="fill">True</property>
+		    </packing>
+		  </child>
+	    </widget>
+	    <packing>
+	      <property name="padding">0</property>
+	      <property name="expand">False</property>
+	      <property name="fill">False</property>
+	    </packing>
+	  </child>
 	</widget>
 	<packing>
 	  <property name="padding">0</property>
