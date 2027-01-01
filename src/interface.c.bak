@@ -175,7 +175,9 @@ create_COMwindowPrincipale (void)
   GtkWidget *MMradioProgramme;
   GSList *MMradioProgramme_group = NULL;
   GtkWidget *MMradioAnnule;
+  GtkWidget *MMcheckRepas;
   GtkWidget *MMcheckInternational;
+  GtkWidget *MMcheckBagage;
   GtkWidget *MMframeInfosTitre;
   GtkWidget *MMhboxBoutons;
   GtkWidget *MMbtnAjouter;
@@ -183,6 +185,8 @@ create_COMwindowPrincipale (void)
   GtkWidget *MMbtnSupprimer;
   GtkWidget *MMbtnAffecterAvion;
   GtkWidget *MMbtnVider;
+  GtkWidget *MMlabelSuccesVols;
+  GtkWidget *MMlabelErreurVols;
   GtkWidget *MMframeRecherche;
   GtkWidget *MMframeRechercheAlign;
   GtkWidget *MMtableRecherche;
@@ -988,7 +992,7 @@ create_COMwindowPrincipale (void)
   gtk_container_add (GTK_CONTAINER (MMframeInfos), MMframeInfosAlign);
   gtk_alignment_set_padding (GTK_ALIGNMENT (MMframeInfosAlign), 4, 4, 12, 12);
 
-  MMtableInfos = gtk_table_new (8, 4, FALSE);
+  MMtableInfos = gtk_table_new (8, 5, FALSE);
   gtk_widget_set_name (MMtableInfos, "MMtableInfos");
   gtk_widget_show (MMtableInfos);
   gtk_container_add (GTK_CONTAINER (MMframeInfosAlign), MMtableInfos);
@@ -1240,10 +1244,24 @@ create_COMwindowPrincipale (void)
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (MMradioAnnule), MMradioProgramme_group);
   MMradioProgramme_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (MMradioAnnule));
 
+  MMcheckRepas = gtk_check_button_new_with_mnemonic ("Repas inclus");
+  gtk_widget_set_name (MMcheckRepas, "MMcheckRepas");
+  gtk_widget_show (MMcheckRepas);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcheckRepas, 2, 3, 6, 7,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
   MMcheckInternational = gtk_check_button_new_with_mnemonic ("Vol international");
   gtk_widget_set_name (MMcheckInternational, "MMcheckInternational");
   gtk_widget_show (MMcheckInternational);
-  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcheckInternational, 2, 4, 7, 8,
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcheckInternational, 2, 3, 7, 8,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  MMcheckBagage = gtk_check_button_new_with_mnemonic ("Bagage en soute inclus");
+  gtk_widget_set_name (MMcheckBagage, "MMcheckBagage");
+  gtk_widget_show (MMcheckBagage);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcheckBagage, 3, 4, 6, 7,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
 
@@ -1282,6 +1300,16 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (MMbtnVider, "MMbtnVider");
   gtk_widget_show (MMbtnVider);
   gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnVider, FALSE, FALSE, 0);
+
+  MMlabelSuccesVols = gtk_label_new ("\n");
+  gtk_widget_set_name (MMlabelSuccesVols, "MMlabelSuccesVols");
+  gtk_widget_show (MMlabelSuccesVols);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMlabelSuccesVols, FALSE, FALSE, 0);
+
+  MMlabelErreurVols = gtk_label_new ("\n");
+  gtk_widget_set_name (MMlabelErreurVols, "MMlabelErreurVols");
+  gtk_widget_show (MMlabelErreurVols);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMlabelErreurVols, FALSE, FALSE, 0);
 
   MMframeRecherche = gtk_frame_new (NULL);
   gtk_widget_set_name (MMframeRecherche, "MMframeRecherche");
@@ -1758,7 +1786,9 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMhboxStatut, "MMhboxStatut");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMradioProgramme, "MMradioProgramme");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMradioAnnule, "MMradioAnnule");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcheckRepas, "MMcheckRepas");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcheckInternational, "MMcheckInternational");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcheckBagage, "MMcheckBagage");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeInfosTitre, "MMframeInfosTitre");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMhboxBoutons, "MMhboxBoutons");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnAjouter, "MMbtnAjouter");
@@ -1766,6 +1796,8 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnSupprimer, "MMbtnSupprimer");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnAffecterAvion, "MMbtnAffecterAvion");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnVider, "MMbtnVider");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelSuccesVols, "MMlabelSuccesVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelErreurVols, "MMlabelErreurVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRecherche, "MMframeRecherche");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechercheAlign, "MMframeRechercheAlign");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtableRecherche, "MMtableRecherche");

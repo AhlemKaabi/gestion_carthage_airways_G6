@@ -131,16 +131,26 @@ static int date_passee(Date d)
 
 int lire_vol(void *flux, Vol *v)
 {
+    char ligne[256];
     long millimes;
-    int n = fscanf((FILE *)flux,
-                   "%9s %19s %19s %d/%d/%d %3s %3s %d:%d %d:%d %d %9s %d %ld %d %d",
-                   v->numero, v->ville_dep, v->destination,
-                   &v->date.jour, &v->date.mois, &v->date.annee,
-                   v->aero_dep, v->aero_arr,
-                   &v->depart.h, &v->depart.m, &v->arrivee.h, &v->arrivee.m,
-                   &v->duree, v->avion, &v->nb_passagers, &millimes,
-                   &v->statut, &v->international);
-    if (n != 18)
+    int n;
+
+    do                                      /* sauter les lignes vides */
+        if (fgets(ligne, sizeof ligne, (FILE *)flux) == NULL)
+            return 0;
+    while (strspn(ligne, " \t\r\n") == strlen(ligne));
+
+    v->repas = 0;                           /* anciens vols : pas d'option */
+    v->bagage = 0;
+    n = sscanf(ligne,
+               "%9s %19s %19s %d/%d/%d %3s %3s %d:%d %d:%d %d %9s %d %ld %d %d %d %d",
+               v->numero, v->ville_dep, v->destination,
+               &v->date.jour, &v->date.mois, &v->date.annee,
+               v->aero_dep, v->aero_arr,
+               &v->depart.h, &v->depart.m, &v->arrivee.h, &v->arrivee.m,
+               &v->duree, v->avion, &v->nb_passagers, &millimes,
+               &v->statut, &v->international, &v->repas, &v->bagage);
+    if (n < 18)
         return 0;
     v->prix = millimes / 1000.0f;   /* entier : independant de la locale */
     return 1;
@@ -148,13 +158,13 @@ int lire_vol(void *flux, Vol *v)
 
 static void ecrire_vol(FILE *f, Vol v)
 {
-    fprintf(f, "%s %s %s %02d/%02d/%04d %s %s %02d:%02d %02d:%02d %d %s %d %ld %d %d\n",
+    fprintf(f, "%s %s %s %02d/%02d/%04d %s %s %02d:%02d %02d:%02d %d %s %d %ld %d %d %d %d\n",
             v.numero, v.ville_dep, v.destination,
             v.date.jour, v.date.mois, v.date.annee,
             v.aero_dep, v.aero_arr,
             v.depart.h, v.depart.m, v.arrivee.h, v.arrivee.m,
             v.duree, v.avion, v.nb_passagers, (long)(v.prix * 1000 + 0.5f),
-            v.statut, v.international);
+            v.statut, v.international, v.repas, v.bagage);
 }
 
 int chercher_vol(const char *fichier, const char *numero, Vol *v)
@@ -535,6 +545,8 @@ static int lire_formulaire(GtkWidget *w, Vol *v)
     v->nb_passagers = lire_spin(w, "MMspinNbPass");
     v->statut = lire_toggle(w, "MMradioAnnule") ? VOL_ANNULE : VOL_PROGRAMME;
     v->international = lire_toggle(w, "MMcheckInternational");
+    v->repas = lire_toggle(w, "MMcheckRepas");
+    v->bagage = lire_toggle(w, "MMcheckBagage");
     return 1;
 }
 
@@ -560,6 +572,8 @@ static void remplir_formulaire(GtkWidget *w, Vol v)
     ecrire_spin(w, "MMspinNbPass", v.nb_passagers);
     ecrire_toggle(w, v.statut == VOL_ANNULE ? "MMradioAnnule" : "MMradioProgramme", 1);
     ecrire_toggle(w, "MMcheckInternational", v.international);
+    ecrire_toggle(w, "MMcheckRepas", v.repas);
+    ecrire_toggle(w, "MMcheckBagage", v.bagage);
     remplir_avions(w, v);
     choisir_combo(w, "MMcomboAvion", v.avion);
 }
@@ -590,6 +604,8 @@ void vols_vider(GtkWidget *w)
     ecrire_spin(w, "MMspinNbPass", 0);
     ecrire_toggle(w, "MMradioProgramme", 1);
     ecrire_toggle(w, "MMcheckInternational", 0);
+    ecrire_toggle(w, "MMcheckRepas", 0);
+    ecrire_toggle(w, "MMcheckBagage", 0);
     memset(&vide, 0, sizeof vide);
     remplir_avions(w, vide);
     message(w, "", 1);

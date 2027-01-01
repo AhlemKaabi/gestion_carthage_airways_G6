@@ -31,6 +31,8 @@ typedef struct {
     float prix;             /* DT */
     int   statut;           /* VOL_PROGRAMME ou VOL_ANNULE */
     int   international;    /* 0 / 1 */
+    int   repas;            /* 0 / 1 */
+    int   bagage;           /* 0 / 1 */
 } Vol;
 
 /* Conversions et controles */

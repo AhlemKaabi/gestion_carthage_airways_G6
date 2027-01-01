@@ -134,6 +134,7 @@ void
 on_COMboutonAdminVols_clicked          (GtkButton       *button,
                                         gpointer         user_data)
 {
+  vols_actualiser (GTK_WIDGET (button));   
   changer_page (GTK_WIDGET (button), PAGE_GESTION_VOLS);
 }
 
