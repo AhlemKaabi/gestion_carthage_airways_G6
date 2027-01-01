@@ -23,6 +23,15 @@ on_COMboutonSecRetour_clicked          (GtkButton       *button,
                                         gpointer         user_data);
 
 void
+on_COMboutonFacebook_clicked (GtkWidget *objet_graphique, gpointer user_data);
+
+void
+on_COMboutonInstagram_clicked (GtkWidget *objet_graphique, gpointer user_data);
+
+void
+on_COMboutonLinkedin_clicked (GtkWidget *objet_graphique, gpointer user_data);
+
+void
 on_COMboutonAdminPassagers_clicked     (GtkButton       *button,
                                         gpointer         user_data);
 
