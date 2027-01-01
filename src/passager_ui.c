@@ -33,6 +33,17 @@ static void message(GtkMessageType type, const char *msg)
     gtk_widget_destroy(d);
 }
 
+/* Message dans les labels vert / rouge, comme les autres modules (outils.c) */
+static void message_admin(GtkWidget *w, const char *texte, int succes)
+{
+    afficher_message(w, "WGglabelSuccesPassagers", "WGglabelErreurPassagers", (char *)texte, succes);
+}
+
+static void message_infos(GtkWidget *w, const char *texte, int succes)
+{
+    afficher_message(w, "WGlabelSuccesInfos", "WGlabelErreurInfos", (char *)texte, succes);
+}
+
 static int confirmer(const char *msg)
 {
     GtkWidget *d = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
@@ -195,6 +206,7 @@ void passagers_ouvrir_gestion(GtkWidget *w)
     gtk_spin_button_set_digits(GTK_SPIN_BUTTON(lookup_widget(w, "WGgspinMontant")), 2);
     passagers_vider(w);
     afficher(w);
+    message_admin(w, "", 1);                 /* pas d'ancien message */
 }
 
 static Passager lire_formulaire(GtkWidget *w)
@@ -252,11 +264,11 @@ void passagers_ajouter(GtkWidget *w)
     const char *erreur;
     generer_id(FICHIER, p.id);
     erreur = verifier_passager(FICHIER, p);
-    if (erreur) { message(GTK_MESSAGE_ERROR, erreur); return; }
-    if (!ajouter_passager(FICHIER, p)) { message(GTK_MESSAGE_ERROR, "Echec de l'ajout."); return; }
-    message(GTK_MESSAGE_INFO, "Passager ajoute avec succes.");
+    if (erreur) { message_admin(w, erreur, 0); return; }
+    if (!ajouter_passager(FICHIER, p)) { message_admin(w, "Echec de l'ajout.", 0); return; }
     passagers_vider(w);
     afficher(w);
+    message_admin(w, "Passager ajoute avec succes.", 1);
 }
 
 void passagers_modifier(GtkWidget *w)
@@ -264,7 +276,7 @@ void passagers_modifier(GtkWidget *w)
     Passager p, ancien;
     const char *erreur;
     if (id_courant[0] == '\0') {
-        message(GTK_MESSAGE_WARNING, "Double-cliquez d'abord sur un passager.");
+        message_admin(w, "Double-cliquez d'abord sur un passager.", 0);
         return;
     }
     ancien = chercher_passager(FICHIER, id_courant);
@@ -273,14 +285,14 @@ void passagers_modifier(GtkWidget *w)
     p.points = ancien.points;
     p.vols = ancien.vols;
     erreur = verifier_passager(FICHIER, p);
-    if (erreur) { message(GTK_MESSAGE_ERROR, erreur); return; }
+    if (erreur) { message_admin(w, erreur, 0); return; }
     if (!modifier_passager(FICHIER, id_courant, p)) {
-        message(GTK_MESSAGE_ERROR, "Echec de la modification.");
+        message_admin(w, "Echec de la modification.", 0);
         return;
     }
-    message(GTK_MESSAGE_INFO, "Passager modifie avec succes.");
     passagers_vider(w);
     afficher(w);
+    message_admin(w, "Passager modifie avec succes.", 1);
 }
 
 /* supprime les lignes cochees, sinon la ligne selectionnee */
@@ -301,14 +313,14 @@ void passagers_supprimer(GtkWidget *w)
         suite = gtk_tree_model_iter_next(m, &it);
     }
     if (n == 0 && id_selectionne(w, ids[0])) n = 1;
-    if (n == 0) { message(GTK_MESSAGE_WARNING, "Cochez ou selectionnez un passager."); return; }
+    if (n == 0) { message_admin(w, "Cochez ou selectionnez un passager.", 0); return; }
     g_snprintf(msg, sizeof msg, "Supprimer %d passager(s) ?", n);
     if (!confirmer(msg)) return;
     for (i = 0; i < n; i++) ok += supprimer_passager(FICHIER, ids[i]);
     g_snprintf(msg, sizeof msg, "%d/%d passager(s) supprime(s).", ok, n);
-    message(ok == n ? GTK_MESSAGE_INFO : GTK_MESSAGE_ERROR, msg);
     passagers_vider(w);
     afficher(w);
+    message_admin(w, msg, ok == n);
 }
 
 void passagers_chercher(GtkWidget *w) { afficher(w); }
@@ -421,6 +433,7 @@ void passagers_ouvrir_espace(GtkWidget *w)
     int i;
 
     for (i = 0; i < 7; i++) ecrire_texte(w, champs[i], "");
+    message_infos(w, "", 1);                 /* pas d'ancien message */
     editable(w, 0);
     gtk_widget_set_sensitive(lookup_widget(w, "WGboutonModifier"), p.id[0] && !p.bloque);
     set_label(w, "WGlabelNiveau", "");
@@ -461,7 +474,7 @@ void passagers_modifier_infos(GtkWidget *w)
     lire_texte(w, "WGentryEmail", p.email, sizeof p.email);
     lire_texte(w, "WGentryAdresse", p.adresse, sizeof p.adresse);
     erreur = verifier_passager(FICHIER, p);
-    if (erreur) message(GTK_MESSAGE_ERROR, erreur);
-    else if (!modifier_passager(FICHIER, p.id, p)) message(GTK_MESSAGE_ERROR, "Echec.");
-    else { message(GTK_MESSAGE_INFO, "Coordonnees mises a jour."); editable(w, 0); }
+    if (erreur) message_infos(w, erreur, 0);
+    else if (!modifier_passager(FICHIER, p.id, p)) message_infos(w, "Echec de la modification.", 0);
+    else { message_infos(w, "Coordonnees mises a jour.", 1); editable(w, 0); }
 }

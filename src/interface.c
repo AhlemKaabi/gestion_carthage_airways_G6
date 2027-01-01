@@ -104,6 +104,9 @@ create_COMwindowPrincipale (void)
   GtkWidget *WGentryAdresse;
   GtkWidget *WGhbuttonboxInfos;
   GtkWidget *WGboutonModifier;
+  GtkWidget *WGhboxMessagesInfos;
+  GtkWidget *WGlabelSuccesInfos;
+  GtkWidget *WGlabelErreurInfos;
   GtkWidget *WGvboxInfosFidelite;
   GtkWidget *WGtableFidelite;
   GtkWidget *WGlabelTexteNiveau;
@@ -183,6 +186,9 @@ create_COMwindowPrincipale (void)
   GtkWidget *WGgboutonModifier;
   GtkWidget *WGgboutonSupprimer;
   GtkWidget *WGgboutonVider;
+  GtkWidget *WGghboxMessages;
+  GtkWidget *WGglabelSuccesPassagers;
+  GtkWidget *WGglabelErreurPassagers;
   GtkWidget *WGghboxRecherche;
   GtkWidget *WGgentryRecherche;
   GtkWidget *WGgboutonChercher;
@@ -732,6 +738,23 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (WGboutonModifier);
   gtk_container_add (GTK_CONTAINER (WGhbuttonboxInfos), WGboutonModifier);
 
+  WGhboxMessagesInfos = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (WGhboxMessagesInfos, "WGhboxMessagesInfos");
+  gtk_widget_show (WGhboxMessagesInfos);
+  gtk_box_pack_start (GTK_BOX (WGvboxInfosForm), WGhboxMessagesInfos, FALSE, FALSE, 0);
+
+  WGlabelSuccesInfos = gtk_label_new ("");
+  gtk_widget_set_name (WGlabelSuccesInfos, "WGlabelSuccesInfos");
+  gtk_widget_show (WGlabelSuccesInfos);
+  gtk_box_pack_start (GTK_BOX (WGhboxMessagesInfos), WGlabelSuccesInfos, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelSuccesInfos), 0, 0.5);
+
+  WGlabelErreurInfos = gtk_label_new ("");
+  gtk_widget_set_name (WGlabelErreurInfos, "WGlabelErreurInfos");
+  gtk_widget_show (WGlabelErreurInfos);
+  gtk_box_pack_start (GTK_BOX (WGhboxMessagesInfos), WGlabelErreurInfos, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelErreurInfos), 0, 0.5);
+
   WGvboxInfosFidelite = gtk_vbox_new (FALSE, 8);
   gtk_widget_set_name (WGvboxInfosFidelite, "WGvboxInfosFidelite");
   gtk_widget_show (WGvboxInfosFidelite);
@@ -1227,6 +1250,23 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (WGgboutonVider);
   gtk_container_add (GTK_CONTAINER (WGghbuttonboxFormulaire), WGgboutonVider);
 
+  WGghboxMessages = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (WGghboxMessages, "WGghboxMessages");
+  gtk_widget_show (WGghboxMessages);
+  gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), WGghboxMessages, FALSE, FALSE, 0);
+
+  WGglabelSuccesPassagers = gtk_label_new ("");
+  gtk_widget_set_name (WGglabelSuccesPassagers, "WGglabelSuccesPassagers");
+  gtk_widget_show (WGglabelSuccesPassagers);
+  gtk_box_pack_start (GTK_BOX (WGghboxMessages), WGglabelSuccesPassagers, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelSuccesPassagers), 0, 0.5);
+
+  WGglabelErreurPassagers = gtk_label_new ("");
+  gtk_widget_set_name (WGglabelErreurPassagers, "WGglabelErreurPassagers");
+  gtk_widget_show (WGglabelErreurPassagers);
+  gtk_box_pack_start (GTK_BOX (WGghboxMessages), WGglabelErreurPassagers, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelErreurPassagers), 0, 0.5);
+
   WGghboxRecherche = gtk_hbox_new (FALSE, 6);
   gtk_widget_set_name (WGghboxRecherche, "WGghboxRecherche");
   gtk_widget_show (WGghboxRecherche);
@@ -1665,6 +1705,9 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryAdresse, "WGentryAdresse");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGhbuttonboxInfos, "WGhbuttonboxInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGboutonModifier, "WGboutonModifier");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGhboxMessagesInfos, "WGhboxMessagesInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelSuccesInfos, "WGlabelSuccesInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelErreurInfos, "WGlabelErreurInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGvboxInfosFidelite, "WGvboxInfosFidelite");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGtableFidelite, "WGtableFidelite");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTexteNiveau, "WGlabelTexteNiveau");
@@ -1740,6 +1783,9 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonModifier, "WGgboutonModifier");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonSupprimer, "WGgboutonSupprimer");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonVider, "WGgboutonVider");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxMessages, "WGghboxMessages");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelSuccesPassagers, "WGglabelSuccesPassagers");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelErreurPassagers, "WGglabelErreurPassagers");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxRecherche, "WGghboxRecherche");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryRecherche, "WGgentryRecherche");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonChercher, "WGgboutonChercher");
