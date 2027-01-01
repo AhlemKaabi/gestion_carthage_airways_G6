@@ -53,3 +53,71 @@ on_COMboutonSecDeconnexion_clicked     (GtkButton       *button,
 void
 on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
                                         gpointer         user_data);
+
+void
+on_WGtreeviewVols_row_activated        (GtkTreeView     *treeview,
+                                        GtkTreePath     *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer         user_data);
+
+void
+on_WGtreeviewVols_cursor_changed       (GtkTreeView     *treeview,
+                                        gpointer         user_data);
+
+void
+on_WGboutonModifier_clicked            (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgtreeview_cursor_changed          (GtkTreeView     *treeview,
+                                        gpointer         user_data);
+
+void
+on_WGgtreeview_row_activated           (GtkTreeView     *treeview,
+                                        GtkTreePath     *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonStats_clicked              (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonCalculer_clicked           (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonChercher_clicked           (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonModifier_clicked           (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonAjouter_clicked            (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgcheckBloque_toggled              (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonSupprimer_clicked          (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonVider_clicked              (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonTriZA_clicked              (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonTriAZ_clicked              (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_WGgboutonReinit_clicked             (GtkButton       *button,
+                                        gpointer         user_data);

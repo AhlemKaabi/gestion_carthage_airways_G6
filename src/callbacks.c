@@ -5,7 +5,7 @@
 #include <gtk/gtk.h>
 #include <stdio.h>
 #include <string.h>
-
+#include "passager_ui.h"
 #include "callbacks.h"
 #include "interface.h"
 #include "support.h"
@@ -95,6 +95,7 @@ on_COMboutonAccValiderConnexion_clicked
         {
           afficher_connecte (w, "COMlabelConnectePassager", login);
           changer_onglet (w, "COMnotebookPassager", ONGLET_PASSAGER_INFOS);
+	  passagers_ouvrir_espace (w);
           changer_page (w, PAGE_PASSAGER);
         }
       else if (strcmp (role, "personnel") == 0)
@@ -124,7 +125,8 @@ on_COMboutonSecRetour_clicked          (GtkButton       *button,
 void
 on_COMboutonAdminPassagers_clicked     (GtkButton       *button,
                                         gpointer         user_data)
-{
+{ passagers_ouvrir_gestion (GTK_WIDGET (button));
+
   changer_page (GTK_WIDGET (button), PAGE_GESTION_PASSAGERS);
 }
 
@@ -201,3 +203,123 @@ on_COMboutonSecRetourAdmin_clicked     (GtkButton       *button,
    fichier. Ecrivez le code de votre module dans VOS fichiers .c/.h
    et appelez-le depuis ces callbacks.
    =================================================================== */
+
+
+
+void
+on_WGgboutonAjouter_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_ajouter(w);
+}
+
+void
+on_WGgboutonModifier_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_modifier(w);
+}
+
+void
+on_WGgboutonSupprimer_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_supprimer(w);
+}
+
+void
+on_WGgboutonVider_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_vider(w);
+}
+
+void
+on_WGgboutonChercher_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_chercher(w);
+}
+
+void
+on_WGgboutonReinit_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_reinitialiser(w);
+}
+
+void
+on_WGgboutonTriAZ_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_trier(w, 1);
+}
+
+void
+on_WGgboutonTriZA_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_trier(w, -1);
+}
+
+void
+on_WGgboutonCalculer_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_calculer(w);
+}
+
+void
+on_WGgboutonStats_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_statistiques(w);
+}
+
+void
+on_WGboutonModifier_clicked (GtkButton *button, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (button);
+  passagers_modifier_infos(w);
+}
+
+void
+on_WGgtreeview_row_activated (GtkTreeView *treeview, GtkTreePath *path,
+                              GtkTreeViewColumn *column, gpointer user_data)
+{
+  passagers_selectionner (GTK_WIDGET (treeview));
+}
+
+/* Seulement si vous avez ajoute ce signal */
+void
+on_WGgentryRecherche_changed (GtkEditable *editable, gpointer user_data)
+{
+  GtkWidget *w = GTK_WIDGET (editable);
+  passagers_chercher(w);
+}
+
+/* Seulement si vous avez ajoute ce signal */
+void
+on_WGgcheckBloque_toggled (GtkToggleButton *togglebutton, gpointer user_data)
+{
+  GtkWidget *motif = lookup_widget (GTK_WIDGET (togglebutton), "WGgentryMotif");
+  gtk_widget_set_sensitive (motif, gtk_toggle_button_get_active (togglebutton));
+}
+
+
+
+void
+on_WGtreeviewVols_row_activated (GtkTreeView *treeview, GtkTreePath *path,
+                                 GtkTreeViewColumn *column, gpointer user_data)
+{
+}
+
+void
+on_WGtreeviewVols_cursor_changed (GtkTreeView *treeview, gpointer user_data)
+{
+}
+
+void
+on_WGgtreeview_cursor_changed (GtkTreeView *treeview, gpointer user_data)
+{
+}
