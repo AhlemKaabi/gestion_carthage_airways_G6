@@ -203,9 +203,21 @@ create_COMwindowPrincipale (void)
   GtkWidget *SBalignmentStatistiques;
   GtkWidget *SBtableStatistiques;
   GtkWidget *SBlabelDateDebut;
-  GtkWidget *SB_entry_date_debut;
+  GtkWidget *SBhboxDateDebut;
+  GtkObject *SB_spin_jour_debut_adj;
+  GtkWidget *SB_spin_jour_debut;
+  GtkObject *SB_spin_mois_debut_adj;
+  GtkWidget *SB_spin_mois_debut;
+  GtkObject *SB_spin_annee_debut_adj;
+  GtkWidget *SB_spin_annee_debut;
   GtkWidget *SBlabelDateFin;
-  GtkWidget *SB_entry_date_fin;
+  GtkWidget *SBhboxDateFin;
+  GtkObject *SB_spin_jour_fin_adj;
+  GtkWidget *SB_spin_jour_fin;
+  GtkObject *SB_spin_mois_fin_adj;
+  GtkWidget *SB_spin_mois_fin;
+  GtkObject *SB_spin_annee_fin_adj;
+  GtkWidget *SB_spin_annee_fin;
   GtkWidget *SB_scrolled_statistiques;
   GtkWidget *SB_treeview_statistiques;
   GtkWidget *SB_label_total_vols;
@@ -1300,15 +1312,33 @@ create_COMwindowPrincipale (void)
                     (GtkAttachOptions) (0), 0, 0);
   gtk_misc_set_alignment (GTK_MISC (SBlabelDateDebut), 0, 0.5);
 
-  SB_entry_date_debut = gtk_entry_new ();
-  gtk_widget_set_name (SB_entry_date_debut, "SB_entry_date_debut");
-  gtk_widget_show (SB_entry_date_debut);
-  gtk_table_attach (GTK_TABLE (SBtableStatistiques), SB_entry_date_debut, 1, 2, 0, 1,
+  SBhboxDateDebut = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (SBhboxDateDebut, "SBhboxDateDebut");
+  gtk_widget_show (SBhboxDateDebut);
+  gtk_table_attach (GTK_TABLE (SBtableStatistiques), SBhboxDateDebut, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_entry_set_max_length (GTK_ENTRY (SB_entry_date_debut), 11);
-  gtk_entry_set_text (GTK_ENTRY (SB_entry_date_debut), "2026-12-01");
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_entry_date_debut), 9679);
+
+  SB_spin_jour_debut_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  SB_spin_jour_debut = gtk_spin_button_new (GTK_ADJUSTMENT (SB_spin_jour_debut_adj), 1, 0);
+  gtk_widget_set_name (SB_spin_jour_debut, "SB_spin_jour_debut");
+  gtk_widget_show (SB_spin_jour_debut);
+  gtk_box_pack_start (GTK_BOX (SBhboxDateDebut), SB_spin_jour_debut, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_spin_jour_debut), TRUE);
+
+  SB_spin_mois_debut_adj = gtk_adjustment_new (12, 1, 12, 1, 10, 0);
+  SB_spin_mois_debut = gtk_spin_button_new (GTK_ADJUSTMENT (SB_spin_mois_debut_adj), 1, 0);
+  gtk_widget_set_name (SB_spin_mois_debut, "SB_spin_mois_debut");
+  gtk_widget_show (SB_spin_mois_debut);
+  gtk_box_pack_start (GTK_BOX (SBhboxDateDebut), SB_spin_mois_debut, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_spin_mois_debut), TRUE);
+
+  SB_spin_annee_debut_adj = gtk_adjustment_new (2026, 2000, 2100, 1, 10, 0);
+  SB_spin_annee_debut = gtk_spin_button_new (GTK_ADJUSTMENT (SB_spin_annee_debut_adj), 1, 0);
+  gtk_widget_set_name (SB_spin_annee_debut, "SB_spin_annee_debut");
+  gtk_widget_show (SB_spin_annee_debut);
+  gtk_box_pack_start (GTK_BOX (SBhboxDateDebut), SB_spin_annee_debut, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_spin_annee_debut), TRUE);
 
   SBlabelDateFin = gtk_label_new ("Date de fin");
   gtk_widget_set_name (SBlabelDateFin, "SBlabelDateFin");
@@ -1318,15 +1348,33 @@ create_COMwindowPrincipale (void)
                     (GtkAttachOptions) (0), 0, 0);
   gtk_misc_set_alignment (GTK_MISC (SBlabelDateFin), 0, 0.5);
 
-  SB_entry_date_fin = gtk_entry_new ();
-  gtk_widget_set_name (SB_entry_date_fin, "SB_entry_date_fin");
-  gtk_widget_show (SB_entry_date_fin);
-  gtk_table_attach (GTK_TABLE (SBtableStatistiques), SB_entry_date_fin, 1, 2, 1, 2,
+  SBhboxDateFin = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (SBhboxDateFin, "SBhboxDateFin");
+  gtk_widget_show (SBhboxDateFin);
+  gtk_table_attach (GTK_TABLE (SBtableStatistiques), SBhboxDateFin, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_entry_set_max_length (GTK_ENTRY (SB_entry_date_fin), 11);
-  gtk_entry_set_text (GTK_ENTRY (SB_entry_date_fin), "2026-12-31");
-  gtk_entry_set_invisible_char (GTK_ENTRY (SB_entry_date_fin), 9679);
+
+  SB_spin_jour_fin_adj = gtk_adjustment_new (31, 1, 31, 1, 10, 0);
+  SB_spin_jour_fin = gtk_spin_button_new (GTK_ADJUSTMENT (SB_spin_jour_fin_adj), 1, 0);
+  gtk_widget_set_name (SB_spin_jour_fin, "SB_spin_jour_fin");
+  gtk_widget_show (SB_spin_jour_fin);
+  gtk_box_pack_start (GTK_BOX (SBhboxDateFin), SB_spin_jour_fin, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_spin_jour_fin), TRUE);
+
+  SB_spin_mois_fin_adj = gtk_adjustment_new (12, 1, 12, 1, 10, 0);
+  SB_spin_mois_fin = gtk_spin_button_new (GTK_ADJUSTMENT (SB_spin_mois_fin_adj), 1, 0);
+  gtk_widget_set_name (SB_spin_mois_fin, "SB_spin_mois_fin");
+  gtk_widget_show (SB_spin_mois_fin);
+  gtk_box_pack_start (GTK_BOX (SBhboxDateFin), SB_spin_mois_fin, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_spin_mois_fin), TRUE);
+
+  SB_spin_annee_fin_adj = gtk_adjustment_new (2026, 2000, 2100, 1, 10, 0);
+  SB_spin_annee_fin = gtk_spin_button_new (GTK_ADJUSTMENT (SB_spin_annee_fin_adj), 1, 0);
+  gtk_widget_set_name (SB_spin_annee_fin, "SB_spin_annee_fin");
+  gtk_widget_show (SB_spin_annee_fin);
+  gtk_box_pack_start (GTK_BOX (SBhboxDateFin), SB_spin_annee_fin, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (SB_spin_annee_fin), TRUE);
 
   SB_scrolled_statistiques = gtk_scrolled_window_new (NULL, NULL);
   gtk_widget_set_name (SB_scrolled_statistiques, "SB_scrolled_statistiques");
@@ -1662,9 +1710,15 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SBalignmentStatistiques, "SBalignmentStatistiques");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SBtableStatistiques, "SBtableStatistiques");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SBlabelDateDebut, "SBlabelDateDebut");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_entry_date_debut, "SB_entry_date_debut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SBhboxDateDebut, "SBhboxDateDebut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_spin_jour_debut, "SB_spin_jour_debut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_spin_mois_debut, "SB_spin_mois_debut");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_spin_annee_debut, "SB_spin_annee_debut");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SBlabelDateFin, "SBlabelDateFin");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_entry_date_fin, "SB_entry_date_fin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SBhboxDateFin, "SBhboxDateFin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_spin_jour_fin, "SB_spin_jour_fin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_spin_mois_fin, "SB_spin_mois_fin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_spin_annee_fin, "SB_spin_annee_fin");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_scrolled_statistiques, "SB_scrolled_statistiques");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_treeview_statistiques, "SB_treeview_statistiques");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, SB_label_total_vols, "SB_label_total_vols");

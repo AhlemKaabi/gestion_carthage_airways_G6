@@ -1,6 +1,5 @@
 #include "aeroport.h"
 #include <string.h>
-#include <strings.h>
 #include <ctype.h>
 #include <errno.h>
 
@@ -47,30 +46,28 @@ int aeroport_valide(Aeroport a)
     return 1;
 }
 
-/* Lecture d'un aeroport depuis un fichier */
+/* Lecture du prochain aeroport correct du fichier.
+   Une ligne vide ou incorrecte est ignoree : on passe a la suivante.
+   Retourne 1 si un aeroport est lu, 0 a la fin du fichier, -1 si erreur. */
 int lire_aeroport(FILE *f, Aeroport *a)
 {
     char ligne[512];
-    int fin = 0;
+    int fin;
 
-    if (fgets(ligne, sizeof(ligne), f) == NULL)
-        return ferror(f) ? -1 : 0;
+    while (fgets(ligne, sizeof(ligne), f) != NULL)
+    {
+        ligne[strcspn(ligne, "\r\n")] = '\0';
+        fin = 0;
 
-    if (!strchr(ligne, '\n') && !feof(f))
-        return -1;
+        if (sscanf(ligne,
+            "%3[^|]|%99[^|]|%59[^|]|%59[^|]|%d|%15[^|]|%d%n",
+            a->code_iata, a->nom, a->ville, a->pays,
+            &a->nb_pistes, a->statut, &a->capacite, &fin) == 7
+            && ligne[fin] == '\0' && aeroport_valide(*a))
+            return 1;
+    }
 
-    ligne[strcspn(ligne, "\r\n")] = '\0';
-
-    if (sscanf(ligne,
-        "%3[^|]|%99[^|]|%59[^|]|%59[^|]|%d|%15[^|]|%d%n",
-        a->code_iata, a->nom, a->ville, a->pays,
-        &a->nb_pistes, a->statut, &a->capacite, &fin) != 7)
-        return -1;
-
-    if (ligne[fin] != '\0')
-        return -1;
-
-    return aeroport_valide(*a) ? 1 : -1;
+    return ferror(f) ? -1 : 0;
 }
 
 /* Ecriture d'un aeroport dans un fichier */
@@ -289,7 +286,7 @@ int rechercher_aeroports_filtres(
                   (contient(a.code_iata, critere) ||
                    contient(a.nom, critere) ||
                    contient(a.ville, critere) ||
-                   strcasecmp(a.pays, critere) == 0 ||
+                   contient(a.pays, critere) ||
                    contient(a.statut, critere)))))
             {
                 if (!ecrire_aeroport(res, a))

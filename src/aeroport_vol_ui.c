@@ -262,37 +262,51 @@ void sb_ouvrir_statistiques(GtkWidget *w)
     sb_calculer_statistiques(w);
 }
 
+/* Lit jour, mois et annee dans 3 spin buttons (quand = "debut" ou "fin")
+   et ecrit la date au format "AAAA-MM-JJ" */
+static void lire_date_spins(GtkWidget *w, const char *quand, char date[11])
+{
+    char nom[30];
+    int jour, mois, annee;
+
+    sprintf(nom, "SB_spin_jour_%s", quand);
+    jour = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(lookup_widget(w, nom)));
+    sprintf(nom, "SB_spin_mois_%s", quand);
+    mois = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(lookup_widget(w, nom)));
+    sprintf(nom, "SB_spin_annee_%s", quand);
+    annee = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(lookup_widget(w, nom)));
+
+    snprintf(date, 11, "%04d-%02d-%02d", annee, mois, jour);
+}
+
 /* Calculer et afficher les statistiques */
 void sb_calculer_statistiques(GtkWidget *w)
 {
-    GtkWidget *date1, *date2, *tree, *label;
+    GtkWidget *tree, *label;
     GtkListStore *store;
     GtkTreeIter iter;
-    const char *debut, *fin;
+    char debut[11], fin[11];
     Aeroport a;
     FILE *f;
     int dep, arr, total = 0;
     int r, ok = 1;
     char texte[100];
 
-    date1 = lookup_widget(w, "SB_entry_date_debut");
-    date2 = lookup_widget(w, "SB_entry_date_fin");
     tree = lookup_widget(w, "SB_treeview_statistiques");
     label = lookup_widget(w, "SB_label_total_vols");
 
-    if (!GTK_IS_ENTRY(date1) || !GTK_IS_ENTRY(date2) ||
-        !GTK_IS_TREE_VIEW(tree) || !GTK_IS_LABEL(label))
+    if (!GTK_IS_TREE_VIEW(tree) || !GTK_IS_LABEL(label))
     {
         message_vol(w, "Widget statistique introuvable.");
         return;
     }
 
-    debut = gtk_entry_get_text(GTK_ENTRY(date1));
-    fin = gtk_entry_get_text(GTK_ENTRY(date2));
+    lire_date_spins(w, "debut", debut);
+    lire_date_spins(w, "fin", fin);
 
     if (!date_valide(debut) || !date_valide(fin))
     {
-        message_vol(w, "Dates invalides. Format AAAA-MM-JJ.");
+        message_vol(w, "Date invalide (ce jour n'existe pas dans ce mois).");
         return;
     }
 
