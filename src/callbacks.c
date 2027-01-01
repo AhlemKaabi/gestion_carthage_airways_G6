@@ -4,6 +4,7 @@
 
 #include <gtk/gtk.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "passager_ui.h"
 #include "callbacks.h"
@@ -115,6 +116,26 @@ on_COMboutonSecRetour_clicked          (GtkButton       *button,
                                         gpointer         user_data)
 {
   changer_page (GTK_WIDGET (button), PAGE_ACCUEIL);
+}
+
+/* ---------------- Reseaux sociaux (en-tete) ---------------- */
+
+void
+on_COMboutonFacebook_clicked (GtkWidget *objet_graphique, gpointer user_data)
+{
+  system ("xdg-open https://www.facebook.com &");
+}
+
+void
+on_COMboutonInstagram_clicked (GtkWidget *objet_graphique, gpointer user_data)
+{
+  system ("xdg-open https://www.instagram.com &");
+}
+
+void
+on_COMboutonLinkedin_clicked (GtkWidget *objet_graphique, gpointer user_data)
+{
+  system ("xdg-open https://www.linkedin.com &");
 }
 
 /* ---------------- Espace Admin : un bouton par module ----------------
