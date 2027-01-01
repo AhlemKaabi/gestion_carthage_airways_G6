@@ -36,8 +36,10 @@ static void message(GtkMessageType type, const char *msg)
 static int confirmer(const char *msg)
 {
     GtkWidget *d = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
-                                          GTK_BUTTONS_YES_NO, "%s", msg);
-    int r = gtk_dialog_run(GTK_DIALOG(d));
+                                          GTK_BUTTONS_NONE, "%s", msg);
+    int r;
+    gtk_dialog_add_buttons(GTK_DIALOG(d), "Non", GTK_RESPONSE_NO, "Oui", GTK_RESPONSE_YES, NULL);
+    r = gtk_dialog_run(GTK_DIALOG(d));
     gtk_widget_destroy(d);
     return r == GTK_RESPONSE_YES;
 }

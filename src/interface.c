@@ -85,31 +85,36 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMboutonSecDeconnexionPassager;
   GtkWidget *COMnotebookPassager;
   GtkWidget *COMvboxPassagerInfos;
-  GtkWidget *fixed1;
+  GtkWidget *WGhboxInfos;
+  GtkWidget *WGvboxInfosForm;
+  GtkWidget *WGtableInfos;
+  GtkWidget *WGlabelCin;
   GtkWidget *WGentryCin;
+  GtkWidget *WGlabelNom;
   GtkWidget *WGentryNom;
+  GtkWidget *WGlabelPrenom;
   GtkWidget *WGentryPrenom;
+  GtkWidget *WGlabelDate;
   GtkWidget *WGentryDate;
+  GtkWidget *WGlabelTel;
   GtkWidget *WGentryTel;
-  GtkWidget *WGentryAdresse;
+  GtkWidget *WGlabelEmail;
   GtkWidget *WGentryEmail;
+  GtkWidget *WGlabelAdresse;
+  GtkWidget *WGentryAdresse;
+  GtkWidget *WGhbuttonboxInfos;
+  GtkWidget *WGboutonModifier;
+  GtkWidget *WGvboxInfosFidelite;
+  GtkWidget *WGtableFidelite;
+  GtkWidget *WGlabelTexteNiveau;
+  GtkWidget *WGlabelNiveau;
+  GtkWidget *WGlabelTextePoints;
+  GtkWidget *WGlabelPoints;
+  GtkWidget *WGlabelTexteAvantages;
+  GtkWidget *WGlabelAvantages;
+  GtkWidget *WGlabelVols;
   GtkWidget *scrolledwindow2;
   GtkWidget *WGtreeviewVols;
-  GtkWidget *WGlabelNiveau;
-  GtkWidget *WGlabelPoints;
-  GtkWidget *WGlabelAvantages;
-  GtkWidget *WGlabelCin;
-  GtkWidget *WGlabelNom;
-  GtkWidget *WGlabelPrenom;
-  GtkWidget *WGlabelDate;
-  GtkWidget *WGlabelTel;
-  GtkWidget *WGlabelEmail;
-  GtkWidget *WGlabelAdresse;
-  GtkWidget *WGlabelTexteNiveau;
-  GtkWidget *WGlabelTextePoints;
-  GtkWidget *WGlabelTexteAvantages;
-  GtkWidget *WGlabelVols;
-  GtkWidget *WGboutonModifier;
   GtkWidget *COMlabelOngletPassagerInfos;
   GtkWidget *COMvboxPassagerVols;
   GtkWidget *COMlabelOngletPassagerVols;
@@ -135,59 +140,68 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMlabelOngletPersonnel;
   GtkWidget *COMvboxGestionPassagers;
   GtkWidget *COMlabelTitreGestionPassagers;
-  GtkWidget *fixed2;
+  GtkWidget *WGgvboxAdmin;
+  GtkWidget *WGgtableFormulaire;
+  GtkWidget *WGglabelTexteId;
+  GtkWidget *WGglabelId;
+  GtkWidget *WGglabelCin;
   GtkWidget *WGgentryCin;
-  GtkWidget *WGgentryTel;
+  GtkWidget *WGglabelNom;
   GtkWidget *WGgentryNom;
-  GtkWidget *WGgentryEmail;
+  GtkWidget *WGglabelPrenom;
   GtkWidget *WGgentryPrenom;
-  GtkWidget *WGgentryAdresse;
-  GtkWidget *WGgentryRecherche;
-  GtkWidget *WGgcomboNationalite;
+  GtkWidget *WGglabelDate;
+  GtkWidget *WGghboxDate;
   GtkObject *WGgspinJour_adj;
   GtkWidget *WGgspinJour;
   GtkObject *WGgspinMois_adj;
   GtkWidget *WGgspinMois;
   GtkObject *WGgspinAnnee_adj;
   GtkWidget *WGgspinAnnee;
-  GtkWidget *WGgentryMotif;
-  GtkWidget *scrolledwindow1;
-  GtkWidget *WGgtreeview;
-  GtkObject *WGgspinMontant_adj;
-  GtkWidget *WGgspinMontant;
-  GtkWidget *WGglabelId;
-  GtkWidget *WGglabelTotal;
-  GtkWidget *WGglabelTexteId;
-  GtkWidget *WGglabelNom;
-  GtkWidget *WGglabelPrenom;
-  GtkWidget *WGglabelDate;
+  GtkWidget *WGglabelSexe;
+  GtkWidget *WGghboxSexe;
   GtkWidget *WGgradioFemme;
   GSList *WGgradioFemme_group = NULL;
   GtkWidget *WGgradioHomme;
-  GtkWidget *WGglabelSexe;
-  GtkWidget *WGglabelMotif;
   GtkWidget *WGglabelTel;
+  GtkWidget *WGgentryTel;
   GtkWidget *WGglabelEmail;
+  GtkWidget *WGgentryEmail;
   GtkWidget *WGglabelAdresse;
+  GtkWidget *WGgentryAdresse;
   GtkWidget *WGglabelNationalite;
+  GtkWidget *WGgcomboNationalite;
+  GtkWidget *WGghboxOptions;
   GtkWidget *WGgcheckNews;
   GtkWidget *WGgcheckAssist;
-  GtkWidget *WGglabelListe;
-  GtkWidget *WGglabelMontant;
-  GtkWidget *WGgboutonStats;
-  GtkWidget *WGgboutonCalculer;
-  GtkWidget *WGgboutonChercher;
-  GtkWidget *WGgboutonModifier;
-  GtkWidget *WGgboutonAjouter;
   GtkWidget *WGgcheckBloque;
+  GtkWidget *WGghboxMotif;
+  GtkWidget *WGglabelMotif;
+  GtkWidget *WGgentryMotif;
+  GtkWidget *WGghbuttonboxFormulaire;
+  GtkWidget *WGgboutonAjouter;
+  GtkWidget *WGgboutonModifier;
   GtkWidget *WGgboutonSupprimer;
   GtkWidget *WGgboutonVider;
-  GtkWidget *WGgboutonTriZA;
-  GtkWidget *WGgboutonTriAZ;
+  GtkWidget *WGghboxRecherche;
+  GtkWidget *WGgentryRecherche;
+  GtkWidget *WGgboutonChercher;
   GtkWidget *WGgboutonReinit;
-  GtkWidget *WGglabelCin;
+  GtkWidget *WGgboutonTriAZ;
+  GtkWidget *WGgboutonTriZA;
+  GtkWidget *WGghboxListe;
+  GtkWidget *WGglabelListe;
+  GtkWidget *WGglabelTotal;
+  GtkWidget *scrolledwindow1;
+  GtkWidget *WGgtreeview;
+  GtkWidget *WGghboxFidelite;
+  GtkWidget *WGglabelMontant;
+  GtkObject *WGgspinMontant_adj;
+  GtkWidget *WGgspinMontant;
+  GtkWidget *WGgboutonCalculer;
+  GtkWidget *WGgboutonStats;
   GtkWidget *COMalignmentRetourPassagers;
-  GtkWidget *WG_D__connexion;
+  GtkWidget *COMboutonSecRetourPassagers;
   GtkWidget *COMlabelOngletGestionPassagers;
   GtkWidget *COMvboxGestionVols;
   GtkWidget *COMlabelTitreGestionVols;
@@ -577,160 +591,222 @@ create_COMwindowPrincipale (void)
   gtk_container_add (GTK_CONTAINER (COMnotebookPassager), COMvboxPassagerInfos);
   gtk_container_set_border_width (GTK_CONTAINER (COMvboxPassagerInfos), 8);
 
-  fixed1 = gtk_fixed_new ();
-  gtk_widget_set_name (fixed1, "fixed1");
-  gtk_widget_show (fixed1);
-  gtk_box_pack_start (GTK_BOX (COMvboxPassagerInfos), fixed1, TRUE, TRUE, 0);
+  WGhboxInfos = gtk_hbox_new (FALSE, 24);
+  gtk_widget_set_name (WGhboxInfos, "WGhboxInfos");
+  gtk_widget_show (WGhboxInfos);
+  gtk_box_pack_start (GTK_BOX (COMvboxPassagerInfos), WGhboxInfos, TRUE, TRUE, 0);
+
+  WGvboxInfosForm = gtk_vbox_new (FALSE, 12);
+  gtk_widget_set_name (WGvboxInfosForm, "WGvboxInfosForm");
+  gtk_widget_show (WGvboxInfosForm);
+  gtk_box_pack_start (GTK_BOX (WGhboxInfos), WGvboxInfosForm, FALSE, FALSE, 0);
+
+  WGtableInfos = gtk_table_new (7, 2, FALSE);
+  gtk_widget_set_name (WGtableInfos, "WGtableInfos");
+  gtk_widget_show (WGtableInfos);
+  gtk_box_pack_start (GTK_BOX (WGvboxInfosForm), WGtableInfos, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (WGtableInfos), 6);
+  gtk_table_set_col_spacings (GTK_TABLE (WGtableInfos), 10);
+
+  WGlabelCin = gtk_label_new ("CIN:");
+  gtk_widget_set_name (WGlabelCin, "WGlabelCin");
+  gtk_widget_show (WGlabelCin);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGlabelCin, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelCin), 0, 0.5);
 
   WGentryCin = gtk_entry_new ();
   gtk_widget_set_name (WGentryCin, "WGentryCin");
   gtk_widget_show (WGentryCin);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGentryCin, 152, 16);
-  gtk_widget_set_size_request (WGentryCin, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGentryCin, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGentryCin), 8226);
+
+  WGlabelNom = gtk_label_new ("Nom:");
+  gtk_widget_set_name (WGlabelNom, "WGlabelNom");
+  gtk_widget_show (WGlabelNom);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGlabelNom, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelNom), 0, 0.5);
 
   WGentryNom = gtk_entry_new ();
   gtk_widget_set_name (WGentryNom, "WGentryNom");
   gtk_widget_show (WGentryNom);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGentryNom, 152, 56);
-  gtk_widget_set_size_request (WGentryNom, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGentryNom, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGentryNom), 8226);
+
+  WGlabelPrenom = gtk_label_new ("Pr\303\251nom:");
+  gtk_widget_set_name (WGlabelPrenom, "WGlabelPrenom");
+  gtk_widget_show (WGlabelPrenom);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGlabelPrenom, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelPrenom), 0, 0.5);
 
   WGentryPrenom = gtk_entry_new ();
   gtk_widget_set_name (WGentryPrenom, "WGentryPrenom");
   gtk_widget_show (WGentryPrenom);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGentryPrenom, 152, 96);
-  gtk_widget_set_size_request (WGentryPrenom, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGentryPrenom, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGentryPrenom), 8226);
+
+  WGlabelDate = gtk_label_new ("Date de naissance:");
+  gtk_widget_set_name (WGlabelDate, "WGlabelDate");
+  gtk_widget_show (WGlabelDate);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGlabelDate, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelDate), 0, 0.5);
 
   WGentryDate = gtk_entry_new ();
   gtk_widget_set_name (WGentryDate, "WGentryDate");
   gtk_widget_show (WGentryDate);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGentryDate, 152, 136);
-  gtk_widget_set_size_request (WGentryDate, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGentryDate, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGentryDate), 8226);
+
+  WGlabelTel = gtk_label_new ("T\303\251l\303\251phone:");
+  gtk_widget_set_name (WGlabelTel, "WGlabelTel");
+  gtk_widget_show (WGlabelTel);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGlabelTel, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelTel), 0, 0.5);
 
   WGentryTel = gtk_entry_new ();
   gtk_widget_set_name (WGentryTel, "WGentryTel");
   gtk_widget_show (WGentryTel);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGentryTel, 152, 176);
-  gtk_widget_set_size_request (WGentryTel, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGentryTel, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGentryTel), 8226);
 
-  WGentryAdresse = gtk_entry_new ();
-  gtk_widget_set_name (WGentryAdresse, "WGentryAdresse");
-  gtk_widget_show (WGentryAdresse);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGentryAdresse, 152, 256);
-  gtk_widget_set_size_request (WGentryAdresse, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (WGentryAdresse), 8226);
+  WGlabelEmail = gtk_label_new ("Email:");
+  gtk_widget_set_name (WGlabelEmail, "WGlabelEmail");
+  gtk_widget_show (WGlabelEmail);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGlabelEmail, 0, 1, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelEmail), 0, 0.5);
 
   WGentryEmail = gtk_entry_new ();
   gtk_widget_set_name (WGentryEmail, "WGentryEmail");
   gtk_widget_show (WGentryEmail);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGentryEmail, 152, 216);
-  gtk_widget_set_size_request (WGentryEmail, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGentryEmail, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGentryEmail), 8226);
+
+  WGlabelAdresse = gtk_label_new ("Adresse:");
+  gtk_widget_set_name (WGlabelAdresse, "WGlabelAdresse");
+  gtk_widget_show (WGlabelAdresse);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGlabelAdresse, 0, 1, 6, 7,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelAdresse), 0, 0.5);
+
+  WGentryAdresse = gtk_entry_new ();
+  gtk_widget_set_name (WGentryAdresse, "WGentryAdresse");
+  gtk_widget_show (WGentryAdresse);
+  gtk_table_attach (GTK_TABLE (WGtableInfos), WGentryAdresse, 1, 2, 6, 7,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (WGentryAdresse), 8226);
+
+  WGhbuttonboxInfos = gtk_hbutton_box_new ();
+  gtk_widget_set_name (WGhbuttonboxInfos, "WGhbuttonboxInfos");
+  gtk_widget_show (WGhbuttonboxInfos);
+  gtk_box_pack_start (GTK_BOX (WGvboxInfosForm), WGhbuttonboxInfos, FALSE, FALSE, 0);
+  gtk_button_box_set_layout (GTK_BUTTON_BOX (WGhbuttonboxInfos), GTK_BUTTONBOX_SPREAD);
+  gtk_box_set_spacing (GTK_BOX (WGhbuttonboxInfos), 10);
+
+  WGboutonModifier = gtk_button_new_with_mnemonic ("Modifier mes informations");
+  gtk_widget_set_name (WGboutonModifier, "WGboutonModifier");
+  gtk_widget_show (WGboutonModifier);
+  gtk_container_add (GTK_CONTAINER (WGhbuttonboxInfos), WGboutonModifier);
+
+  WGvboxInfosFidelite = gtk_vbox_new (FALSE, 8);
+  gtk_widget_set_name (WGvboxInfosFidelite, "WGvboxInfosFidelite");
+  gtk_widget_show (WGvboxInfosFidelite);
+  gtk_box_pack_start (GTK_BOX (WGhboxInfos), WGvboxInfosFidelite, TRUE, TRUE, 0);
+
+  WGtableFidelite = gtk_table_new (3, 2, FALSE);
+  gtk_widget_set_name (WGtableFidelite, "WGtableFidelite");
+  gtk_widget_show (WGtableFidelite);
+  gtk_box_pack_start (GTK_BOX (WGvboxInfosFidelite), WGtableFidelite, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (WGtableFidelite), 6);
+  gtk_table_set_col_spacings (GTK_TABLE (WGtableFidelite), 10);
+
+  WGlabelTexteNiveau = gtk_label_new ("Niveau:");
+  gtk_widget_set_name (WGlabelTexteNiveau, "WGlabelTexteNiveau");
+  gtk_widget_show (WGlabelTexteNiveau);
+  gtk_table_attach (GTK_TABLE (WGtableFidelite), WGlabelTexteNiveau, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelTexteNiveau), 0, 0.5);
+
+  WGlabelNiveau = gtk_label_new ("");
+  gtk_widget_set_name (WGlabelNiveau, "WGlabelNiveau");
+  gtk_widget_show (WGlabelNiveau);
+  gtk_table_attach (GTK_TABLE (WGtableFidelite), WGlabelNiveau, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelNiveau), 0, 0.5);
+
+  WGlabelTextePoints = gtk_label_new ("Vos points:");
+  gtk_widget_set_name (WGlabelTextePoints, "WGlabelTextePoints");
+  gtk_widget_show (WGlabelTextePoints);
+  gtk_table_attach (GTK_TABLE (WGtableFidelite), WGlabelTextePoints, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelTextePoints), 0, 0.5);
+
+  WGlabelPoints = gtk_label_new ("");
+  gtk_widget_set_name (WGlabelPoints, "WGlabelPoints");
+  gtk_widget_show (WGlabelPoints);
+  gtk_table_attach (GTK_TABLE (WGtableFidelite), WGlabelPoints, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelPoints), 0, 0.5);
+
+  WGlabelTexteAvantages = gtk_label_new ("Vos avantages:");
+  gtk_widget_set_name (WGlabelTexteAvantages, "WGlabelTexteAvantages");
+  gtk_widget_show (WGlabelTexteAvantages);
+  gtk_table_attach (GTK_TABLE (WGtableFidelite), WGlabelTexteAvantages, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelTexteAvantages), 0, 0.5);
+
+  WGlabelAvantages = gtk_label_new ("");
+  gtk_widget_set_name (WGlabelAvantages, "WGlabelAvantages");
+  gtk_widget_show (WGlabelAvantages);
+  gtk_table_attach (GTK_TABLE (WGtableFidelite), WGlabelAvantages, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelAvantages), 0, 0.5);
+
+  WGlabelVols = gtk_label_new ("Mes vols r\303\251cents:");
+  gtk_widget_set_name (WGlabelVols, "WGlabelVols");
+  gtk_widget_show (WGlabelVols);
+  gtk_box_pack_start (GTK_BOX (WGvboxInfosFidelite), WGlabelVols, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGlabelVols), 0, 0.5);
 
   scrolledwindow2 = gtk_scrolled_window_new (NULL, NULL);
   gtk_widget_set_name (scrolledwindow2, "scrolledwindow2");
   gtk_widget_show (scrolledwindow2);
-  gtk_fixed_put (GTK_FIXED (fixed1), scrolledwindow2, 472, 368);
-  gtk_widget_set_size_request (scrolledwindow2, 328, 80);
+  gtk_box_pack_start (GTK_BOX (WGvboxInfosFidelite), scrolledwindow2, TRUE, TRUE, 0);
 
   WGtreeviewVols = gtk_tree_view_new ();
   gtk_widget_set_name (WGtreeviewVols, "WGtreeviewVols");
   gtk_widget_show (WGtreeviewVols);
   gtk_container_add (GTK_CONTAINER (scrolledwindow2), WGtreeviewVols);
-
-  WGlabelNiveau = gtk_label_new ("");
-  gtk_widget_set_name (WGlabelNiveau, "WGlabelNiveau");
-  gtk_widget_show (WGlabelNiveau);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelNiveau, 512, 8);
-  gtk_widget_set_size_request (WGlabelNiveau, 304, 65);
-
-  WGlabelPoints = gtk_label_new ("");
-  gtk_widget_set_name (WGlabelPoints, "WGlabelPoints");
-  gtk_widget_show (WGlabelPoints);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelPoints, 512, 64);
-  gtk_widget_set_size_request (WGlabelPoints, 328, 57);
-
-  WGlabelAvantages = gtk_label_new ("");
-  gtk_widget_set_name (WGlabelAvantages, "WGlabelAvantages");
-  gtk_widget_show (WGlabelAvantages);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelAvantages, 512, 112);
-  gtk_widget_set_size_request (WGlabelAvantages, 344, 184);
-
-  WGlabelCin = gtk_label_new ("CIN:");
-  gtk_widget_set_name (WGlabelCin, "WGlabelCin");
-  gtk_widget_show (WGlabelCin);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelCin, 16, 24);
-  gtk_widget_set_size_request (WGlabelCin, 41, 17);
-
-  WGlabelNom = gtk_label_new ("Nom:");
-  gtk_widget_set_name (WGlabelNom, "WGlabelNom");
-  gtk_widget_show (WGlabelNom);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelNom, 16, 72);
-  gtk_widget_set_size_request (WGlabelNom, 41, 17);
-
-  WGlabelPrenom = gtk_label_new ("Pr\303\251nom:");
-  gtk_widget_set_name (WGlabelPrenom, "WGlabelPrenom");
-  gtk_widget_show (WGlabelPrenom);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelPrenom, 8, 104);
-  gtk_widget_set_size_request (WGlabelPrenom, 72, 17);
-
-  WGlabelDate = gtk_label_new ("Date de naissance:");
-  gtk_widget_set_name (WGlabelDate, "WGlabelDate");
-  gtk_widget_show (WGlabelDate);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelDate, 0, 144);
-  gtk_widget_set_size_request (WGlabelDate, 152, 17);
-
-  WGlabelTel = gtk_label_new ("T\303\251l\303\251phone:");
-  gtk_widget_set_name (WGlabelTel, "WGlabelTel");
-  gtk_widget_show (WGlabelTel);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelTel, 16, 184);
-  gtk_widget_set_size_request (WGlabelTel, 80, 17);
-
-  WGlabelEmail = gtk_label_new ("Email:");
-  gtk_widget_set_name (WGlabelEmail, "WGlabelEmail");
-  gtk_widget_show (WGlabelEmail);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelEmail, 24, 224);
-  gtk_widget_set_size_request (WGlabelEmail, 41, 17);
-
-  WGlabelAdresse = gtk_label_new ("Adresse:");
-  gtk_widget_set_name (WGlabelAdresse, "WGlabelAdresse");
-  gtk_widget_show (WGlabelAdresse);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelAdresse, 16, 264);
-  gtk_widget_set_size_request (WGlabelAdresse, 72, 17);
-
-  WGlabelTexteNiveau = gtk_label_new ("Niveau:");
-  gtk_widget_set_name (WGlabelTexteNiveau, "WGlabelTexteNiveau");
-  gtk_widget_show (WGlabelTexteNiveau);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelTexteNiveau, 408, 32);
-  gtk_widget_set_size_request (WGlabelTexteNiveau, 96, 17);
-
-  WGlabelTextePoints = gtk_label_new ("Vos points:");
-  gtk_widget_set_name (WGlabelTextePoints, "WGlabelTextePoints");
-  gtk_widget_show (WGlabelTextePoints);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelTextePoints, 408, 88);
-  gtk_widget_set_size_request (WGlabelTextePoints, 96, 16);
-
-  WGlabelTexteAvantages = gtk_label_new ("Vos avantages:");
-  gtk_widget_set_name (WGlabelTexteAvantages, "WGlabelTexteAvantages");
-  gtk_widget_show (WGlabelTexteAvantages);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelTexteAvantages, 408, 184);
-  gtk_widget_set_size_request (WGlabelTexteAvantages, 128, 17);
-
-  WGlabelVols = gtk_label_new ("Mes vols r\303\251cents:");
-  gtk_widget_set_name (WGlabelVols, "WGlabelVols");
-  gtk_widget_show (WGlabelVols);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGlabelVols, 576, 336);
-  gtk_widget_set_size_request (WGlabelVols, 177, 17);
-
-  WGboutonModifier = gtk_button_new_with_mnemonic ("Modifier mes informations");
-  gtk_widget_set_name (WGboutonModifier, "WGboutonModifier");
-  gtk_widget_show (WGboutonModifier);
-  gtk_fixed_put (GTK_FIXED (fixed1), WGboutonModifier, 136, 312);
-  gtk_widget_set_size_request (WGboutonModifier, 248, 37);
 
   COMlabelOngletPassagerInfos = gtk_label_new ("Mes infos et fid\303\251lit\303\251");
   gtk_widget_set_name (COMlabelOngletPassagerInfos, "COMlabelOngletPassagerInfos");
@@ -881,306 +957,369 @@ create_COMwindowPrincipale (void)
   gtk_box_pack_start (GTK_BOX (COMvboxGestionPassagers), COMlabelTitreGestionPassagers, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (COMlabelTitreGestionPassagers), GTK_JUSTIFY_CENTER);
 
-  fixed2 = gtk_fixed_new ();
-  gtk_widget_set_name (fixed2, "fixed2");
-  gtk_widget_show (fixed2);
-  gtk_box_pack_start (GTK_BOX (COMvboxGestionPassagers), fixed2, TRUE, TRUE, 0);
+  WGgvboxAdmin = gtk_vbox_new (FALSE, 8);
+  gtk_widget_set_name (WGgvboxAdmin, "WGgvboxAdmin");
+  gtk_widget_show (WGgvboxAdmin);
+  gtk_box_pack_start (GTK_BOX (COMvboxGestionPassagers), WGgvboxAdmin, TRUE, TRUE, 0);
+
+  WGgtableFormulaire = gtk_table_new (6, 4, FALSE);
+  gtk_widget_set_name (WGgtableFormulaire, "WGgtableFormulaire");
+  gtk_widget_show (WGgtableFormulaire);
+  gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), WGgtableFormulaire, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (WGgtableFormulaire), 6);
+  gtk_table_set_col_spacings (GTK_TABLE (WGgtableFormulaire), 10);
+
+  WGglabelTexteId = gtk_label_new ("ID:");
+  gtk_widget_set_name (WGglabelTexteId, "WGglabelTexteId");
+  gtk_widget_show (WGglabelTexteId);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelTexteId, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelTexteId), 0, 0.5);
+
+  WGglabelId = gtk_label_new ("");
+  gtk_widget_set_name (WGglabelId, "WGglabelId");
+  gtk_widget_show (WGglabelId);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelId, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelId), 0, 0.5);
+
+  WGglabelCin = gtk_label_new ("CIN:");
+  gtk_widget_set_name (WGglabelCin, "WGglabelCin");
+  gtk_widget_show (WGglabelCin);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelCin, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelCin), 0, 0.5);
 
   WGgentryCin = gtk_entry_new ();
   gtk_widget_set_name (WGgentryCin, "WGgentryCin");
   gtk_widget_show (WGgentryCin);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryCin, 144, 48);
-  gtk_widget_set_size_request (WGgentryCin, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgentryCin, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryCin), 8226);
 
-  WGgentryTel = gtk_entry_new ();
-  gtk_widget_set_name (WGgentryTel, "WGgentryTel");
-  gtk_widget_show (WGgentryTel);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryTel, 528, 16);
-  gtk_widget_set_size_request (WGgentryTel, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryTel), 8226);
+  WGglabelNom = gtk_label_new ("Nom:");
+  gtk_widget_set_name (WGglabelNom, "WGglabelNom");
+  gtk_widget_show (WGglabelNom);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelNom, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelNom), 0, 0.5);
 
   WGgentryNom = gtk_entry_new ();
   gtk_widget_set_name (WGgentryNom, "WGgentryNom");
   gtk_widget_show (WGgentryNom);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryNom, 144, 80);
-  gtk_widget_set_size_request (WGgentryNom, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgentryNom, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryNom), 8226);
 
-  WGgentryEmail = gtk_entry_new ();
-  gtk_widget_set_name (WGgentryEmail, "WGgentryEmail");
-  gtk_widget_show (WGgentryEmail);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryEmail, 536, 56);
-  gtk_widget_set_size_request (WGgentryEmail, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryEmail), 8226);
+  WGglabelPrenom = gtk_label_new ("Pr\303\251nom:");
+  gtk_widget_set_name (WGglabelPrenom, "WGglabelPrenom");
+  gtk_widget_show (WGglabelPrenom);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelPrenom, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelPrenom), 0, 0.5);
 
   WGgentryPrenom = gtk_entry_new ();
   gtk_widget_set_name (WGgentryPrenom, "WGgentryPrenom");
   gtk_widget_show (WGgentryPrenom);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryPrenom, 144, 112);
-  gtk_widget_set_size_request (WGgentryPrenom, 160, 27);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgentryPrenom, 1, 2, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryPrenom), 8226);
 
-  WGgentryAdresse = gtk_entry_new ();
-  gtk_widget_set_name (WGgentryAdresse, "WGgentryAdresse");
-  gtk_widget_show (WGgentryAdresse);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryAdresse, 536, 96);
-  gtk_widget_set_size_request (WGgentryAdresse, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryAdresse), 8226);
+  WGglabelDate = gtk_label_new ("Date de naissance:");
+  gtk_widget_set_name (WGglabelDate, "WGglabelDate");
+  gtk_widget_show (WGglabelDate);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelDate, 0, 1, 4, 5,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelDate), 0, 0.5);
 
-  WGgentryRecherche = gtk_entry_new ();
-  gtk_widget_set_name (WGgentryRecherche, "WGgentryRecherche");
-  gtk_widget_show (WGgentryRecherche);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryRecherche, 8, 280);
-  gtk_widget_set_size_request (WGgentryRecherche, 208, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryRecherche), 8226);
-
-  WGgcomboNationalite = gtk_combo_box_new_text ();
-  gtk_widget_set_name (WGgcomboNationalite, "WGgcomboNationalite");
-  gtk_widget_show (WGgcomboNationalite);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgcomboNationalite, 584, 144);
-  gtk_widget_set_size_request (WGgcomboNationalite, 120, 30);
+  WGghboxDate = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (WGghboxDate, "WGghboxDate");
+  gtk_widget_show (WGghboxDate);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGghboxDate, 1, 2, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
   WGgspinJour_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
   WGgspinJour = gtk_spin_button_new (GTK_ADJUSTMENT (WGgspinJour_adj), 1, 0);
   gtk_widget_set_name (WGgspinJour, "WGgspinJour");
   gtk_widget_show (WGgspinJour);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgspinJour, 152, 144);
-  gtk_widget_set_size_request (WGgspinJour, 40, 27);
+  gtk_box_pack_start (GTK_BOX (WGghboxDate), WGgspinJour, FALSE, FALSE, 0);
 
   WGgspinMois_adj = gtk_adjustment_new (36, 0, 100, 1, 10, 10);
   WGgspinMois = gtk_spin_button_new (GTK_ADJUSTMENT (WGgspinMois_adj), 1, 0);
   gtk_widget_set_name (WGgspinMois, "WGgspinMois");
   gtk_widget_show (WGgspinMois);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgspinMois, 208, 144);
-  gtk_widget_set_size_request (WGgspinMois, 40, 27);
+  gtk_box_pack_start (GTK_BOX (WGghboxDate), WGgspinMois, FALSE, FALSE, 0);
 
   WGgspinAnnee_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
   WGgspinAnnee = gtk_spin_button_new (GTK_ADJUSTMENT (WGgspinAnnee_adj), 1, 0);
   gtk_widget_set_name (WGgspinAnnee, "WGgspinAnnee");
   gtk_widget_show (WGgspinAnnee);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgspinAnnee, 280, 144);
-  gtk_widget_set_size_request (WGgspinAnnee, 40, 27);
+  gtk_box_pack_start (GTK_BOX (WGghboxDate), WGgspinAnnee, FALSE, FALSE, 0);
 
-  WGgentryMotif = gtk_entry_new ();
-  gtk_widget_set_name (WGgentryMotif, "WGgentryMotif");
-  gtk_widget_show (WGgentryMotif);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgentryMotif, 216, 208);
-  gtk_widget_set_size_request (WGgentryMotif, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryMotif), 8226);
+  WGglabelSexe = gtk_label_new ("Sexe:");
+  gtk_widget_set_name (WGglabelSexe, "WGglabelSexe");
+  gtk_widget_show (WGglabelSexe);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelSexe, 0, 1, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelSexe), 0, 0.5);
 
-  scrolledwindow1 = gtk_scrolled_window_new (NULL, NULL);
-  gtk_widget_set_name (scrolledwindow1, "scrolledwindow1");
-  gtk_widget_show (scrolledwindow1);
-  gtk_fixed_put (GTK_FIXED (fixed2), scrolledwindow1, 232, 328);
-  gtk_widget_set_size_request (scrolledwindow1, 328, 96);
+  WGghboxSexe = gtk_hbox_new (FALSE, 16);
+  gtk_widget_set_name (WGghboxSexe, "WGghboxSexe");
+  gtk_widget_show (WGghboxSexe);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGghboxSexe, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
-  WGgtreeview = gtk_tree_view_new ();
-  gtk_widget_set_name (WGgtreeview, "WGgtreeview");
-  gtk_widget_show (WGgtreeview);
-  gtk_container_add (GTK_CONTAINER (scrolledwindow1), WGgtreeview);
-
-  WGgspinMontant_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
-  WGgspinMontant = gtk_spin_button_new (GTK_ADJUSTMENT (WGgspinMontant_adj), 1, 0);
-  gtk_widget_set_name (WGgspinMontant, "WGgspinMontant");
-  gtk_widget_show (WGgspinMontant);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgspinMontant, 240, 472);
-  gtk_widget_set_size_request (WGgspinMontant, 60, 27);
-
-  WGglabelId = gtk_label_new ("");
-  gtk_widget_set_name (WGglabelId, "WGglabelId");
-  gtk_widget_show (WGglabelId);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelId, 88, 0);
-  gtk_widget_set_size_request (WGglabelId, 320, 40);
-
-  WGglabelTotal = gtk_label_new ("");
-  gtk_widget_set_name (WGglabelTotal, "WGglabelTotal");
-  gtk_widget_show (WGglabelTotal);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelTotal, 576, 336);
-  gtk_widget_set_size_request (WGglabelTotal, 288, 96);
-
-  WGglabelTexteId = gtk_label_new ("ID:");
-  gtk_widget_set_name (WGglabelTexteId, "WGglabelTexteId");
-  gtk_widget_show (WGglabelTexteId);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelTexteId, 24, 16);
-  gtk_widget_set_size_request (WGglabelTexteId, 41, 17);
-
-  WGglabelNom = gtk_label_new ("Nom:");
-  gtk_widget_set_name (WGglabelNom, "WGglabelNom");
-  gtk_widget_show (WGglabelNom);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelNom, 16, 88);
-  gtk_widget_set_size_request (WGglabelNom, 41, 17);
-
-  WGglabelPrenom = gtk_label_new ("pr\303\251nom:");
-  gtk_widget_set_name (WGglabelPrenom, "WGglabelPrenom");
-  gtk_widget_show (WGglabelPrenom);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelPrenom, 0, 120);
-  gtk_widget_set_size_request (WGglabelPrenom, 72, 16);
-
-  WGglabelDate = gtk_label_new ("date de naissance:");
-  gtk_widget_set_name (WGglabelDate, "WGglabelDate");
-  gtk_widget_show (WGglabelDate);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelDate, 8, 152);
-  gtk_widget_set_size_request (WGglabelDate, 137, 17);
-
-  WGgradioFemme = gtk_radio_button_new_with_mnemonic (NULL, "femme");
+  WGgradioFemme = gtk_radio_button_new_with_mnemonic (NULL, "Femme");
   gtk_widget_set_name (WGgradioFemme, "WGgradioFemme");
   gtk_widget_show (WGgradioFemme);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgradioFemme, 264, 176);
-  gtk_widget_set_size_request (WGgradioFemme, 116, 24);
+  gtk_box_pack_start (GTK_BOX (WGghboxSexe), WGgradioFemme, FALSE, FALSE, 0);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (WGgradioFemme), WGgradioFemme_group);
   WGgradioFemme_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (WGgradioFemme));
 
   WGgradioHomme = gtk_radio_button_new_with_mnemonic (NULL, "Homme");
   gtk_widget_set_name (WGgradioHomme, "WGgradioHomme");
   gtk_widget_show (WGgradioHomme);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgradioHomme, 136, 176);
-  gtk_widget_set_size_request (WGgradioHomme, 116, 24);
+  gtk_box_pack_start (GTK_BOX (WGghboxSexe), WGgradioHomme, FALSE, FALSE, 0);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (WGgradioHomme), WGgradioFemme_group);
   WGgradioFemme_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (WGgradioHomme));
-
-  WGglabelSexe = gtk_label_new ("Sexe:");
-  gtk_widget_set_name (WGglabelSexe, "WGglabelSexe");
-  gtk_widget_show (WGglabelSexe);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelSexe, 32, 184);
-  gtk_widget_set_size_request (WGglabelSexe, 41, 17);
-
-  WGglabelMotif = gtk_label_new ("Motif :");
-  gtk_widget_set_name (WGglabelMotif, "WGglabelMotif");
-  gtk_widget_show (WGglabelMotif);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelMotif, 136, 216);
-  gtk_widget_set_size_request (WGglabelMotif, 64, 17);
 
   WGglabelTel = gtk_label_new ("T\303\251l\303\251phone:");
   gtk_widget_set_name (WGglabelTel, "WGglabelTel");
   gtk_widget_show (WGglabelTel);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelTel, 424, 24);
-  gtk_widget_set_size_request (WGglabelTel, 80, 17);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelTel, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelTel), 0, 0.5);
+
+  WGgentryTel = gtk_entry_new ();
+  gtk_widget_set_name (WGgentryTel, "WGgentryTel");
+  gtk_widget_show (WGgentryTel);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgentryTel, 3, 4, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryTel), 8226);
 
   WGglabelEmail = gtk_label_new ("Email:");
   gtk_widget_set_name (WGglabelEmail, "WGglabelEmail");
   gtk_widget_show (WGglabelEmail);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelEmail, 464, 64);
-  gtk_widget_set_size_request (WGglabelEmail, 41, 17);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelEmail, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelEmail), 0, 0.5);
+
+  WGgentryEmail = gtk_entry_new ();
+  gtk_widget_set_name (WGgentryEmail, "WGgentryEmail");
+  gtk_widget_show (WGgentryEmail);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgentryEmail, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryEmail), 8226);
 
   WGglabelAdresse = gtk_label_new ("Adresse:");
   gtk_widget_set_name (WGglabelAdresse, "WGglabelAdresse");
   gtk_widget_show (WGglabelAdresse);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelAdresse, 440, 96);
-  gtk_widget_set_size_request (WGglabelAdresse, 73, 17);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelAdresse, 2, 3, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelAdresse), 0, 0.5);
+
+  WGgentryAdresse = gtk_entry_new ();
+  gtk_widget_set_name (WGgentryAdresse, "WGgentryAdresse");
+  gtk_widget_show (WGgentryAdresse);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgentryAdresse, 3, 4, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryAdresse), 8226);
 
   WGglabelNationalite = gtk_label_new ("Nationalit\303\251:");
   gtk_widget_set_name (WGglabelNationalite, "WGglabelNationalite");
   gtk_widget_show (WGglabelNationalite);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelNationalite, 424, 144);
-  gtk_widget_set_size_request (WGglabelNationalite, 104, 17);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGglabelNationalite, 2, 3, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelNationalite), 0, 0.5);
+
+  WGgcomboNationalite = gtk_combo_box_new_text ();
+  gtk_widget_set_name (WGgcomboNationalite, "WGgcomboNationalite");
+  gtk_widget_show (WGgcomboNationalite);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgcomboNationalite, 3, 4, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  WGghboxOptions = gtk_hbox_new (FALSE, 16);
+  gtk_widget_set_name (WGghboxOptions, "WGghboxOptions");
+  gtk_widget_show (WGghboxOptions);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGghboxOptions, 3, 4, 4, 5,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
   WGgcheckNews = gtk_check_button_new_with_mnemonic ("Newsletter");
   gtk_widget_set_name (WGgcheckNews, "WGgcheckNews");
   gtk_widget_show (WGgcheckNews);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgcheckNews, 528, 192);
-  gtk_widget_set_size_request (WGgcheckNews, 118, 24);
+  gtk_box_pack_start (GTK_BOX (WGghboxOptions), WGgcheckNews, FALSE, FALSE, 0);
 
   WGgcheckAssist = gtk_check_button_new_with_mnemonic ("Assistance PMR");
   gtk_widget_set_name (WGgcheckAssist, "WGgcheckAssist");
   gtk_widget_show (WGgcheckAssist);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgcheckAssist, 680, 192);
-  gtk_widget_set_size_request (WGgcheckAssist, 152, 24);
+  gtk_box_pack_start (GTK_BOX (WGghboxOptions), WGgcheckAssist, FALSE, FALSE, 0);
 
-  WGglabelListe = gtk_label_new ("Liste de passagers:");
-  gtk_widget_set_name (WGglabelListe, "WGglabelListe");
-  gtk_widget_show (WGglabelListe);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelListe, 8, 320);
-  gtk_widget_set_size_request (WGglabelListe, 160, 16);
+  WGgcheckBloque = gtk_check_button_new_with_mnemonic ("Compte bloqu\303\251");
+  gtk_widget_set_name (WGgcheckBloque, "WGgcheckBloque");
+  gtk_widget_show (WGgcheckBloque);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGgcheckBloque, 2, 3, 5, 6,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
-  WGglabelMontant = gtk_label_new ("Prix billet (DT):");
-  gtk_widget_set_name (WGglabelMontant, "WGglabelMontant");
-  gtk_widget_show (WGglabelMontant);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelMontant, 48, 472);
-  gtk_widget_set_size_request (WGglabelMontant, 137, 25);
+  WGghboxMotif = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (WGghboxMotif, "WGghboxMotif");
+  gtk_widget_show (WGghboxMotif);
+  gtk_table_attach (GTK_TABLE (WGgtableFormulaire), WGghboxMotif, 3, 4, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
-  WGgboutonStats = gtk_button_new_with_mnemonic ("Stastiques");
-  gtk_widget_set_name (WGgboutonStats, "WGgboutonStats");
-  gtk_widget_show (WGgboutonStats);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonStats, 608, 464);
-  gtk_widget_set_size_request (WGgboutonStats, 170, 37);
+  WGglabelMotif = gtk_label_new ("Motif :");
+  gtk_widget_set_name (WGglabelMotif, "WGglabelMotif");
+  gtk_widget_show (WGglabelMotif);
+  gtk_box_pack_start (GTK_BOX (WGghboxMotif), WGglabelMotif, FALSE, FALSE, 0);
 
-  WGgboutonCalculer = gtk_button_new_with_mnemonic ("calculer fid\303\251lit\303\251");
-  gtk_widget_set_name (WGgboutonCalculer, "WGgboutonCalculer");
-  gtk_widget_show (WGgboutonCalculer);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonCalculer, 384, 464);
-  gtk_widget_set_size_request (WGgboutonCalculer, 168, 37);
+  WGgentryMotif = gtk_entry_new ();
+  gtk_widget_set_name (WGgentryMotif, "WGgentryMotif");
+  gtk_widget_show (WGgentryMotif);
+  gtk_box_pack_start (GTK_BOX (WGghboxMotif), WGgentryMotif, TRUE, TRUE, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryMotif), 8226);
 
-  WGgboutonChercher = gtk_button_new_with_mnemonic ("Rechercher");
-  gtk_widget_set_name (WGgboutonChercher, "WGgboutonChercher");
-  gtk_widget_show (WGgboutonChercher);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonChercher, 240, 280);
-  gtk_widget_set_size_request (WGgboutonChercher, 128, 29);
-
-  WGgboutonModifier = gtk_button_new_with_mnemonic ("Modifier");
-  gtk_widget_set_name (WGgboutonModifier, "WGgboutonModifier");
-  gtk_widget_show (WGgboutonModifier);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonModifier, 264, 240);
-  gtk_widget_set_size_request (WGgboutonModifier, 80, 29);
+  WGghbuttonboxFormulaire = gtk_hbutton_box_new ();
+  gtk_widget_set_name (WGghbuttonboxFormulaire, "WGghbuttonboxFormulaire");
+  gtk_widget_show (WGghbuttonboxFormulaire);
+  gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), WGghbuttonboxFormulaire, FALSE, FALSE, 0);
+  gtk_button_box_set_layout (GTK_BUTTON_BOX (WGghbuttonboxFormulaire), GTK_BUTTONBOX_SPREAD);
+  gtk_box_set_spacing (GTK_BOX (WGghbuttonboxFormulaire), 10);
 
   WGgboutonAjouter = gtk_button_new_with_mnemonic ("Ajouter");
   gtk_widget_set_name (WGgboutonAjouter, "WGgboutonAjouter");
   gtk_widget_show (WGgboutonAjouter);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonAjouter, 120, 240);
-  gtk_widget_set_size_request (WGgboutonAjouter, 72, 29);
+  gtk_container_add (GTK_CONTAINER (WGghbuttonboxFormulaire), WGgboutonAjouter);
 
-  WGgcheckBloque = gtk_check_button_new_with_mnemonic ("compte bloqu\303\251");
-  gtk_widget_set_name (WGgcheckBloque, "WGgcheckBloque");
-  gtk_widget_show (WGgcheckBloque);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgcheckBloque, 0, 208);
-  gtk_widget_set_size_request (WGgcheckBloque, 144, 24);
+  WGgboutonModifier = gtk_button_new_with_mnemonic ("Modifier");
+  gtk_widget_set_name (WGgboutonModifier, "WGgboutonModifier");
+  gtk_widget_show (WGgboutonModifier);
+  gtk_container_add (GTK_CONTAINER (WGghbuttonboxFormulaire), WGgboutonModifier);
 
-  WGgboutonSupprimer = gtk_button_new_with_mnemonic ("supprimer");
+  WGgboutonSupprimer = gtk_button_new_with_mnemonic ("Supprimer");
   gtk_widget_set_name (WGgboutonSupprimer, "WGgboutonSupprimer");
   gtk_widget_show (WGgboutonSupprimer);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonSupprimer, 416, 240);
-  gtk_widget_set_size_request (WGgboutonSupprimer, 96, 29);
+  gtk_container_add (GTK_CONTAINER (WGghbuttonboxFormulaire), WGgboutonSupprimer);
 
   WGgboutonVider = gtk_button_new_with_mnemonic ("Vider");
   gtk_widget_set_name (WGgboutonVider, "WGgboutonVider");
   gtk_widget_show (WGgboutonVider);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonVider, 568, 240);
-  gtk_widget_set_size_request (WGgboutonVider, 66, 29);
+  gtk_container_add (GTK_CONTAINER (WGghbuttonboxFormulaire), WGgboutonVider);
 
-  WGgboutonTriZA = gtk_button_new_with_mnemonic ("Tri Z-A");
-  gtk_widget_set_name (WGgboutonTriZA, "WGgboutonTriZA");
-  gtk_widget_show (WGgboutonTriZA);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonTriZA, 624, 280);
-  gtk_widget_set_size_request (WGgboutonTriZA, 72, 29);
+  WGghboxRecherche = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (WGghboxRecherche, "WGghboxRecherche");
+  gtk_widget_show (WGghboxRecherche);
+  gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), WGghboxRecherche, FALSE, FALSE, 0);
 
-  WGgboutonTriAZ = gtk_button_new_with_mnemonic ("Tri A-Z");
-  gtk_widget_set_name (WGgboutonTriAZ, "WGgboutonTriAZ");
-  gtk_widget_show (WGgboutonTriAZ);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonTriAZ, 520, 280);
-  gtk_widget_set_size_request (WGgboutonTriAZ, 72, 29);
+  WGgentryRecherche = gtk_entry_new ();
+  gtk_widget_set_name (WGgentryRecherche, "WGgentryRecherche");
+  gtk_widget_show (WGgentryRecherche);
+  gtk_box_pack_start (GTK_BOX (WGghboxRecherche), WGgentryRecherche, TRUE, TRUE, 0);
+  gtk_entry_set_invisible_char (GTK_ENTRY (WGgentryRecherche), 8226);
+
+  WGgboutonChercher = gtk_button_new_with_mnemonic ("Rechercher");
+  gtk_widget_set_name (WGgboutonChercher, "WGgboutonChercher");
+  gtk_widget_show (WGgboutonChercher);
+  gtk_box_pack_start (GTK_BOX (WGghboxRecherche), WGgboutonChercher, FALSE, FALSE, 0);
 
   WGgboutonReinit = gtk_button_new_with_mnemonic ("R\303\251initialiser");
   gtk_widget_set_name (WGgboutonReinit, "WGgboutonReinit");
   gtk_widget_show (WGgboutonReinit);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGgboutonReinit, 392, 280);
-  gtk_widget_set_size_request (WGgboutonReinit, 112, 29);
+  gtk_box_pack_start (GTK_BOX (WGghboxRecherche), WGgboutonReinit, FALSE, FALSE, 0);
 
-  WGglabelCin = gtk_label_new ("CIN:");
-  gtk_widget_set_name (WGglabelCin, "WGglabelCin");
-  gtk_widget_show (WGglabelCin);
-  gtk_fixed_put (GTK_FIXED (fixed2), WGglabelCin, 16, 56);
-  gtk_widget_set_size_request (WGglabelCin, 41, 17);
+  WGgboutonTriAZ = gtk_button_new_with_mnemonic ("Tri A-Z");
+  gtk_widget_set_name (WGgboutonTriAZ, "WGgboutonTriAZ");
+  gtk_widget_show (WGgboutonTriAZ);
+  gtk_box_pack_start (GTK_BOX (WGghboxRecherche), WGgboutonTriAZ, FALSE, FALSE, 0);
+
+  WGgboutonTriZA = gtk_button_new_with_mnemonic ("Tri Z-A");
+  gtk_widget_set_name (WGgboutonTriZA, "WGgboutonTriZA");
+  gtk_widget_show (WGgboutonTriZA);
+  gtk_box_pack_start (GTK_BOX (WGghboxRecherche), WGgboutonTriZA, FALSE, FALSE, 0);
+
+  WGghboxListe = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (WGghboxListe, "WGghboxListe");
+  gtk_widget_show (WGghboxListe);
+  gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), WGghboxListe, FALSE, FALSE, 0);
+
+  WGglabelListe = gtk_label_new ("Liste de passagers:");
+  gtk_widget_set_name (WGglabelListe, "WGglabelListe");
+  gtk_widget_show (WGglabelListe);
+  gtk_box_pack_start (GTK_BOX (WGghboxListe), WGglabelListe, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (WGglabelListe), 0, 0.5);
+
+  WGglabelTotal = gtk_label_new ("");
+  gtk_widget_set_name (WGglabelTotal, "WGglabelTotal");
+  gtk_widget_show (WGglabelTotal);
+  gtk_box_pack_start (GTK_BOX (WGghboxListe), WGglabelTotal, TRUE, TRUE, 0);
+
+  scrolledwindow1 = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (scrolledwindow1, "scrolledwindow1");
+  gtk_widget_show (scrolledwindow1);
+  gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), scrolledwindow1, TRUE, TRUE, 0);
+
+  WGgtreeview = gtk_tree_view_new ();
+  gtk_widget_set_name (WGgtreeview, "WGgtreeview");
+  gtk_widget_show (WGgtreeview);
+  gtk_container_add (GTK_CONTAINER (scrolledwindow1), WGgtreeview);
+
+  WGghboxFidelite = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (WGghboxFidelite, "WGghboxFidelite");
+  gtk_widget_show (WGghboxFidelite);
+  gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), WGghboxFidelite, FALSE, FALSE, 0);
+
+  WGglabelMontant = gtk_label_new ("Prix billet (DT):");
+  gtk_widget_set_name (WGglabelMontant, "WGglabelMontant");
+  gtk_widget_show (WGglabelMontant);
+  gtk_box_pack_start (GTK_BOX (WGghboxFidelite), WGglabelMontant, FALSE, FALSE, 0);
+
+  WGgspinMontant_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  WGgspinMontant = gtk_spin_button_new (GTK_ADJUSTMENT (WGgspinMontant_adj), 1, 0);
+  gtk_widget_set_name (WGgspinMontant, "WGgspinMontant");
+  gtk_widget_show (WGgspinMontant);
+  gtk_box_pack_start (GTK_BOX (WGghboxFidelite), WGgspinMontant, FALSE, FALSE, 0);
+
+  WGgboutonCalculer = gtk_button_new_with_mnemonic ("Calculer fid\303\251lit\303\251");
+  gtk_widget_set_name (WGgboutonCalculer, "WGgboutonCalculer");
+  gtk_widget_show (WGgboutonCalculer);
+  gtk_box_pack_start (GTK_BOX (WGghboxFidelite), WGgboutonCalculer, FALSE, FALSE, 0);
+
+  WGgboutonStats = gtk_button_new_with_mnemonic ("Statistiques");
+  gtk_widget_set_name (WGgboutonStats, "WGgboutonStats");
+  gtk_widget_show (WGgboutonStats);
+  gtk_box_pack_start (GTK_BOX (WGghboxFidelite), WGgboutonStats, FALSE, FALSE, 0);
 
   COMalignmentRetourPassagers = gtk_alignment_new (0.5, 0.5, 0, 1);
   gtk_widget_set_name (COMalignmentRetourPassagers, "COMalignmentRetourPassagers");
   gtk_widget_show (COMalignmentRetourPassagers);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionPassagers), COMalignmentRetourPassagers, FALSE, FALSE, 0);
 
-  WG_D__connexion = gtk_button_new_with_mnemonic ("D\303\251connexion");
-  gtk_widget_set_name (WG_D__connexion, "WG_D__connexion");
-  gtk_widget_show (WG_D__connexion);
-  gtk_container_add (GTK_CONTAINER (COMalignmentRetourPassagers), WG_D__connexion);
-  GTK_WIDGET_SET_FLAGS (WG_D__connexion, GTK_CAN_DEFAULT);
+  COMboutonSecRetourPassagers = gtk_button_new_with_mnemonic ("Retour");
+  gtk_widget_set_name (COMboutonSecRetourPassagers, "COMboutonSecRetourPassagers");
+  gtk_widget_show (COMboutonSecRetourPassagers);
+  gtk_container_add (GTK_CONTAINER (COMalignmentRetourPassagers), COMboutonSecRetourPassagers);
+  GTK_WIDGET_SET_FLAGS (COMboutonSecRetourPassagers, GTK_CAN_DEFAULT);
 
   COMlabelOngletGestionPassagers = gtk_label_new ("Passagers");
   gtk_widget_set_name (COMlabelOngletGestionPassagers, "COMlabelOngletGestionPassagers");
@@ -1381,41 +1520,26 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPassager, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
+  g_signal_connect ((gpointer) WGboutonModifier, "clicked",
+                    G_CALLBACK (on_WGboutonModifier_clicked),
+                    NULL);
   g_signal_connect ((gpointer) WGtreeviewVols, "row_activated",
                     G_CALLBACK (on_WGtreeviewVols_row_activated),
                     NULL);
   g_signal_connect ((gpointer) WGtreeviewVols, "cursor_changed",
                     G_CALLBACK (on_WGtreeviewVols_cursor_changed),
                     NULL);
-  g_signal_connect ((gpointer) WGboutonModifier, "clicked",
-                    G_CALLBACK (on_WGboutonModifier_clicked),
-                    NULL);
   g_signal_connect ((gpointer) COMboutonSecDeconnexionPersonnel, "clicked",
                     G_CALLBACK (on_COMboutonSecDeconnexion_clicked),
                     NULL);
-  g_signal_connect ((gpointer) WGgtreeview, "cursor_changed",
-                    G_CALLBACK (on_WGgtreeview_cursor_changed),
-                    NULL);
-  g_signal_connect ((gpointer) WGgtreeview, "row_activated",
-                    G_CALLBACK (on_WGgtreeview_row_activated),
-                    NULL);
-  g_signal_connect ((gpointer) WGgboutonStats, "clicked",
-                    G_CALLBACK (on_WGgboutonStats_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) WGgboutonCalculer, "clicked",
-                    G_CALLBACK (on_WGgboutonCalculer_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) WGgboutonChercher, "clicked",
-                    G_CALLBACK (on_WGgboutonChercher_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) WGgboutonModifier, "clicked",
-                    G_CALLBACK (on_WGgboutonModifier_clicked),
+  g_signal_connect ((gpointer) WGgcheckBloque, "toggled",
+                    G_CALLBACK (on_WGgcheckBloque_toggled),
                     NULL);
   g_signal_connect ((gpointer) WGgboutonAjouter, "clicked",
                     G_CALLBACK (on_WGgboutonAjouter_clicked),
                     NULL);
-  g_signal_connect ((gpointer) WGgcheckBloque, "toggled",
-                    G_CALLBACK (on_WGgcheckBloque_toggled),
+  g_signal_connect ((gpointer) WGgboutonModifier, "clicked",
+                    G_CALLBACK (on_WGgboutonModifier_clicked),
                     NULL);
   g_signal_connect ((gpointer) WGgboutonSupprimer, "clicked",
                     G_CALLBACK (on_WGgboutonSupprimer_clicked),
@@ -1423,16 +1547,31 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) WGgboutonVider, "clicked",
                     G_CALLBACK (on_WGgboutonVider_clicked),
                     NULL);
-  g_signal_connect ((gpointer) WGgboutonTriZA, "clicked",
-                    G_CALLBACK (on_WGgboutonTriZA_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) WGgboutonTriAZ, "clicked",
-                    G_CALLBACK (on_WGgboutonTriAZ_clicked),
+  g_signal_connect ((gpointer) WGgboutonChercher, "clicked",
+                    G_CALLBACK (on_WGgboutonChercher_clicked),
                     NULL);
   g_signal_connect ((gpointer) WGgboutonReinit, "clicked",
                     G_CALLBACK (on_WGgboutonReinit_clicked),
                     NULL);
-  g_signal_connect ((gpointer) WG_D__connexion, "clicked",
+  g_signal_connect ((gpointer) WGgboutonTriAZ, "clicked",
+                    G_CALLBACK (on_WGgboutonTriAZ_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) WGgboutonTriZA, "clicked",
+                    G_CALLBACK (on_WGgboutonTriZA_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) WGgtreeview, "cursor_changed",
+                    G_CALLBACK (on_WGgtreeview_cursor_changed),
+                    NULL);
+  g_signal_connect ((gpointer) WGgtreeview, "row_activated",
+                    G_CALLBACK (on_WGgtreeview_row_activated),
+                    NULL);
+  g_signal_connect ((gpointer) WGgboutonCalculer, "clicked",
+                    G_CALLBACK (on_WGgboutonCalculer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) WGgboutonStats, "clicked",
+                    G_CALLBACK (on_WGgboutonStats_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) COMboutonSecRetourPassagers, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
                     NULL);
   g_signal_connect ((gpointer) COMboutonSecRetourVols, "clicked",
@@ -1507,31 +1646,36 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecDeconnexionPassager, "COMboutonSecDeconnexionPassager");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMnotebookPassager, "COMnotebookPassager");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerInfos, "COMvboxPassagerInfos");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, fixed1, "fixed1");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGhboxInfos, "WGhboxInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGvboxInfosForm, "WGvboxInfosForm");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGtableInfos, "WGtableInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelCin, "WGlabelCin");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryCin, "WGentryCin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelNom, "WGlabelNom");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryNom, "WGentryNom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelPrenom, "WGlabelPrenom");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryPrenom, "WGentryPrenom");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelDate, "WGlabelDate");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryDate, "WGentryDate");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTel, "WGlabelTel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryTel, "WGentryTel");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryAdresse, "WGentryAdresse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelEmail, "WGlabelEmail");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryEmail, "WGentryEmail");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelAdresse, "WGlabelAdresse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGentryAdresse, "WGentryAdresse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGhbuttonboxInfos, "WGhbuttonboxInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGboutonModifier, "WGboutonModifier");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGvboxInfosFidelite, "WGvboxInfosFidelite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGtableFidelite, "WGtableFidelite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTexteNiveau, "WGlabelTexteNiveau");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelNiveau, "WGlabelNiveau");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTextePoints, "WGlabelTextePoints");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelPoints, "WGlabelPoints");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTexteAvantages, "WGlabelTexteAvantages");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelAvantages, "WGlabelAvantages");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelVols, "WGlabelVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, scrolledwindow2, "scrolledwindow2");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGtreeviewVols, "WGtreeviewVols");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelNiveau, "WGlabelNiveau");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelPoints, "WGlabelPoints");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelAvantages, "WGlabelAvantages");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelCin, "WGlabelCin");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelNom, "WGlabelNom");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelPrenom, "WGlabelPrenom");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelDate, "WGlabelDate");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTel, "WGlabelTel");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelEmail, "WGlabelEmail");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelAdresse, "WGlabelAdresse");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTexteNiveau, "WGlabelTexteNiveau");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTextePoints, "WGlabelTextePoints");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelTexteAvantages, "WGlabelTexteAvantages");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGlabelVols, "WGlabelVols");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGboutonModifier, "WGboutonModifier");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerInfos, "COMlabelOngletPassagerInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPassagerVols, "COMvboxPassagerVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPassagerVols, "COMlabelOngletPassagerVols");
@@ -1557,54 +1701,63 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletPersonnel, "COMlabelOngletPersonnel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionPassagers, "COMvboxGestionPassagers");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionPassagers, "COMlabelTitreGestionPassagers");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, fixed2, "fixed2");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgvboxAdmin, "WGgvboxAdmin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgtableFormulaire, "WGgtableFormulaire");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelTexteId, "WGglabelTexteId");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelId, "WGglabelId");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelCin, "WGglabelCin");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryCin, "WGgentryCin");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryTel, "WGgentryTel");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelNom, "WGglabelNom");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryNom, "WGgentryNom");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryEmail, "WGgentryEmail");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelPrenom, "WGglabelPrenom");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryPrenom, "WGgentryPrenom");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryAdresse, "WGgentryAdresse");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryRecherche, "WGgentryRecherche");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgcomboNationalite, "WGgcomboNationalite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelDate, "WGglabelDate");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxDate, "WGghboxDate");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgspinJour, "WGgspinJour");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgspinMois, "WGgspinMois");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgspinAnnee, "WGgspinAnnee");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryMotif, "WGgentryMotif");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, scrolledwindow1, "scrolledwindow1");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgtreeview, "WGgtreeview");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgspinMontant, "WGgspinMontant");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelId, "WGglabelId");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelTotal, "WGglabelTotal");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelTexteId, "WGglabelTexteId");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelNom, "WGglabelNom");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelPrenom, "WGglabelPrenom");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelDate, "WGglabelDate");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelSexe, "WGglabelSexe");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxSexe, "WGghboxSexe");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgradioFemme, "WGgradioFemme");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgradioHomme, "WGgradioHomme");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelSexe, "WGglabelSexe");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelMotif, "WGglabelMotif");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelTel, "WGglabelTel");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryTel, "WGgentryTel");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelEmail, "WGglabelEmail");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryEmail, "WGgentryEmail");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelAdresse, "WGglabelAdresse");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryAdresse, "WGgentryAdresse");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelNationalite, "WGglabelNationalite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgcomboNationalite, "WGgcomboNationalite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxOptions, "WGghboxOptions");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgcheckNews, "WGgcheckNews");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgcheckAssist, "WGgcheckAssist");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelListe, "WGglabelListe");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelMontant, "WGglabelMontant");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonStats, "WGgboutonStats");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonCalculer, "WGgboutonCalculer");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonChercher, "WGgboutonChercher");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonModifier, "WGgboutonModifier");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonAjouter, "WGgboutonAjouter");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgcheckBloque, "WGgcheckBloque");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxMotif, "WGghboxMotif");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelMotif, "WGglabelMotif");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryMotif, "WGgentryMotif");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghbuttonboxFormulaire, "WGghbuttonboxFormulaire");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonAjouter, "WGgboutonAjouter");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonModifier, "WGgboutonModifier");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonSupprimer, "WGgboutonSupprimer");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonVider, "WGgboutonVider");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonTriZA, "WGgboutonTriZA");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonTriAZ, "WGgboutonTriAZ");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxRecherche, "WGghboxRecherche");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgentryRecherche, "WGgentryRecherche");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonChercher, "WGgboutonChercher");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonReinit, "WGgboutonReinit");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelCin, "WGglabelCin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonTriAZ, "WGgboutonTriAZ");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonTriZA, "WGgboutonTriZA");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxListe, "WGghboxListe");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelListe, "WGglabelListe");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelTotal, "WGglabelTotal");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, scrolledwindow1, "scrolledwindow1");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgtreeview, "WGgtreeview");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxFidelite, "WGghboxFidelite");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelMontant, "WGglabelMontant");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgspinMontant, "WGgspinMontant");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonCalculer, "WGgboutonCalculer");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonStats, "WGgboutonStats");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourPassagers, "COMalignmentRetourPassagers");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WG_D__connexion, "WG_D__connexion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourPassagers, "COMboutonSecRetourPassagers");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionPassagers, "COMlabelOngletGestionPassagers");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionVols, "COMvboxGestionVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionVols, "COMlabelTitreGestionVols");
