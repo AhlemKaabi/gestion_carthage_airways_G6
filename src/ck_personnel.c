@@ -172,8 +172,12 @@ void ck_supprimer_membre (GtkWidget *w)
   /* fenetre de confirmation Oui / Non */
   dialog = gtk_message_dialog_new (GTK_WINDOW (lookup_widget (w, "COMwindowPrincipale")),
                                    GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
-                                   GTK_BUTTONS_YES_NO,
+                                   GTK_BUTTONS_NONE,
                                    "Voulez-vous vraiment supprimer le membre %s ?", id);
+  /* boutons en francais (GTK_BUTTONS_YES_NO les affiche en anglais) */
+  gtk_dialog_add_buttons (GTK_DIALOG (dialog),
+                          "Non", GTK_RESPONSE_NO,
+                          "Oui", GTK_RESPONSE_YES, NULL);
   reponse = gtk_dialog_run (GTK_DIALOG (dialog));
   gtk_widget_destroy (dialog);
 

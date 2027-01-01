@@ -1792,8 +1792,8 @@
 					</widget>
 					<packing>
 					  <property name="padding">0</property>
-					  <property name="expand">True</property>
-					  <property name="fill">True</property>
+					  <property name="expand">False</property>
+					  <property name="fill">False</property>
 					</packing>
 				      </child>
 
@@ -1963,6 +1963,31 @@
 					  </child>
 
 					  <child>
+					    <widget class="GtkLabel" id="CKLblPNVolRech">
+					      <property name="visible">True</property>
+					      <property name="label" translatable="yes">Vol ou ville :</property>
+					      <property name="use_underline">False</property>
+					      <property name="use_markup">False</property>
+					      <property name="justify">GTK_JUSTIFY_LEFT</property>
+					      <property name="wrap">False</property>
+					      <property name="selectable">False</property>
+					      <property name="xalign">0.5</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xpad">0</property>
+					      <property name="ypad">0</property>
+					      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					      <property name="width_chars">-1</property>
+					      <property name="single_line_mode">False</property>
+					      <property name="angle">0</property>
+					    </widget>
+					    <packing>
+					      <property name="padding">0</property>
+					      <property name="expand">False</property>
+					      <property name="fill">False</property>
+					    </packing>
+					  </child>
+
+					  <child>
 					    <widget class="GtkEntry" id="CKEntryPNVolRech">
 					      <property name="visible">True</property>
 					      <property name="can_focus">True</property>
@@ -1978,6 +2003,31 @@
 					      <property name="padding">0</property>
 					      <property name="expand">True</property>
 					      <property name="fill">True</property>
+					    </packing>
+					  </child>
+
+					  <child>
+					    <widget class="GtkLabel" id="CKLblPNVolDate">
+					      <property name="visible">True</property>
+					      <property name="label" translatable="yes">Date (jj/mm/aaaa) :</property>
+					      <property name="use_underline">False</property>
+					      <property name="use_markup">False</property>
+					      <property name="justify">GTK_JUSTIFY_LEFT</property>
+					      <property name="wrap">False</property>
+					      <property name="selectable">False</property>
+					      <property name="xalign">0.5</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xpad">0</property>
+					      <property name="ypad">0</property>
+					      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					      <property name="width_chars">-1</property>
+					      <property name="single_line_mode">False</property>
+					      <property name="angle">0</property>
+					    </widget>
+					    <packing>
+					      <property name="padding">0</property>
+					      <property name="expand">False</property>
+					      <property name="fill">False</property>
 					    </packing>
 					  </child>
 
@@ -2021,7 +2071,7 @@
 					    <widget class="GtkButton" id="CKBtnPNTousVols">
 					      <property name="visible">True</property>
 					      <property name="can_focus">True</property>
-					      <property name="label" translatable="yes">Tous Compactibles</property>
+					      <property name="label" translatable="yes">Tous compatibles</property>
 					      <property name="use_underline">True</property>
 					      <property name="relief">GTK_RELIEF_NORMAL</property>
 					      <property name="focus_on_click">True</property>
@@ -2133,7 +2183,7 @@
 			      <child>
 				<widget class="GtkLabel" id="CKLblPNPlanningTitre">
 				  <property name="visible">True</property>
-				  <property name="label" translatable="yes">&lt;b&gt;Vols diponibles selon votre poste&lt;/b&gt;</property>
+				  <property name="label" translatable="yes">&lt;b&gt;Vols disponibles selon votre poste&lt;/b&gt;</property>
 				  <property name="use_underline">False</property>
 				  <property name="use_markup">True</property>
 				  <property name="justify">GTK_JUSTIFY_LEFT</property>
@@ -2265,8 +2315,8 @@
 					</widget>
 					<packing>
 					  <property name="padding">0</property>
-					  <property name="expand">True</property>
-					  <property name="fill">True</property>
+					  <property name="expand">False</property>
+					  <property name="fill">False</property>
 					</packing>
 				      </child>
 				    </widget>
@@ -3331,7 +3381,7 @@ Sfax (SFA)</property>
 					<widget class="GtkButton" id="CKBtnPNAdminReset">
 					  <property name="visible">True</property>
 					  <property name="can_focus">True</property>
-					  <property name="label" translatable="yes">Reinisialiser</property>
+					  <property name="label" translatable="yes">Reinitialiser</property>
 					  <property name="use_underline">True</property>
 					  <property name="relief">GTK_RELIEF_NORMAL</property>
 					  <property name="focus_on_click">True</property>
@@ -3383,7 +3433,7 @@ Sfax (SFA)</property>
 			  <child>
 			    <widget class="GtkLabel" id="CKLabelPNAdmin">
 			      <property name="visible">True</property>
-			      <property name="label" translatable="yes">&lt;b&gt;Fiche Personel Naviguant&lt;/b&gt;</property>
+			      <property name="label" translatable="yes">&lt;b&gt;Fiche Personnel Navigant&lt;/b&gt;</property>
 			      <property name="use_underline">False</property>
 			      <property name="use_markup">True</property>
 			      <property name="justify">GTK_JUSTIFY_LEFT</property>
@@ -3446,6 +3496,31 @@ Sfax (SFA)</property>
 					  <property name="visible">True</property>
 					  <property name="homogeneous">False</property>
 					  <property name="spacing">4</property>
+
+					  <child>
+					    <widget class="GtkLabel" id="CKLblPNAdminRech">
+					      <property name="visible">True</property>
+					      <property name="label" translatable="yes">ID ou nom :</property>
+					      <property name="use_underline">False</property>
+					      <property name="use_markup">False</property>
+					      <property name="justify">GTK_JUSTIFY_LEFT</property>
+					      <property name="wrap">False</property>
+					      <property name="selectable">False</property>
+					      <property name="xalign">0.5</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xpad">0</property>
+					      <property name="ypad">0</property>
+					      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					      <property name="width_chars">-1</property>
+					      <property name="single_line_mode">False</property>
+					      <property name="angle">0</property>
+					    </widget>
+					    <packing>
+					      <property name="padding">0</property>
+					      <property name="expand">False</property>
+					      <property name="fill">False</property>
+					    </packing>
+					  </child>
 
 					  <child>
 					    <widget class="GtkEntry" id="CKEntryPNAdminRech">
@@ -3523,8 +3598,8 @@ Sfax (SFA)</property>
 					</widget>
 					<packing>
 					  <property name="padding">0</property>
-					  <property name="expand">True</property>
-					  <property name="fill">True</property>
+					  <property name="expand">False</property>
+					  <property name="fill">False</property>
 					</packing>
 				      </child>
 
@@ -3570,8 +3645,8 @@ Sfax (SFA)</property>
 					</widget>
 					<packing>
 					  <property name="padding">0</property>
-					  <property name="expand">True</property>
-					  <property name="fill">True</property>
+					  <property name="expand">False</property>
+					  <property name="fill">False</property>
 					</packing>
 				      </child>
 				    </widget>
@@ -3648,7 +3723,7 @@ Sfax (SFA)</property>
 		      </child>
 		    </widget>
 		    <packing>
-		      <property name="tab_expand">True</property>
+		      <property name="tab_expand">False</property>
 		      <property name="tab_fill">True</property>
 		    </packing>
 		  </child>
@@ -4042,6 +4117,31 @@ Sfax (SFA)</property>
 			  <property name="spacing">6</property>
 
 			  <child>
+			    <widget class="GtkLabel" id="CKLblLicRech">
+			      <property name="visible">True</property>
+			      <property name="label" translatable="yes">ID, nom ou licence :</property>
+			      <property name="use_underline">False</property>
+			      <property name="use_markup">False</property>
+			      <property name="justify">GTK_JUSTIFY_LEFT</property>
+			      <property name="wrap">False</property>
+			      <property name="selectable">False</property>
+			      <property name="xalign">0.5</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+			      <property name="width_chars">-1</property>
+			      <property name="single_line_mode">False</property>
+			      <property name="angle">0</property>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+
+			  <child>
 			    <widget class="GtkEntry" id="CKEntryLicRech">
 			      <property name="visible">True</property>
 			      <property name="can_focus">True</property>
@@ -4063,7 +4163,7 @@ Sfax (SFA)</property>
 			  <child>
 			    <widget class="GtkComboBox" id="CKComboLicstatut">
 			      <property name="visible">True</property>
-			      <property name="items" translatable="yes">Tous les status
+			      <property name="items" translatable="yes">Tous les statuts
 Valide
 Expire Bientot
 Expiree</property>
@@ -4325,8 +4425,8 @@ CCA / PNC</property>
 				    </widget>
 				    <packing>
 				      <property name="padding">0</property>
-				      <property name="expand">True</property>
-				      <property name="fill">True</property>
+				      <property name="expand">False</property>
+				      <property name="fill">False</property>
 				    </packing>
 				  </child>
 
@@ -4380,8 +4480,8 @@ CCA / PNC</property>
 				    </widget>
 				    <packing>
 				      <property name="padding">0</property>
-				      <property name="expand">True</property>
-				      <property name="fill">True</property>
+				      <property name="expand">False</property>
+				      <property name="fill">False</property>
 				    </packing>
 				  </child>
 				</widget>
