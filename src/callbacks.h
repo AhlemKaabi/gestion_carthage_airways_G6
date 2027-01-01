@@ -166,5 +166,15 @@ on_AKboutonAvionsDisponibles_clicked   (GtkWidget       *objet_graphique,
                                         gpointer         user_data);
 
 void
-on_AKboutonPlacesDisponibles_clicked   (GtkWidget       *objet_graphique,
+actualiser_chiffres (GtkWidget *objet_graphique);
+
+void
+on_AKnotebookAvions_switch_page        (GtkWidget       *objet_graphique,
+                                        GtkNotebookPage *page,
+                                        guint            page_num,
+                                        gpointer         user_data);
+
+gboolean
+on_AKdrawingareaEtat_expose_event      (GtkWidget       *objet_graphique,
+                                        GdkEventExpose  *event,
                                         gpointer         user_data);

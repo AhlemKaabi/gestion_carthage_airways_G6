@@ -2,6 +2,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <time.h>
+#include <math.h>
 #include "avion.h"
 
 /* ================== Lire / ecrire une ligne ================== */
@@ -383,4 +384,49 @@ void avions_disponibles(char *fichier, Date d)
     }
     if (f != NULL) fclose(f);
     if (g != NULL) fclose(g);
+}
+
+
+/* ================== Chiffres : etat de la flotte ================== */
+
+/* Compte les avions par etat : nb[0] operationnels, nb[1] en maintenance, nb[2] hors service */
+void compter_etats(char *fichier, int nb[3])
+{
+    FILE *f = fopen(fichier, "r");
+    Avion a;
+    nb[0] = nb[1] = nb[2] = 0;
+    if (f == NULL)
+        return;
+    while (lire_avion(f, &a))
+    {
+        if (strcmp(a.etat, "Operationnel") == 0)
+            nb[0]++;
+        else if (strcmp(a.etat, "En_Maintenance") == 0)
+            nb[1]++;
+        else
+            nb[2]++;
+    }
+    fclose(f);
+}
+
+/* Dessine le disque dans le GtkDrawingArea : une part de couleur par etat */
+void dessiner_etats(GtkWidget *zone, int nb[3])
+{
+    double rouge[3] = {0.18, 0.96, 0.75};   /* vert, dore, rouge de la charte */
+    double vert[3]  = {0.80, 0.70, 0.22};
+    double bleu[3]  = {0.44, 0.00, 0.17};
+    double debut = -M_PI / 2, fin;          /* on commence en haut */
+    int i, total = nb[0] + nb[1] + nb[2];
+    cairo_t *cr = gdk_cairo_create(zone->window);
+
+    for (i = 0; i < 3 && total > 0; i++)
+    {
+        fin = debut + 2 * M_PI * nb[i] / total;   /* angle proportionnel */
+        cairo_set_source_rgb(cr, rouge[i], vert[i], bleu[i]);
+        cairo_move_to(cr, 110, 110);              /* centre du disque */
+        cairo_arc(cr, 110, 110, 100, debut, fin);
+        cairo_fill(cr);
+        debut = fin;
+    }
+    cairo_destroy(cr);
 }

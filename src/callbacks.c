@@ -181,6 +181,7 @@ on_COMboutonAdminAvions_clicked        (GtkButton       *button,
 {
   changer_page (GTK_WIDGET (button), PAGE_GESTION_AVIONS);
   afficher_avions (lookup_widget (GTK_WIDGET (button), "AKtreeviewAvions"), FICHIER_AVIONS, "");   // ADD THIS
+  actualiser_chiffres (GTK_WIDGET (button));
 }
 
 
@@ -361,6 +362,7 @@ on_AKboutonAccAjouterAvion_clicked
  
   afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", message, res == 1);
   afficher_avions (treeview, FICHIER_AVIONS, "");
+  actualiser_chiffres (objet_graphique);
 }
  
  
@@ -389,6 +391,7 @@ on_AKboutonModifierAvion_clicked
  
   afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", message, res == 1);
   afficher_avions (treeview, FICHIER_AVIONS, "");
+  actualiser_chiffres (objet_graphique);
 }
  
  
@@ -410,6 +413,7 @@ on_AKboutonSupprimerAvion_clicked
     afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", "Cette immatriculation n'existe pas.", 0);
  
   afficher_avions (treeview, FICHIER_AVIONS, "");
+  actualiser_chiffres (objet_graphique);
 }
  
  
@@ -561,7 +565,7 @@ on_AKboutonAvionsDisponibles_clicked   (GtkWidget       *objet_graphique,
   jour = lookup_widget (objet_graphique, "AKspinbuttonVolJour");
   mois = lookup_widget (objet_graphique, "AKspinbuttonVolMois");
   annee = lookup_widget (objet_graphique, "AKspinbuttonVolAnnee");
-  treeview = lookup_widget (objet_graphique, "AKtreeviewAvions");
+  treeview = lookup_widget (objet_graphique, "AKtreeviewDispo");
 
   d.jour = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (jour));
   d.mois = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (mois));
@@ -572,28 +576,52 @@ on_AKboutonAvionsDisponibles_clicked   (GtkWidget       *objet_graphique,
 }
 
 
+/* ---------------- Onglet Chiffres : etat de la flotte ---------------- */
+
+/* Met a jour les 4 labels (un carre de la couleur de sa part du disque)
+   et redessine le disque. */
 void
-on_AKboutonPlacesDisponibles_clicked   (GtkWidget       *objet_graphique,
-                                        gpointer         user_data)
+actualiser_chiffres (GtkWidget *objet_graphique)
 {
-  GtkWidget *input, *spin;
-  char immat[10];
-  char message[100];
-  int reservees, places;
+  int nb[3];
+  char texte[120];
 
-  input = lookup_widget (objet_graphique, "AKtextImmatriculation");
-  spin = lookup_widget (objet_graphique, "AKspinbuttonPlacesReservees");
+  compter_etats (FICHIER_AVIONS, nb);
 
-  strcpy (immat, gtk_entry_get_text (GTK_ENTRY (input)));
-  reservees = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (spin));
+  sprintf (texte, "<span foreground=\"#2ECC70\">\xe2\x96\xa0</span> Operationnels : %d", nb[0]);
+  gtk_label_set_markup (GTK_LABEL (lookup_widget (objet_graphique, "AKlabelNbOperationnel")), texte);
+  sprintf (texte, "<span foreground=\"#F5B300\">\xe2\x96\xa0</span> En maintenance : %d", nb[1]);
+  gtk_label_set_markup (GTK_LABEL (lookup_widget (objet_graphique, "AKlabelNbMaintenance")), texte);
+  sprintf (texte, "<span foreground=\"#BF382B\">\xe2\x96\xa0</span> Hors service : %d", nb[2]);
+  gtk_label_set_markup (GTK_LABEL (lookup_widget (objet_graphique, "AKlabelNbHorsService")), texte);
+  sprintf (texte, "<b>Total : %d</b>", nb[0] + nb[1] + nb[2]);
+  gtk_label_set_markup (GTK_LABEL (lookup_widget (objet_graphique, "AKlabelNbTotal")), texte);
 
-  places = places_disponibles (FICHIER_AVIONS, immat, reservees);
-
-  if (places == -1)
-    strcpy (message, "Choisissez d'abord un avion (double-clic).");
-  else
-    sprintf (message, "%s : %d places disponibles.", immat, places);
-
-  afficher_message (objet_graphique, "AKlabelSuccesAvions", "AKlabelErreurAvions", message, places != -1);
+  gtk_widget_queue_draw (lookup_widget (objet_graphique, "AKdrawingareaEtat"));
 }
 
+
+/* Clic sur un onglet de la page avions : page 1 = Chiffres -> on met a jour */
+void
+on_AKnotebookAvions_switch_page        (GtkWidget       *objet_graphique,
+                                        GtkNotebookPage *page,
+                                        guint            page_num,
+                                        gpointer         user_data)
+{
+  if (page_num == 1)
+    actualiser_chiffres (objet_graphique);
+}
+
+
+/* GTK appelle ce callback chaque fois que le disque doit etre dessine */
+gboolean
+on_AKdrawingareaEtat_expose_event      (GtkWidget       *objet_graphique,
+                                        GdkEventExpose  *event,
+                                        gpointer         user_data)
+{
+  int nb[3];
+
+  compter_etats (FICHIER_AVIONS, nb);
+  dessiner_etats (objet_graphique, nb);
+  return FALSE;
+}

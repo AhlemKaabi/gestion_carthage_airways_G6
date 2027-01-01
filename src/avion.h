@@ -41,5 +41,9 @@ int places_disponibles(char *fichier, char *immat, int places_reservees); /* -1 
 
 void avions_disponibles(char *fichier, Date d);
 
+/* --- Chiffres : etat de la flotte (disque) --- */
+void compter_etats(char *fichier, int nb[3]);   /* nb[0] op, nb[1] maint, nb[2] HS */
+void dessiner_etats(GtkWidget *zone, int nb[3]);
+
 
 #endif
