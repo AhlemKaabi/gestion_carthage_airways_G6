@@ -32,7 +32,15 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMwindowPrincipale;
   GdkPixbuf *COMwindowPrincipale_icon_pixbuf;
   GtkWidget *COMvboxPrincipale;
+  GtkWidget *COMhboxEntete;
   GtkWidget *COMimageEntete;
+  GtkWidget *COMvboxReseaux;
+  GtkWidget *COMboutonFacebook;
+  GtkWidget *COMimageFacebook;
+  GtkWidget *COMboutonInstagram;
+  GtkWidget *COMimageInstagram;
+  GtkWidget *COMboutonLinkedin;
+  GtkWidget *COMimageLinkedin;
   GtkWidget *COMnotebookPrincipal;
   GtkWidget *COMvboxAccueil;
   GtkWidget *COMimageAccueil;
@@ -225,12 +233,16 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMalignmentRetourAeroports;
   GtkWidget *COMboutonSecRetourAeroports;
   GtkWidget *COMlabelOngletGestionAeroports;
+  GtkTooltips *tooltips;
+
+  tooltips = gtk_tooltips_new ();
 
   COMwindowPrincipale = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_widget_set_name (COMwindowPrincipale, "COMwindowPrincipale");
+  gtk_widget_set_size_request (COMwindowPrincipale, 1200, 720);
   gtk_window_set_title (GTK_WINDOW (COMwindowPrincipale), "Carthage Airways");
   gtk_window_set_position (GTK_WINDOW (COMwindowPrincipale), GTK_WIN_POS_CENTER);
-  gtk_window_set_default_size (GTK_WINDOW (COMwindowPrincipale), 900, 600);
+  gtk_window_set_default_size (GTK_WINDOW (COMwindowPrincipale), 1200, 720);
   gtk_window_set_resizable (GTK_WINDOW (COMwindowPrincipale), FALSE);
   COMwindowPrincipale_icon_pixbuf = create_pixbuf ("icone_application_48.png");
   if (COMwindowPrincipale_icon_pixbuf)
@@ -244,10 +256,59 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (COMvboxPrincipale);
   gtk_container_add (GTK_CONTAINER (COMwindowPrincipale), COMvboxPrincipale);
 
-  COMimageEntete = create_pixmap (COMwindowPrincipale, "bandeau_entete_900x110.png");
+  COMhboxEntete = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (COMhboxEntete, "COMhboxEntete");
+  gtk_widget_show (COMhboxEntete);
+  gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMhboxEntete, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (COMhboxEntete, -1, 110);
+
+  COMimageEntete = create_pixmap (COMwindowPrincipale, "bandeau_entete_1150x110.png");
   gtk_widget_set_name (COMimageEntete, "COMimageEntete");
   gtk_widget_show (COMimageEntete);
-  gtk_box_pack_start (GTK_BOX (COMvboxPrincipale), COMimageEntete, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (COMhboxEntete), COMimageEntete, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (COMimageEntete), 0, 0.5);
+
+  COMvboxReseaux = gtk_vbox_new (TRUE, 0);
+  gtk_widget_set_name (COMvboxReseaux, "COMvboxReseaux");
+  gtk_widget_show (COMvboxReseaux);
+  gtk_box_pack_start (GTK_BOX (COMhboxEntete), COMvboxReseaux, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (COMvboxReseaux, 50, -1);
+
+  COMboutonFacebook = gtk_button_new ();
+  gtk_widget_set_name (COMboutonFacebook, "COMboutonFacebook");
+  gtk_widget_show (COMboutonFacebook);
+  gtk_box_pack_start (GTK_BOX (COMvboxReseaux), COMboutonFacebook, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, COMboutonFacebook, "Carthage Airways sur Facebook", NULL);
+  gtk_button_set_focus_on_click (GTK_BUTTON (COMboutonFacebook), FALSE);
+
+  COMimageFacebook = create_pixmap (COMwindowPrincipale, "facebook_24.png");
+  gtk_widget_set_name (COMimageFacebook, "COMimageFacebook");
+  gtk_widget_show (COMimageFacebook);
+  gtk_container_add (GTK_CONTAINER (COMboutonFacebook), COMimageFacebook);
+
+  COMboutonInstagram = gtk_button_new ();
+  gtk_widget_set_name (COMboutonInstagram, "COMboutonInstagram");
+  gtk_widget_show (COMboutonInstagram);
+  gtk_box_pack_start (GTK_BOX (COMvboxReseaux), COMboutonInstagram, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, COMboutonInstagram, "Carthage Airways sur Instagram", NULL);
+  gtk_button_set_focus_on_click (GTK_BUTTON (COMboutonInstagram), FALSE);
+
+  COMimageInstagram = create_pixmap (COMwindowPrincipale, "instagram_24.png");
+  gtk_widget_set_name (COMimageInstagram, "COMimageInstagram");
+  gtk_widget_show (COMimageInstagram);
+  gtk_container_add (GTK_CONTAINER (COMboutonInstagram), COMimageInstagram);
+
+  COMboutonLinkedin = gtk_button_new ();
+  gtk_widget_set_name (COMboutonLinkedin, "COMboutonLinkedin");
+  gtk_widget_show (COMboutonLinkedin);
+  gtk_box_pack_start (GTK_BOX (COMvboxReseaux), COMboutonLinkedin, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, COMboutonLinkedin, "Carthage Airways sur LinkedIn", NULL);
+  gtk_button_set_focus_on_click (GTK_BUTTON (COMboutonLinkedin), FALSE);
+
+  COMimageLinkedin = create_pixmap (COMwindowPrincipale, "linkedin_24.png");
+  gtk_widget_set_name (COMimageLinkedin, "COMimageLinkedin");
+  gtk_widget_show (COMimageLinkedin);
+  gtk_container_add (GTK_CONTAINER (COMboutonLinkedin), COMimageLinkedin);
 
   COMnotebookPrincipal = gtk_notebook_new ();
   gtk_widget_set_name (COMnotebookPrincipal, "COMnotebookPrincipal");
@@ -1548,6 +1609,15 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMwindowPrincipale, "destroy",
                     G_CALLBACK (on_COMwindowPrincipale_destroy),
                     NULL);
+  g_signal_connect ((gpointer) COMboutonFacebook, "clicked",
+                    G_CALLBACK (on_COMboutonFacebook_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) COMboutonInstagram, "clicked",
+                    G_CALLBACK (on_COMboutonInstagram_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) COMboutonLinkedin, "clicked",
+                    G_CALLBACK (on_COMboutonLinkedin_clicked),
+                    NULL);
   g_signal_connect ((gpointer) COMboutonAccConnexion, "clicked",
                     G_CALLBACK (on_COMboutonAccConnexion_clicked),
                     NULL);
@@ -1645,7 +1715,15 @@ create_COMwindowPrincipale (void)
   /* Store pointers to all widgets, for use by lookup_widget(). */
   GLADE_HOOKUP_OBJECT_NO_REF (COMwindowPrincipale, COMwindowPrincipale, "COMwindowPrincipale");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxPrincipale, "COMvboxPrincipale");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMhboxEntete, "COMhboxEntete");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageEntete, "COMimageEntete");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxReseaux, "COMvboxReseaux");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonFacebook, "COMboutonFacebook");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageFacebook, "COMimageFacebook");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonInstagram, "COMboutonInstagram");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageInstagram, "COMimageInstagram");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonLinkedin, "COMboutonLinkedin");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageLinkedin, "COMimageLinkedin");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMnotebookPrincipal, "COMnotebookPrincipal");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxAccueil, "COMvboxAccueil");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMimageAccueil, "COMimageAccueil");
@@ -1836,6 +1914,7 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourAeroports, "COMalignmentRetourAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourAeroports, "COMboutonSecRetourAeroports");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionAeroports, "COMlabelOngletGestionAeroports");
+  GLADE_HOOKUP_OBJECT_NO_REF (COMwindowPrincipale, tooltips, "tooltips");
 
   return COMwindowPrincipale;
 }
