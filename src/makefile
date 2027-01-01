@@ -13,7 +13,7 @@ OBJ_COMMUN = main.o interface.o callbacks.o support.o outils.o auth.o
 # Chacun remplit SEULEMENT sa ligne (ex. MOD_AVIONS = avion.o)
 # et decommente SA regle plus bas.
 
-MOD_PASSAGERS =
+MOD_PASSAGERS = passager.o passager_ui.o
 
 MOD_VOLS =
 
