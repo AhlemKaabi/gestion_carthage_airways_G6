@@ -150,6 +150,8 @@ create_COMwindowPrincipale (void)
   GtkWidget *COMvboxGestionVols;
   GtkWidget *COMlabelTitreGestionVols;
   GtkWidget *MMvboxVols;
+  GtkWidget *MMnotebookVols;
+  GtkWidget *MMvboxOngletInfos;
   GtkWidget *MMframeInfos;
   GtkWidget *MMframeInfosAlign;
   GtkWidget *MMtableInfos;
@@ -174,7 +176,9 @@ create_COMwindowPrincipale (void)
   GtkWidget *MMlabel_4_2_984;
   GtkWidget *MMlabel_4_3_984;
   GtkWidget *MMentryDuree;
+  GtkWidget *MMhboxAvion;
   GtkWidget *MMcomboAvion;
+  GtkWidget *MMbtnAffecterAvion;
   GtkObject *MMspinNbPass_adj;
   GtkWidget *MMspinNbPass;
   GtkWidget *MMentryPrix;
@@ -191,10 +195,9 @@ create_COMwindowPrincipale (void)
   GtkWidget *MMbtnAjouter;
   GtkWidget *MMbtnModifier;
   GtkWidget *MMbtnSupprimer;
-  GtkWidget *MMbtnAffecterAvion;
   GtkWidget *MMbtnVider;
-  GtkWidget *MMlabelSuccesVols;
-  GtkWidget *MMlabelErreurVols;
+  GtkWidget *MMlabelOngletInfos;
+  GtkWidget *MMvboxOngletListe;
   GtkWidget *MMframeRecherche;
   GtkWidget *MMframeRechercheAlign;
   GtkWidget *MMtableRecherche;
@@ -210,6 +213,9 @@ create_COMwindowPrincipale (void)
   GtkWidget *MMframeRechercheTitre;
   GtkWidget *MMscrollVols;
   GtkWidget *MMtreeVols;
+  GtkWidget *MMlabelOngletListe;
+  GtkWidget *MMlabelSuccesVols;
+  GtkWidget *MMlabelErreurVols;
   GtkWidget *COMalignmentRetourVols;
   GtkWidget *COMboutonSecRetourVols;
   GtkWidget *COMlabelOngletGestionVols;
@@ -1042,10 +1048,21 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (MMvboxVols);
   gtk_box_pack_start (GTK_BOX (COMvboxGestionVols), MMvboxVols, TRUE, TRUE, 0);
 
+  MMnotebookVols = gtk_notebook_new ();
+  gtk_widget_set_name (MMnotebookVols, "MMnotebookVols");
+  gtk_widget_show (MMnotebookVols);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMnotebookVols, TRUE, TRUE, 0);
+
+  MMvboxOngletInfos = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (MMvboxOngletInfos, "MMvboxOngletInfos");
+  gtk_widget_show (MMvboxOngletInfos);
+  gtk_container_add (GTK_CONTAINER (MMnotebookVols), MMvboxOngletInfos);
+  gtk_container_set_border_width (GTK_CONTAINER (MMvboxOngletInfos), 4);
+
   MMframeInfos = gtk_frame_new (NULL);
   gtk_widget_set_name (MMframeInfos, "MMframeInfos");
   gtk_widget_show (MMframeInfos);
-  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMframeInfos, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (MMvboxOngletInfos), MMframeInfos, FALSE, FALSE, 0);
 
   MMframeInfosAlign = gtk_alignment_new (0.5, 0.5, 1, 1);
   gtk_widget_set_name (MMframeInfosAlign, "MMframeInfosAlign");
@@ -1249,14 +1266,22 @@ create_COMwindowPrincipale (void)
   gtk_editable_set_editable (GTK_EDITABLE (MMentryDuree), FALSE);
   gtk_entry_set_invisible_char (GTK_ENTRY (MMentryDuree), 9679);
 
+  MMhboxAvion = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (MMhboxAvion, "MMhboxAvion");
+  gtk_widget_show (MMhboxAvion);
+  gtk_table_attach (GTK_TABLE (MMtableInfos), MMhboxAvion, 1, 2, 5, 6,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
   MMcomboAvion = gtk_combo_box_new_text ();
   gtk_widget_set_name (MMcomboAvion, "MMcomboAvion");
   gtk_widget_show (MMcomboAvion);
-  gtk_table_attach (GTK_TABLE (MMtableInfos), MMcomboAvion, 1, 2, 5, 6,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAvion), "A320-TS01");
-  gtk_combo_box_append_text (GTK_COMBO_BOX (MMcomboAvion), "A319-TS02");
+  gtk_box_pack_start (GTK_BOX (MMhboxAvion), MMcomboAvion, TRUE, TRUE, 0);
+
+  MMbtnAffecterAvion = gtk_button_new_with_mnemonic ("Affecter avion");
+  gtk_widget_set_name (MMbtnAffecterAvion, "MMbtnAffecterAvion");
+  gtk_widget_show (MMbtnAffecterAvion);
+  gtk_box_pack_start (GTK_BOX (MMhboxAvion), MMbtnAffecterAvion, FALSE, FALSE, 0);
 
   MMspinNbPass_adj = gtk_adjustment_new (0, 0, 500, 1, 10, 0);
   MMspinNbPass = gtk_spin_button_new (GTK_ADJUSTMENT (MMspinNbPass_adj), 1, 0);
@@ -1335,7 +1360,7 @@ create_COMwindowPrincipale (void)
   MMhboxBoutons = gtk_hbox_new (FALSE, 8);
   gtk_widget_set_name (MMhboxBoutons, "MMhboxBoutons");
   gtk_widget_show (MMhboxBoutons);
-  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMhboxBoutons, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (MMvboxOngletInfos), MMhboxBoutons, FALSE, FALSE, 0);
 
   MMbtnAjouter = gtk_button_new_with_mnemonic ("Ajouter");
   gtk_widget_set_name (MMbtnAjouter, "MMbtnAjouter");
@@ -1352,30 +1377,27 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (MMbtnSupprimer);
   gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnSupprimer, FALSE, FALSE, 0);
 
-  MMbtnAffecterAvion = gtk_button_new_with_mnemonic ("Affecter avion");
-  gtk_widget_set_name (MMbtnAffecterAvion, "MMbtnAffecterAvion");
-  gtk_widget_show (MMbtnAffecterAvion);
-  gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnAffecterAvion, FALSE, FALSE, 0);
-
   MMbtnVider = gtk_button_new_with_mnemonic ("Vider");
   gtk_widget_set_name (MMbtnVider, "MMbtnVider");
   gtk_widget_show (MMbtnVider);
   gtk_box_pack_start (GTK_BOX (MMhboxBoutons), MMbtnVider, FALSE, FALSE, 0);
 
-  MMlabelSuccesVols = gtk_label_new ("\n");
-  gtk_widget_set_name (MMlabelSuccesVols, "MMlabelSuccesVols");
-  gtk_widget_show (MMlabelSuccesVols);
-  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMlabelSuccesVols, FALSE, FALSE, 0);
+  MMlabelOngletInfos = gtk_label_new ("Informations du vol");
+  gtk_widget_set_name (MMlabelOngletInfos, "MMlabelOngletInfos");
+  gtk_widget_show (MMlabelOngletInfos);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (MMnotebookVols), gtk_notebook_get_nth_page (GTK_NOTEBOOK (MMnotebookVols), 0), MMlabelOngletInfos);
+  gtk_label_set_justify (GTK_LABEL (MMlabelOngletInfos), GTK_JUSTIFY_CENTER);
 
-  MMlabelErreurVols = gtk_label_new ("\n");
-  gtk_widget_set_name (MMlabelErreurVols, "MMlabelErreurVols");
-  gtk_widget_show (MMlabelErreurVols);
-  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMlabelErreurVols, FALSE, FALSE, 0);
+  MMvboxOngletListe = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (MMvboxOngletListe, "MMvboxOngletListe");
+  gtk_widget_show (MMvboxOngletListe);
+  gtk_container_add (GTK_CONTAINER (MMnotebookVols), MMvboxOngletListe);
+  gtk_container_set_border_width (GTK_CONTAINER (MMvboxOngletListe), 4);
 
   MMframeRecherche = gtk_frame_new (NULL);
   gtk_widget_set_name (MMframeRecherche, "MMframeRecherche");
   gtk_widget_show (MMframeRecherche);
-  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMframeRecherche, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (MMvboxOngletListe), MMframeRecherche, FALSE, FALSE, 0);
 
   MMframeRechercheAlign = gtk_alignment_new (0.5, 0.5, 1, 1);
   gtk_widget_set_name (MMframeRechercheAlign, "MMframeRechercheAlign");
@@ -1450,7 +1472,7 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (MMbtnFiltrer);
   gtk_box_pack_start (GTK_BOX (MMhboxFiltre), MMbtnFiltrer, FALSE, FALSE, 0);
 
-  MMbtnReset = gtk_button_new_with_mnemonic ("Reset");
+  MMbtnReset = gtk_button_new_with_mnemonic ("R\303\251initialiser");
   gtk_widget_set_name (MMbtnReset, "MMbtnReset");
   gtk_widget_show (MMbtnReset);
   gtk_box_pack_start (GTK_BOX (MMhboxFiltre), MMbtnReset, FALSE, FALSE, 0);
@@ -1464,7 +1486,7 @@ create_COMwindowPrincipale (void)
   MMscrollVols = gtk_scrolled_window_new (NULL, NULL);
   gtk_widget_set_name (MMscrollVols, "MMscrollVols");
   gtk_widget_show (MMscrollVols);
-  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMscrollVols, TRUE, TRUE, 0);
+  gtk_box_pack_start (GTK_BOX (MMvboxOngletListe), MMscrollVols, TRUE, TRUE, 0);
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (MMscrollVols), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
   gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (MMscrollVols), GTK_SHADOW_IN);
 
@@ -1472,6 +1494,22 @@ create_COMwindowPrincipale (void)
   gtk_widget_set_name (MMtreeVols, "MMtreeVols");
   gtk_widget_show (MMtreeVols);
   gtk_container_add (GTK_CONTAINER (MMscrollVols), MMtreeVols);
+
+  MMlabelOngletListe = gtk_label_new ("Liste des vols");
+  gtk_widget_set_name (MMlabelOngletListe, "MMlabelOngletListe");
+  gtk_widget_show (MMlabelOngletListe);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (MMnotebookVols), gtk_notebook_get_nth_page (GTK_NOTEBOOK (MMnotebookVols), 1), MMlabelOngletListe);
+  gtk_label_set_justify (GTK_LABEL (MMlabelOngletListe), GTK_JUSTIFY_CENTER);
+
+  MMlabelSuccesVols = gtk_label_new ("");
+  gtk_widget_set_name (MMlabelSuccesVols, "MMlabelSuccesVols");
+  gtk_widget_show (MMlabelSuccesVols);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMlabelSuccesVols, FALSE, FALSE, 0);
+
+  MMlabelErreurVols = gtk_label_new ("");
+  gtk_widget_set_name (MMlabelErreurVols, "MMlabelErreurVols");
+  gtk_widget_show (MMlabelErreurVols);
+  gtk_box_pack_start (GTK_BOX (MMvboxVols), MMlabelErreurVols, FALSE, FALSE, 0);
 
   COMalignmentRetourVols = gtk_alignment_new (0.5, 0.5, 0, 1);
   gtk_widget_set_name (COMalignmentRetourVols, "COMalignmentRetourVols");
@@ -1672,6 +1710,9 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) COMboutonSecRetourPassagers, "clicked",
                     G_CALLBACK (on_COMboutonSecRetourAdmin_clicked),
                     NULL);
+  g_signal_connect ((gpointer) MMbtnAffecterAvion, "clicked",
+                    G_CALLBACK (on_MMbtnAffecterAvion_clicked),
+                    NULL);
   g_signal_connect ((gpointer) MMbtnAjouter, "clicked",
                     G_CALLBACK (on_MMbtnAjouter_clicked),
                     NULL);
@@ -1680,9 +1721,6 @@ create_COMwindowPrincipale (void)
                     NULL);
   g_signal_connect ((gpointer) MMbtnSupprimer, "clicked",
                     G_CALLBACK (on_MMbtnSupprimer_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) MMbtnAffecterAvion, "clicked",
-                    G_CALLBACK (on_MMbtnAffecterAvion_clicked),
                     NULL);
   g_signal_connect ((gpointer) MMbtnVider, "clicked",
                     G_CALLBACK (on_MMbtnVider_clicked),
@@ -1833,6 +1871,8 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMvboxGestionVols, "COMvboxGestionVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelTitreGestionVols, "COMlabelTitreGestionVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMvboxVols, "MMvboxVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMnotebookVols, "MMnotebookVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMvboxOngletInfos, "MMvboxOngletInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeInfos, "MMframeInfos");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeInfosAlign, "MMframeInfosAlign");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtableInfos, "MMtableInfos");
@@ -1857,7 +1897,9 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_4_2_984, "MMlabel_4_2_984");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_4_3_984, "MMlabel_4_3_984");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryDuree, "MMentryDuree");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMhboxAvion, "MMhboxAvion");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMcomboAvion, "MMcomboAvion");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnAffecterAvion, "MMbtnAffecterAvion");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMspinNbPass, "MMspinNbPass");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMentryPrix, "MMentryPrix");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabel_6_0_984, "MMlabel_6_0_984");
@@ -1872,10 +1914,9 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnAjouter, "MMbtnAjouter");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnModifier, "MMbtnModifier");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnSupprimer, "MMbtnSupprimer");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnAffecterAvion, "MMbtnAffecterAvion");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMbtnVider, "MMbtnVider");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelSuccesVols, "MMlabelSuccesVols");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelErreurVols, "MMlabelErreurVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelOngletInfos, "MMlabelOngletInfos");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMvboxOngletListe, "MMvboxOngletListe");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRecherche, "MMframeRecherche");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechercheAlign, "MMframeRechercheAlign");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtableRecherche, "MMtableRecherche");
@@ -1891,6 +1932,9 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMframeRechercheTitre, "MMframeRechercheTitre");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMscrollVols, "MMscrollVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMtreeVols, "MMtreeVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelOngletListe, "MMlabelOngletListe");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelSuccesVols, "MMlabelSuccesVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, MMlabelErreurVols, "MMlabelErreurVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourVols, "COMalignmentRetourVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMboutonSecRetourVols, "COMboutonSecRetourVols");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMlabelOngletGestionVols, "COMlabelOngletGestionVols");

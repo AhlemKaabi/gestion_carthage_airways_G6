@@ -648,8 +648,11 @@ void vols_supprimer(GtkWidget *w)
         return;
     }
     d = gtk_message_dialog_new(GTK_WINDOW(gtk_widget_get_toplevel(w)),
-            GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION, GTK_BUTTONS_YES_NO,
+            GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE,
             "Supprimer le vol %s ?", num);
+    /* boutons en francais (GTK_BUTTONS_YES_NO les affiche en anglais) */
+    gtk_dialog_add_buttons(GTK_DIALOG(d), "Non", GTK_RESPONSE_NO,
+                           "Oui", GTK_RESPONSE_YES, NULL);
     rep = gtk_dialog_run(GTK_DIALOG(d));
     gtk_widget_destroy(d);
     if (rep != GTK_RESPONSE_YES)
@@ -699,6 +702,7 @@ void vols_choisir(GtkWidget *tree, GtkTreePath *path)
     if (numero_ligne(tree, path, num) && chercher_vol(FICHIER_VOLS, num, &v))
     {
         remplir_formulaire(tree, v);
+        changer_onglet(tree, "MMnotebookVols", 0);  /* onglet 0 = Informations du vol */
         message(tree, "Vol sélectionné.", 1);
     }
 }
