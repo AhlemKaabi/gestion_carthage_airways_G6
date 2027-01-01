@@ -365,6 +365,90 @@ int places_disponibles(char *fichier, char *immat, int places_reservees)
     return a.capacite - places_reservees;
 }
 
+/* PlacesReservees d'un vol = ses reservations non annulees */
+int places_reservees_vol(char *num_vol)
+{
+    FILE *f = fopen(FICHIER_RES_AV, "r");
+    char ligne[256], vol[20], statut[20];
+    int n = 0;
+    if (f == NULL)
+        return 0;
+    while (fgets(ligne, sizeof ligne, f) != NULL)      /* une ligne = une reservation */
+        if (sscanf(ligne, "%*s %*s %19s %*d %*d %*d %*s %*s %*d %*d %*d %*s %19s", vol, statut) == 2
+            && strcmp(vol, num_vol) == 0 && strcmp(statut, "Annulee") != 0)
+            n++;
+    fclose(f);
+    return n;
+}
+
+/* Tableau des places. d.jour = 0 : tous les vols ; sinon ceux de la date d.
+   Retourne le nombre de vols affiches. */
+int afficher_places_vols(GtkWidget *liste, Date d)
+{
+    char *titres[] = {"Vol", "Date", "Trajet", "Avion", "Capacite", "Reservees", "Disponibles"};
+    char ligne[256], num[10], dep[20], arr[20], immat[10], trajet[50], date[40];
+    GtkListStore *store;
+    GtkTreeIter iter;
+    Date v;
+    Avion a;
+    FILE *f;
+    int i, statut, reservees, n = 0;
+
+    if (gtk_tree_view_get_model(GTK_TREE_VIEW(liste)) == NULL)
+        for (i = 0; i < 7; i++)
+            gtk_tree_view_append_column(GTK_TREE_VIEW(liste),
+                gtk_tree_view_column_new_with_attributes(titres[i],
+                    gtk_cell_renderer_text_new(), "text", i, NULL));
+
+    store = gtk_list_store_new(7, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
+                               G_TYPE_STRING, G_TYPE_INT, G_TYPE_INT, G_TYPE_INT);
+    f = fopen(FICHIER_VOLS_AV, "r");
+    if (f != NULL)
+    {
+        while (fgets(ligne, sizeof ligne, f) != NULL)  /* une ligne = un vol */
+        {
+            if (sscanf(ligne, "%9s %19s %19s %d/%d/%d %*s %*s %*s %*s %*d %9s %*d %*d %d",
+                       num, dep, arr, &v.jour, &v.mois, &v.annee, immat, &statut) != 8)
+                continue;                       /* ligne vide ou incomplete */
+            if (statut == 0)
+                continue;                       /* vol annule */
+            if (d.jour != 0 && comparer_dates(v, d) != 0)
+                continue;                       /* pas la bonne date */
+            if (!chercher_avion(FICHIER_AVIONS, immat, &a))
+                continue;                       /* vol sans avion affecte */
+            reservees = places_reservees_vol(num);
+            sprintf(trajet, "%s - %s", dep, arr);
+            sprintf(date, "%02d/%02d/%04d", v.jour, v.mois, v.annee);
+            gtk_list_store_append(store, &iter);
+            gtk_list_store_set(store, &iter, 0, num, 1, date, 2, trajet, 3, immat, 4, a.capacite,
+                               5, reservees, 6, places_disponibles(FICHIER_AVIONS, immat, reservees), -1);
+            n++;
+        }
+        fclose(f);
+    }
+    gtk_tree_view_set_model(GTK_TREE_VIEW(liste), GTK_TREE_MODEL(store));
+    g_object_unref(store);
+    return n;
+}
+
+/* 1 si l'avion a deja un vol programme ce jour-la, 0 sinon */
+int avion_a_un_vol(char *immat, Date d)
+{
+    FILE *f = fopen(FICHIER_VOLS_AV, "r");
+    char ligne[256], x[10];
+    Date v;
+    int statut, res = 0;
+    if (f == NULL)
+        return 0;
+    while (fgets(ligne, sizeof ligne, f) != NULL)
+        if (sscanf(ligne, "%*s %*s %*s %d/%d/%d %*s %*s %*s %*s %*d %9s %*d %*d %d",
+                   &v.jour, &v.mois, &v.annee, x, &statut) == 5
+            && statut == 1 && strcmp(x, immat) == 0 && comparer_dates(v, d) == 0)
+            res = 1;
+    fclose(f);
+    return res;
+}
+
 /* Copie dans FICHIER_DISPO les avions utilisables a la date d */
 void avions_disponibles(char *fichier, Date d)
 {
@@ -378,7 +462,8 @@ void avions_disponibles(char *fichier, Date d)
         while (lire_avion(f, &a))
         {
             if (strcmp(a.etat, "Operationnel") == 0
-                && comparer_dates(d, a.prochaine_echeance) < 0)
+                && comparer_dates(d, a.prochaine_echeance) < 0
+                && !avion_a_un_vol(a.immatriculation, d))   /* pas deja pris ce jour-la */
                 ecrire_avion(g, a);
         }
     }

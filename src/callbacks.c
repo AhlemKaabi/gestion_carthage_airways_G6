@@ -576,6 +576,46 @@ on_AKboutonAvionsDisponibles_clicked   (GtkWidget       *objet_graphique,
 }
 
 
+/* ---------------- Onglet Chiffres : places par vol ---------------- */
+
+/* Rechercher : les vols de la date choisie */
+void
+on_AKboutonRechercherPlaces_clicked    (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  Date d;
+  int n;
+  char texte[30];
+
+  d.jour = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet_graphique, "AKspinbuttonPlacesJour")));
+  d.mois = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet_graphique, "AKspinbuttonPlacesMois")));
+  d.annee = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (lookup_widget (objet_graphique, "AKspinbuttonPlacesAnnee")));
+
+  n = afficher_places_vols (lookup_widget (objet_graphique, "AKtreeviewPlaces"), d);
+  sprintf (texte, "%d vol(s)", n);
+  gtk_label_set_text (GTK_LABEL (lookup_widget (objet_graphique, "AKlabelNbVols")), texte);
+}
+
+
+/* Tous les vols : jour = 0 veut dire "pas de filtre sur la date" */
+void
+on_AKboutonSecTousVols_clicked         (GtkWidget       *objet_graphique,
+                                        gpointer         user_data)
+{
+  Date d;
+  int n;
+  char texte[30];
+
+  d.jour = 0;
+  d.mois = 0;
+  d.annee = 0;
+
+  n = afficher_places_vols (lookup_widget (objet_graphique, "AKtreeviewPlaces"), d);
+  sprintf (texte, "%d vol(s)", n);
+  gtk_label_set_text (GTK_LABEL (lookup_widget (objet_graphique, "AKlabelNbVols")), texte);
+}
+
+
 /* ---------------- Onglet Chiffres : etat de la flotte ---------------- */
 
 /* Met a jour les 4 labels (un carre de la couleur de sa part du disque)

@@ -166,6 +166,14 @@ on_AKboutonAvionsDisponibles_clicked   (GtkWidget       *objet_graphique,
                                         gpointer         user_data);
 
 void
+on_AKboutonRechercherPlaces_clicked    (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+
+void
+on_AKboutonSecTousVols_clicked         (GtkWidget       *objet_graphique,
+                                        gpointer         user_data);
+
+void
 actualiser_chiffres (GtkWidget *objet_graphique);
 
 void

@@ -218,6 +218,19 @@ create_COMwindowPrincipale (void)
   GtkWidget *AKboutonAvionsDisponibles;
   GtkWidget *AKscrolledwindowDispo;
   GtkWidget *AKtreeviewDispo;
+  GtkWidget *AKlabelSousPlaces;
+  GtkWidget *AKhboxPlaces;
+  GtkObject *AKspinbuttonPlacesJour_adj;
+  GtkWidget *AKspinbuttonPlacesJour;
+  GtkObject *AKspinbuttonPlacesMois_adj;
+  GtkWidget *AKspinbuttonPlacesMois;
+  GtkObject *AKspinbuttonPlacesAnnee_adj;
+  GtkWidget *AKspinbuttonPlacesAnnee;
+  GtkWidget *AKboutonRechercherPlaces;
+  GtkWidget *AKboutonSecTousVols;
+  GtkWidget *AKlabelNbVols;
+  GtkWidget *AKscrolledwindowPlaces;
+  GtkWidget *AKtreeviewPlaces;
   GtkWidget *AKvboxEtat;
   GtkWidget *AKlabelSousEtat;
   GtkWidget *AKdrawingareaEtat;
@@ -1380,6 +1393,69 @@ create_COMwindowPrincipale (void)
   gtk_container_add (GTK_CONTAINER (AKscrolledwindowDispo), AKtreeviewDispo);
   gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (AKtreeviewDispo), TRUE);
 
+  AKlabelSousPlaces = gtk_label_new ("Places par vol");
+  gtk_widget_set_name (AKlabelSousPlaces, "AKlabelSousPlaces");
+  gtk_widget_show (AKlabelSousPlaces);
+  gtk_box_pack_start (GTK_BOX (AKvboxDispo), AKlabelSousPlaces, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelSousPlaces), 0, 0.5);
+
+  AKhboxPlaces = gtk_hbox_new (FALSE, 4);
+  gtk_widget_set_name (AKhboxPlaces, "AKhboxPlaces");
+  gtk_widget_show (AKhboxPlaces);
+  gtk_box_pack_start (GTK_BOX (AKvboxDispo), AKhboxPlaces, FALSE, FALSE, 0);
+
+  AKspinbuttonPlacesJour_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  AKspinbuttonPlacesJour = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonPlacesJour_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonPlacesJour, "AKspinbuttonPlacesJour");
+  gtk_widget_show (AKspinbuttonPlacesJour);
+  gtk_box_pack_start (GTK_BOX (AKhboxPlaces), AKspinbuttonPlacesJour, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonPlacesJour), TRUE);
+
+  AKspinbuttonPlacesMois_adj = gtk_adjustment_new (1, 1, 12, 1, 10, 0);
+  AKspinbuttonPlacesMois = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonPlacesMois_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonPlacesMois, "AKspinbuttonPlacesMois");
+  gtk_widget_show (AKspinbuttonPlacesMois);
+  gtk_box_pack_start (GTK_BOX (AKhboxPlaces), AKspinbuttonPlacesMois, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonPlacesMois), TRUE);
+
+  AKspinbuttonPlacesAnnee_adj = gtk_adjustment_new (2027, 2026, 2040, 1, 10, 0);
+  AKspinbuttonPlacesAnnee = gtk_spin_button_new (GTK_ADJUSTMENT (AKspinbuttonPlacesAnnee_adj), 1, 0);
+  gtk_widget_set_name (AKspinbuttonPlacesAnnee, "AKspinbuttonPlacesAnnee");
+  gtk_widget_show (AKspinbuttonPlacesAnnee);
+  gtk_box_pack_start (GTK_BOX (AKhboxPlaces), AKspinbuttonPlacesAnnee, FALSE, FALSE, 0);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (AKspinbuttonPlacesAnnee), TRUE);
+
+  AKboutonRechercherPlaces = gtk_button_new_with_mnemonic ("Rechercher");
+  gtk_widget_set_name (AKboutonRechercherPlaces, "AKboutonRechercherPlaces");
+  gtk_widget_show (AKboutonRechercherPlaces);
+  gtk_box_pack_start (GTK_BOX (AKhboxPlaces), AKboutonRechercherPlaces, FALSE, FALSE, 0);
+  GTK_WIDGET_SET_FLAGS (AKboutonRechercherPlaces, GTK_CAN_DEFAULT);
+
+  AKboutonSecTousVols = gtk_button_new_with_mnemonic ("Tous les vols");
+  gtk_widget_set_name (AKboutonSecTousVols, "AKboutonSecTousVols");
+  gtk_widget_show (AKboutonSecTousVols);
+  gtk_box_pack_start (GTK_BOX (AKhboxPlaces), AKboutonSecTousVols, FALSE, FALSE, 0);
+  GTK_WIDGET_SET_FLAGS (AKboutonSecTousVols, GTK_CAN_DEFAULT);
+
+  AKlabelNbVols = gtk_label_new ("");
+  gtk_widget_set_name (AKlabelNbVols, "AKlabelNbVols");
+  gtk_widget_show (AKlabelNbVols);
+  gtk_box_pack_start (GTK_BOX (AKhboxPlaces), AKlabelNbVols, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (AKlabelNbVols), 0, 0.5);
+
+  AKscrolledwindowPlaces = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (AKscrolledwindowPlaces, "AKscrolledwindowPlaces");
+  gtk_widget_show (AKscrolledwindowPlaces);
+  gtk_box_pack_start (GTK_BOX (AKvboxDispo), AKscrolledwindowPlaces, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (AKscrolledwindowPlaces), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (AKscrolledwindowPlaces), GTK_SHADOW_IN);
+
+  AKtreeviewPlaces = gtk_tree_view_new ();
+  gtk_widget_set_name (AKtreeviewPlaces, "AKtreeviewPlaces");
+  gtk_widget_show (AKtreeviewPlaces);
+  gtk_container_add (GTK_CONTAINER (AKscrolledwindowPlaces), AKtreeviewPlaces);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (AKtreeviewPlaces), TRUE);
+
   AKvboxEtat = gtk_vbox_new (FALSE, 6);
   gtk_widget_set_name (AKvboxEtat, "AKvboxEtat");
   gtk_widget_show (AKvboxEtat);
@@ -1587,6 +1663,12 @@ create_COMwindowPrincipale (void)
   g_signal_connect ((gpointer) AKboutonAvionsDisponibles, "clicked",
                     G_CALLBACK (on_AKboutonAvionsDisponibles_clicked),
                     NULL);
+  g_signal_connect ((gpointer) AKboutonRechercherPlaces, "clicked",
+                    G_CALLBACK (on_AKboutonRechercherPlaces_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) AKboutonSecTousVols, "clicked",
+                    G_CALLBACK (on_AKboutonSecTousVols_clicked),
+                    NULL);
   g_signal_connect ((gpointer) AKdrawingareaEtat, "expose_event",
                     G_CALLBACK (on_AKdrawingareaEtat_expose_event),
                     NULL);
@@ -1773,6 +1855,16 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonAvionsDisponibles, "AKboutonAvionsDisponibles");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKscrolledwindowDispo, "AKscrolledwindowDispo");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtreeviewDispo, "AKtreeviewDispo");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelSousPlaces, "AKlabelSousPlaces");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKhboxPlaces, "AKhboxPlaces");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonPlacesJour, "AKspinbuttonPlacesJour");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonPlacesMois, "AKspinbuttonPlacesMois");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKspinbuttonPlacesAnnee, "AKspinbuttonPlacesAnnee");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonRechercherPlaces, "AKboutonRechercherPlaces");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKboutonSecTousVols, "AKboutonSecTousVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelNbVols, "AKlabelNbVols");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKscrolledwindowPlaces, "AKscrolledwindowPlaces");
+  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKtreeviewPlaces, "AKtreeviewPlaces");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKvboxEtat, "AKvboxEtat");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKlabelSousEtat, "AKlabelSousEtat");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, AKdrawingareaEtat, "AKdrawingareaEtat");

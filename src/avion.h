@@ -7,6 +7,8 @@
 #define FICHIER_AVIONS "../data/avions.txt"
 #define FICHIER_TMP "../data/avion-tmp.txt"   /* fichier temporaire */
 #define FICHIER_DISPO "../data/avions-dispo.txt"
+#define FICHIER_VOLS_AV "../data/vols.txt"          /* module vols : lecture seule */
+#define FICHIER_RES_AV  "../data/reservations.txt"  /* module reservations : lecture seule */
 
 typedef struct {
     char immatriculation[10];   /* cle unique, ex : TS-IMB */
@@ -38,6 +40,9 @@ void afficher_avions(GtkWidget *liste, char *fichier, char *recherche);
 
 /* --- Fonction specifique : disponibilite --- */
 int places_disponibles(char *fichier, char *immat, int places_reservees); /* -1 introuvable */
+int places_reservees_vol(char *num_vol);          /* reservations non annulees du vol */
+int afficher_places_vols(GtkWidget *liste, Date d); /* d.jour = 0 : tous ; retourne le nb de vols */
+int avion_a_un_vol(char *immat, Date d);           /* 1 si l'avion vole deja ce jour-la */
 
 void avions_disponibles(char *fichier, Date d);
 
