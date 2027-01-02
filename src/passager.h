@@ -7,6 +7,9 @@
 #define SEUIL_GOLD     500
 #define SEUIL_PLATINUM 1000
 
+#define FICHIER_PASSAGERS "../data/passagers.txt"
+#define FICHIER_RES_P     "../data/reservations.txt"  /* module reservations : lecture seule */
+
 typedef struct {
     char id[8];               /* P0001 : identique au login */
     char cin[9];
@@ -23,7 +26,8 @@ typedef struct {
     char motif[61];           /* "-" si non bloque */
 } Passager;
 
-typedef struct { char id[8]; char date[11]; double montant; int points; } Historique;
+/* une reservation (non annulee) d'un passager, lue dans reservations.txt */
+typedef struct { char vol[10]; Date date; double prix; int points; } ReservationP;
 
 /* CRUD sur fichier texte : retour 1 = succes, 0 = echec */
 int      ajouter_passager(const char *filename, Passager p);
@@ -42,6 +46,6 @@ int  calculer_points(double montant);
 const char *niveau_fidelite(int points);
 int  remise(int points);
 
-int  ajouter_historique(const char *filename, const char *id, double montant);
-int  charger_historique(const char *filename, const char *id, Historique t[], int max);
+int  charger_reservations(const char *id, ReservationP t[], int max);
+int  actualiser_fidelite(const char *id);      /* points et vols depuis reservations.txt */
 #endif

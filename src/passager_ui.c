@@ -6,9 +6,8 @@
 #include "outils.h"    /* fonctions GTK communes du groupe */
 #include "auth.h"      /* login_connecte() */
 
-#define FICHIER     "../data/passagers.txt"
+#define FICHIER     FICHIER_PASSAGERS
 #define FNAT        "../data/nationalites.txt"
-#define FHISTORIQUE "../data/historique_passagers.txt"
 
 enum { C_COCHE, C_ID, C_CIN, C_NOM, C_PRENOM, C_AGE, C_NAT, C_TEL, C_POINTS, C_NIVEAU, C_STATUT, NB_COL };
 
@@ -96,6 +95,14 @@ static int confirmer(const char *msg)
     fclose(f);
 
     g_object_set_data(G_OBJECT(c), "rempli", GINT_TO_POINTER(1));
+}
+
+/* points et vols de chaque passager, recalcules depuis reservations.txt */
+static void actualiser_tous(void)
+{
+    static Passager t[MAX_PASSAGERS];
+    int i, n = charger_passagers(FICHIER, t, MAX_PASSAGERS);
+    for (i = 0; i < n; i++) actualiser_fidelite(t[i].id);
 }
 
 static void on_coche(GtkCellRendererToggle *r, gchar *chemin, GtkListStore *s)
@@ -202,8 +209,7 @@ void passagers_ouvrir_gestion(GtkWidget *w)
     bornes(w, "WGgspinJour", 1, 31);
     bornes(w, "WGgspinMois", 1, 12);
     bornes(w, "WGgspinAnnee", 1900, 2027);
-    bornes(w, "WGgspinMontant", 0, 100000);
-    gtk_spin_button_set_digits(GTK_SPIN_BUTTON(lookup_widget(w, "WGgspinMontant")), 2);
+    actualiser_tous();
     passagers_vider(w);
     afficher(w);
     message_admin(w, "", 1);                 /* pas d'ancien message */
@@ -329,7 +335,6 @@ void passagers_reinitialiser(GtkWidget *w)
 {
     ordre_tri = 0;
     ecrire_texte(w, "WGgentryRecherche", "");
-    ecrire_spin(w, "WGgspinMontant", 0);
     passagers_vider(w);
     afficher(w);
 }
@@ -340,41 +345,32 @@ void passagers_trier(GtkWidget *w, int ordre)
     afficher(w);
 }
 
+/* recalcule la fidelite du passager selectionne depuis ses reservations */
 void passagers_calculer(GtkWidget *w)
 {
-    GtkSpinButton *s = GTK_SPIN_BUTTON(lookup_widget(w, "WGgspinMontant"));
-    char id[8], msg[200];
-    double montant, paye;
-    int taux;
+    char id[8], msg[160];
     Passager p;
 
-    gtk_spin_button_update(s);
-    montant = gtk_spin_button_get_value(s);
-    if (!id_selectionne(w, id) || montant <= 0) {
-        message(GTK_MESSAGE_WARNING, "Selectionnez un passager et saisissez le prix.");
-        return;
-    }
+    if (!id_selectionne(w, id)) { message_admin(w, "Selectionnez un passager.", 0); return; }
     p = chercher_passager(FICHIER, id);
     if (p.id[0] == '\0') return;
-    if (p.bloque) { message(GTK_MESSAGE_ERROR, "Compte bloque."); return; }
+    if (p.bloque) { message_admin(w, "Compte bloque.", 0); return; }
 
-    taux = remise(p.points);
-    paye = montant * (100 - taux) / 100;
-    p.points += calculer_points(paye);
-    p.vols++;
-    if (!modifier_passager(FICHIER, id, p)) { message(GTK_MESSAGE_ERROR, "Echec du calcul."); return; }
-    ajouter_historique(FHISTORIQUE, id, paye);
-    g_snprintf(msg, sizeof msg, "Remise : %d%%\nA payer : %.2f DT\nPoints gagnes : %d\nTotal : %d (%s)",
-               taux, paye, calculer_points(paye), p.points, niveau_fidelite(p.points));
-    message(GTK_MESSAGE_INFO, msg);
+    actualiser_fidelite(id);
+    p = chercher_passager(FICHIER, id);
     afficher(w);
+    g_snprintf(msg, sizeof msg, "%s : %d vol(s), %d points, %s, remise %d %%",
+               p.id, p.vols, p.points, niveau_fidelite(p.points), remise(p.points));
+    message_admin(w, msg, 1);
 }
 
 void passagers_statistiques(GtkWidget *w)
 {
     static Passager t[MAX_PASSAGERS];
-    int n = charger_passagers(FICHIER, t, MAX_PASSAGERS), i, top = 0, niv[4] = {0}, age[4] = {0};
+    int n, i, top = 0, niv[4] = {0}, age[4] = {0};
     char msg[400];
+    actualiser_tous();
+    n = charger_passagers(FICHIER, t, MAX_PASSAGERS);
     for (i = 0; i < n; i++) {
         int a = calculer_age(t[i].naissance), pts = t[i].points;
         niv[pts >= SEUIL_PLATINUM ? 3 : pts >= SEUIL_GOLD ? 2 : pts >= SEUIL_SILVER ? 1 : 0]++;
@@ -404,21 +400,22 @@ static void editable(GtkWidget *w, int v)
 
 static void afficher_vols(GtkWidget *w, const char *id)
 {
-    const char *titres[] = {"Date", "Paye (DT)", "Points"};
+    const char *titres[] = {"Date", "Vol", "Paye (DT)", "Points"};
     GtkTreeView *tv = GTK_TREE_VIEW(lookup_widget(w, "WGtreeviewVols"));
-    GtkListStore *s = gtk_list_store_new(3, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_INT);
+    GtkListStore *s = gtk_list_store_new(4, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_INT);
     GtkTreeIter it;
-    Historique h[10];
-    int i, n = charger_historique(FHISTORIQUE, id, h, 10);
-    char montant[32];
+    ReservationP r[10];
+    int i, n = charger_reservations(id, r, 10);
+    char date[16], montant[32];
     if (gtk_tree_view_get_column(tv, 0) == NULL)
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < 4; i++)
             gtk_tree_view_insert_column_with_attributes(tv, -1, titres[i],
                 gtk_cell_renderer_text_new(), "text", i, NULL);
     for (i = 0; i < n; i++) {
-        g_snprintf(montant, sizeof montant, "%.2f", h[i].montant);
+        g_snprintf(date, sizeof date, "%02d/%02d/%d", r[i].date.jour, r[i].date.mois, r[i].date.annee);
+        g_snprintf(montant, sizeof montant, "%.2f", r[i].prix);
         gtk_list_store_append(s, &it);
-        gtk_list_store_set(s, &it, 0, h[i].date, 1, montant, 2, h[i].points, -1);
+        gtk_list_store_set(s, &it, 0, date, 1, r[i].vol, 2, montant, 3, r[i].points, -1);
     }
     gtk_tree_view_set_model(tv, GTK_TREE_MODEL(s));
     g_object_unref(s);
@@ -426,12 +423,14 @@ static void afficher_vols(GtkWidget *w, const char *id)
 
 void passagers_ouvrir_espace(GtkWidget *w)
 {
-    Passager p = chercher_passager(FICHIER, login_connecte());
+    Passager p;
     char buf[256];
     char *champs[] = {"WGentryCin", "WGentryNom", "WGentryPrenom", "WGentryDate",
                       "WGentryTel", "WGentryEmail", "WGentryAdresse"};
     int i;
 
+    actualiser_fidelite(login_connecte());
+    p = chercher_passager(FICHIER, login_connecte());
     for (i = 0; i < 7; i++) ecrire_texte(w, champs[i], "");
     message_infos(w, "", 1);                 /* pas d'ancien message */
     editable(w, 0);

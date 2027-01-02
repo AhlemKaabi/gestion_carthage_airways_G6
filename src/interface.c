@@ -201,9 +201,6 @@ create_COMwindowPrincipale (void)
   GtkWidget *scrolledwindow1;
   GtkWidget *WGgtreeview;
   GtkWidget *WGghboxFidelite;
-  GtkWidget *WGglabelMontant;
-  GtkObject *WGgspinMontant_adj;
-  GtkWidget *WGgspinMontant;
   GtkWidget *WGgboutonCalculer;
   GtkWidget *WGgboutonStats;
   GtkWidget *COMalignmentRetourPassagers;
@@ -1329,17 +1326,6 @@ create_COMwindowPrincipale (void)
   gtk_widget_show (WGghboxFidelite);
   gtk_box_pack_start (GTK_BOX (WGgvboxAdmin), WGghboxFidelite, FALSE, FALSE, 0);
 
-  WGglabelMontant = gtk_label_new ("Prix billet (DT):");
-  gtk_widget_set_name (WGglabelMontant, "WGglabelMontant");
-  gtk_widget_show (WGglabelMontant);
-  gtk_box_pack_start (GTK_BOX (WGghboxFidelite), WGglabelMontant, FALSE, FALSE, 0);
-
-  WGgspinMontant_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
-  WGgspinMontant = gtk_spin_button_new (GTK_ADJUSTMENT (WGgspinMontant_adj), 1, 0);
-  gtk_widget_set_name (WGgspinMontant, "WGgspinMontant");
-  gtk_widget_show (WGgspinMontant);
-  gtk_box_pack_start (GTK_BOX (WGghboxFidelite), WGgspinMontant, FALSE, FALSE, 0);
-
   WGgboutonCalculer = gtk_button_new_with_mnemonic ("Calculer fid\303\251lit\303\251");
   gtk_widget_set_name (WGgboutonCalculer, "WGgboutonCalculer");
   gtk_widget_show (WGgboutonCalculer);
@@ -1798,8 +1784,6 @@ create_COMwindowPrincipale (void)
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, scrolledwindow1, "scrolledwindow1");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgtreeview, "WGgtreeview");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGghboxFidelite, "WGghboxFidelite");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGglabelMontant, "WGglabelMontant");
-  GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgspinMontant, "WGgspinMontant");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonCalculer, "WGgboutonCalculer");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, WGgboutonStats, "WGgboutonStats");
   GLADE_HOOKUP_OBJECT (COMwindowPrincipale, COMalignmentRetourPassagers, "COMalignmentRetourPassagers");

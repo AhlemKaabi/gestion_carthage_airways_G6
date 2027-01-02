@@ -230,30 +230,57 @@ int remise(int points)
     return 0;
 }
 
-int ajouter_historique(const char *filename, const char *id, double montant)
+/* 1 si la ligne de reservations.txt est a ce passager et n'est pas annulee */
+static int lire_reservation(const char *ligne, const char *id, ReservationP *r)
 {
-    char date[11];
-    time_t t = time(NULL);
-    FILE *f = fopen(filename, "a");
-    if (f == NULL) return 0;
-    strftime(date, sizeof date, "%d/%m/%Y", localtime(&t));
-    fprintf(f, "%s;%s;%.2f;%d\n", id, date, montant, calculer_points(montant));
-    return fclose(f) == 0;
+    char passager[20], statut[20];
+    if (sscanf(ligne, "%*s %19s %9s %d %d %d %*s %*s %*d %*d %*d %lf %19s",
+               passager, r->vol, &r->date.jour, &r->date.mois, &r->date.annee,
+               &r->prix, statut) != 7)
+        return 0;
+    r->points = calculer_points(r->prix);
+    return strcmp(passager, id) == 0 && strcmp(statut, "Annulee") != 0;
 }
 
-/* garde les max derniers vols, le plus recent en premier */
-int charger_historique(const char *filename, const char *id, Historique t[], int max)
+/* garde les max dernieres reservations, la plus recente en premier */
+int charger_reservations(const char *id, ReservationP t[], int max)
 {
-    Historique h;
+    char ligne[256];
+    ReservationP r;
     int n = 0;
-    FILE *f = fopen(filename, "r");
+    FILE *f = fopen(FICHIER_RES_P, "r");
     if (f == NULL) return 0;
-    while (fscanf(f, " %7[^;];%10[^;];%lf;%d", h.id, h.date, &h.montant, &h.points) == 4) {
-        if (strcmp(h.id, id) != 0) continue;
+    while (fgets(ligne, sizeof ligne, f) != NULL) {
+        if (!lire_reservation(ligne, id, &r)) continue;
         if (n < max) n++;
-        memmove(t + 1, t, (n - 1) * sizeof(Historique));
-        t[0] = h;
+        memmove(t + 1, t, (n - 1) * sizeof(ReservationP));
+        t[0] = r;
     }
     fclose(f);
     return n;
+}
+
+/* recalcule points et vols du passager ; fichier absent : rien ne change */
+int actualiser_fidelite(const char *id)
+{
+    char ligne[256];
+    ReservationP r;
+    int points = 0, vols = 0;
+    Passager p = chercher_passager(FICHIER_PASSAGERS, id);
+    FILE *f;
+
+    if (p.id[0] == '\0') return 0;
+    f = fopen(FICHIER_RES_P, "r");
+    if (f == NULL) return 0;
+    while (fgets(ligne, sizeof ligne, f) != NULL)
+        if (lire_reservation(ligne, id, &r)) {
+            points += r.points;
+            vols++;
+        }
+    fclose(f);
+
+    if (p.points == points && p.vols == vols) return 1;     /* deja a jour */
+    p.points = points;
+    p.vols = vols;
+    return modifier_passager(FICHIER_PASSAGERS, id, p);
 }
